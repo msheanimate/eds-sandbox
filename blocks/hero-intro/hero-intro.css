@@ -1,0 +1,94 @@
+.hero-intro {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 450px;
+  padding: 2rem;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Stack logo and text in the same grid cell */
+.hero-intro-logo,
+.hero-intro-content {
+  grid-area: 1 / 1;
+}
+
+/* Initial hidden states */
+.hero-intro-logo {
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.hero-intro-logo img {
+  max-width: 240px;
+  height: auto;
+}
+
+.hero-intro-title,
+.hero-intro-subtitle {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.hero-intro-subtitle {
+  margin-top: 0.75rem;
+}
+
+/* Active animation sequence */
+.hero-intro.is-visible .hero-intro-logo {
+  animation: logo-zoom-in-out 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-intro.is-visible .hero-intro-title {
+  animation: text-fade-in 0.8s ease-out 1.8s forwards;
+}
+
+.hero-intro.is-visible .hero-intro-subtitle {
+  animation: text-fade-in 0.8s ease-out 2.3s forwards;
+}
+
+/* Keyframes */
+@keyframes logo-zoom-in-out {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes text-fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro-logo {
+    display: none;
+  }
+
+  .hero-intro-title,
+  .hero-intro-subtitle {
+    opacity: 1;
+    transform: none;
+    animation: none !important;
+  }
+}
