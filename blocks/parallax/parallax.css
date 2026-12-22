@@ -1,0 +1,57 @@
+main > .section.parallax-container > .parallax-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.parallax {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 70vh;
+  overflow: hidden;
+}
+
+.parallax .parallax-media {
+  position: absolute;
+  inset: -20% 0;
+}
+
+.parallax .parallax-media picture,
+.parallax .parallax-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.parallax .parallax-content {
+  position: relative;
+  max-width: 40rem;
+  margin: 1.5rem;
+  padding: 2rem;
+  background: var(--background-color);
+  text-align: center;
+}
+.parallax .parallax-content:has(picture) {
+  width: min(70%, 28rem);
+  padding: 0;
+  background: none;
+}
+
+.parallax .parallax-content img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 1rem 1.5rem rgb(0 0 0 / 40%));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .parallax .parallax-content:has(picture) {
+    animation: parallax-float 4s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes parallax-float {
+  from { transform: translateY(-12px); }
+  to { transform: translateY(12px); }
+}
