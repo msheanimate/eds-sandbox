@@ -40,12 +40,25 @@
   to { opacity: 1; transform: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .intro .intro-logo {
-    display: none;
+/* timing: logo 0–2.6s, headline 2.6–3.5s, subhead 3.5–4.4s */
+@media (prefers-reduced-motion: no-preference) {
+  .intro .intro-text > div > * {
+    animation-delay: 2.6s;
   }
 
-  .intro .intro-text > div > * {
-    animation: none;
+  .intro .intro-text > div > * + * {
+    animation-delay: 3.5s;
   }
 }
+
+.intro .intro-text h1 {
+  margin: 0;
+}
+
+.intro .intro-text > div > * + * {
+  display: block;
+  margin: 2rem 0 0;
+}
+
+.intro .intro-text { outline: 3px solid red; }
+
