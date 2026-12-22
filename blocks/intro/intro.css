@@ -1,0 +1,51 @@
+.intro {
+  display: grid;
+  place-items: center;
+  min-height: 80vh;
+  text-align: center;
+}
+
+/* logo and text share one spot */
+.intro > div {
+  grid-area: 1 / 1;
+}
+
+.intro .intro-logo img {
+  display: block;
+  width: min(60vw, 22rem);
+  height: auto;
+  margin: auto;
+}
+
+.intro .intro-logo {
+  animation: intro-logo 2.6s ease both;
+}
+
+.intro .intro-text > div > * {
+  animation: intro-rise 0.9s 2.4s ease both;
+}
+
+.intro .intro-text > div > * + * {
+  animation-delay: 2.9s;
+}
+
+@keyframes intro-logo {
+  0% { opacity: 0; transform: scale(0.7); }
+  35%, 70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.08); visibility: hidden; }
+}
+
+@keyframes intro-rise {
+  from { opacity: 0; transform: translateY(2rem); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro .intro-logo {
+    display: none;
+  }
+
+  .intro .intro-text > div > * {
+    animation: none;
+  }
+}
