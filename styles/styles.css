@@ -323,3 +323,37 @@ main .section.highlight {
   margin: 0;
   padding: 40px 0;
 }
+
+body.loader::before,
+body.loader::after {
+  content: '';
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+}
+
+body.loader::before {
+  inset: 0;
+  background: var(--background-color);
+  animation: loader-timeout 0s 5s forwards;
+}
+
+body.loader::after {
+  top: calc(50% - 24px);
+  left: calc(50% - 24px);
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  border: 5px solid var(--light-color);
+  border-top-color: var(--link-color);
+  border-radius: 50%;
+  animation: loader-spin 0.8s linear infinite, loader-timeout 0s 5s forwards;
+}
+
+@keyframes loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loader-timeout {
+  to { visibility: hidden; }
+}
