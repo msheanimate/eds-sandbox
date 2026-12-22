@@ -1,4 +1,42 @@
-/* Turn the dark blue logo pure white */
+/* Full-bleed Dark Indigo Header Bar */
+header {
+  background-color: #191158;
+  color: #ffffff;
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+header .nav-wrapper {
+  background-color: #191158;
+  width: 100%;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1400px;
+  height: 80px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  font-family: var(--body-font-family);
+  color: #ffffff;
+}
+
+/* 1. Left: White Logo */
+header nav .nav-brand {
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+header nav .nav-brand p {
+  margin: 0;
+}
+
 header nav .nav-brand img {
   height: 28px;
   width: auto;
@@ -7,36 +45,218 @@ header nav .nav-brand img {
   filter: brightness(0) invert(1);
 }
 
-/* Keep top-level nav lists horizontal and visible */
-header nav .nav-sections > .default-content-wrapper > ul,
-header nav .nav-tools > .default-content-wrapper > ul {
+/* 2. Center: Main Menu Links */
+header nav .nav-sections {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+header nav .nav-sections > .default-content-wrapper > ul {
   display: flex;
   align-items: center;
-  gap: 2rem;
+  gap: 2.25rem;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-header nav .nav-sections li,
-header nav .nav-sections a {
-  color: #ffffff !important;
-  opacity: 1 !important;
-  visibility: visible !important;
-  width: auto !important;
-  height: auto !important;
-  overflow: visible !important;
+header nav .nav-sections .default-content-wrapper > ul > li,
+header nav .nav-sections .default-content-wrapper > ul > li > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 1.75rem 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
-/* Keep nested dropdown menus hidden until hovered or clicked */
-header nav .nav-sections .nav-drop > ul {
-  display: none;
+/* Hover Color (Bounteous Cyan/Aqua) */
+header nav .nav-sections .default-content-wrapper > ul > li:hover,
+header nav .nav-sections .default-content-wrapper > ul > li:hover > a,
+header nav .nav-sections .nav-drop[aria-expanded='true'] {
+  color: #29f0e3;
+}
+
+/* Cyan Bottom Indicator Bar on Hover */
+header nav .nav-sections .default-content-wrapper > ul > li::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: #29f0e3;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+header nav .nav-sections .default-content-wrapper > ul > li:hover::before,
+header nav .nav-sections .nav-drop[aria-expanded='true']::before {
+  transform: scaleX(1);
+}
+
+/* Dropdown Caret */
+header nav .nav-sections .nav-drop {
+  padding-right: 1.15rem;
+}
+
+header nav .nav-sections .nav-drop::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-65%) rotate(45deg);
+  transition: transform 0.25s ease;
 }
 
 @media (min-width: 900px) {
+  header nav .nav-sections .nav-drop:hover::after,
+  header nav .nav-sections .nav-drop[aria-expanded='true']::after {
+    transform: translateY(-25%) rotate(-135deg);
+  }
+
   header nav .nav-sections .nav-drop:hover > ul,
   header nav .nav-sections .nav-drop[aria-expanded='true'] > ul {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
+    gap: 0.25rem;
   }
 }
+
+/* Dropdown Menu Panel */
+header nav .nav-sections .nav-drop > ul {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: -1rem;
+  min-width: 260px;
+  background-color: #140d47;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-top: 2px solid #29f0e3;
+  border-radius: 0 0 10px 10px;
+  padding: 0.75rem 0;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.45);
+  z-index: 200;
+}
+
+header nav .nav-sections .nav-drop > ul li a {
+  display: block;
+  padding: 0.65rem 1.5rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: color 0.15s ease, background-color 0.15s ease, padding-left 0.15s ease;
+}
+
+header nav .nav-sections .nav-drop > ul li a:hover {
+  color: #29f0e3;
+  background-color: rgba(41, 240, 227, 0.08);
+  padding-left: 1.75rem;
+}
+
+/* 3. Right: Search Icon + Pill "Contact us" CTA */
+header nav .nav-tools {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-shrink: 0;
+}
+
+header nav .nav-tools > .default-content-wrapper > ul {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+header nav .nav-tools .icon-search svg,
+header nav .nav-tools .icon-search img {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
+  cursor: pointer;
+  display: block;
+}
+
+header nav .nav-tools a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.75rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+header nav .nav-tools a:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+  text-decoration: none;
+}
+
+@media (min-width: 900px) {
+  header nav .nav-hamburger {
+    display: none;
+  }
+}
+
+/* Bulletproof horizontal layout regardless of wrapper divs */
+header nav .nav-sections ul,
+header nav .nav-tools ul {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 2rem !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+header nav .nav-sections li,
+header nav .nav-sections a,
+header nav .nav-sections p {
+  display: inline-flex !important;
+  align-items: center !important;
+  width: auto !important;
+  height: auto !important;
+  font-size: 0.95rem !important;
+  color: #ffffff !important;
+  white-space: nowrap !important;
+  margin: 0 !important;
+}
+
+/* Keep nested sub-menus hidden until hovered/expanded */
+header nav .nav-sections li > ul {
+  display: none !important;
+}
+
+@media (min-width: 900px) {
+  header nav .nav-sections li:hover > ul,
+  header nav .nav-sections li[aria-expanded='true'] > ul {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+}
+
