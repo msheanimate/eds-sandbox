@@ -1,6 +1,11 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
+const RIGHT_CARET_SVG = '<svg class="nav-caret nav-caret-right" width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const DOWN_CARET_SVG = '<svg class="nav-caret nav-caret-down" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1.5 1.5L6 6L10.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const SEARCH_ICON_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
+const CLOSE_ICON_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+
 export default async function decorate(block) {
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
@@ -11,12 +16,10 @@ export default async function decorate(block) {
   nav.id = 'nav';
   nav.setAttribute('aria-expanded', 'false');
 
-  // Extract the logo, main menu <ul>, and tools <ul> regardless of section dividers
   const brandPic = fragment.querySelector('picture, img');
   const brandLink = brandPic?.closest('a');
-  const lists = [...fragment.querySelectorAll(':scope > div > ul, :scope > div > div > ul')];
+  const lists = [...fragment.querySelectorAll('ul')].filter((ul) => !ul.parentElement.closest('ul'));
 
-  // 1. Brand (Left)
   const navBrand = document.createElement('div');
   navBrand.className = 'nav-brand';
   if (brandLink) {
@@ -28,44 +31,204 @@ export default async function decorate(block) {
     navBrand.append(a);
   }
 
-  // 2. Main Menu Sections (Center)
   const navSections = document.createElement('div');
   navSections.className = 'nav-sections';
+
+  const closeAllDropdowns = () => {
+    navSections.querySelectorAll('.nav-drop').forEach((d) => d.setAttribute('aria-expanded', 'false'));
+  };
+
+  let toggleSearch = () => {};
+
   if (lists[0]) {
     const wrapper = document.createElement('div');
     wrapper.className = 'default-content-wrapper';
     wrapper.append(lists[0]);
     navSections.append(wrapper);
 
-    // Wire up dropdown toggles on items with nested <ul>
     wrapper.querySelectorAll(':scope > ul > li').forEach((li) => {
-      if (li.querySelector('ul')) {
+      const p = li.querySelector(':scope > p');
+      if (p) p.replaceWith(...p.childNodes);
+
+      const subMenu = li.querySelector('ul');
+      if (subMenu) {
         li.classList.add('nav-drop');
         li.setAttribute('aria-expanded', 'false');
-        li.addEventListener('click', (e) => {
-          if (e.target.closest('ul ul')) return;
+
+        const topLink = li.querySelector(':scope > a');
+        const textNodes = [...li.childNodes].filter(
+          (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0,
+        );
+        const labelText = topLink ? topLink.textContent.trim() : textNodes.map((n) => n.textContent.trim()).join(' ');
+
+        if (topLink) topLink.remove();
+        textNodes.forEach((n) => n.remove());
+
+        const trigger = document.createElement('button');
+        trigger.type = 'button';
+        trigger.className = 'nav-trigger';
+        trigger.innerHTML = `<span>${labelText}</span>${DOWN_CARET_SVG}`;
+        li.insertBefore(trigger, subMenu);
+        subMenu.querySelectorAll(':scope > li').forEach((subLi) => {
+          const subP = subLi.querySelector(':scope > p');
+          if (subP) subP.replaceWith(...subP.childNodes);
+
+          const rawText = subLi.textContent.trim();
+          const dashMatch = rawText.match(/^([^-\u2013\u2014]+?)\s*[-\u2013\u2014]\s*(.+)$/s);
+          const isFirstItem = subLi === subMenu.firstElementChild;
+          const isIntroLine = isFirstItem && !dashMatch && rawText.length > 30;
+
+          if (isIntroLine) {
+            subLi.classList.add('dropdown-intro-tagline');
+            subLi.textContent = rawText;
+            return;
+          }
+
+          const existingLink = subLi.querySelector(':scope > a');
+          if (existingLink) {
+            existingLink.classList.add('dropdown-item-title');
+            const linkDashMatch = existingLink.textContent.trim().match(/^([^-\u2013\u2014]+?)\s*[-\u2013\u2014]\s*(.+)$/s);
+            if (linkDashMatch) {
+              const [, cleanTitle, inlineDesc] = linkDashMatch;
+              existingLink.textContent = cleanTitle.trim();
+              const descSpan = document.createElement('span');
+              descSpan.className = 'dropdown-item-desc';
+              descSpan.textContent = inlineDesc.trim();
+              subLi.append(descSpan);
+            } else {
+              const trailingNodes = [...subLi.childNodes].filter(
+                (node) => node !== existingLink && node.textContent.trim().length > 0,
+              );
+              if (trailingNodes.length > 0) {
+                const rawDesc = trailingNodes.map((n) => n.textContent).join(' ').replace(/^\s*[-\u2013\u2014]\s*/, '').trim();
+                trailingNodes.forEach((n) => n.remove());
+                if (rawDesc) {
+                  const descSpan = document.createElement('span');
+                  descSpan.className = 'dropdown-item-desc';
+                  descSpan.textContent = rawDesc;
+                  subLi.append(descSpan);
+                }
+              }
+            }
+          } else if (dashMatch) {
+            const [, titleText, descText] = dashMatch;
+            subLi.textContent = '';
+            const a = document.createElement('a');
+            a.href = '#';
+            a.className = 'dropdown-item-title';
+            a.textContent = titleText.trim();
+            const descSpan = document.createElement('span');
+            descSpan.className = 'dropdown-item-desc';
+            descSpan.textContent = descText.trim();
+            subLi.append(a, descSpan);
+          } else {
+            subLi.textContent = '';
+            const a = document.createElement('a');
+            a.href = '#';
+            a.className = 'dropdown-item-title';
+            a.textContent = rawText;
+            subLi.append(a);
+          }
+        });
+
+        trigger.addEventListener('click', (e) => {
+          e.stopPropagation();
           const expanded = li.getAttribute('aria-expanded') === 'true';
-          wrapper.querySelectorAll('.nav-drop').forEach((d) => d.setAttribute('aria-expanded', 'false'));
+          closeAllDropdowns();
+          toggleSearch(false);
           li.setAttribute('aria-expanded', expanded ? 'false' : 'true');
         });
+      } else {
+        const link = li.querySelector('a');
+        if (link) {
+          link.classList.add('nav-link');
+          const isArc = link.textContent.toLowerCase().includes('arc');
+          link.insertAdjacentHTML('beforeend', isArc ? RIGHT_CARET_SVG : DOWN_CARET_SVG);
+        }
       }
     });
   }
 
-  // 3. Tools: Search & Contact CTA (Right)
   const navTools = document.createElement('div');
   navTools.className = 'nav-tools';
+  const toolsWrapper = document.createElement('div');
+  toolsWrapper.className = 'default-content-wrapper';
+
   if (lists[1]) {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'default-content-wrapper';
-    wrapper.append(lists[1]);
-    navTools.append(wrapper);
+    toolsWrapper.append(lists[1]);
+    const searchIconSpan = toolsWrapper.querySelector('.icon-search');
+    if (searchIconSpan) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'nav-search-btn';
+      btn.setAttribute('aria-label', 'Search');
+      btn.innerHTML = SEARCH_ICON_SVG;
+      searchIconSpan.replaceWith(btn);
+    }
+  } else {
+    toolsWrapper.innerHTML = `<ul><li><button type="button" class="nav-search-btn" aria-label="Search">${SEARCH_ICON_SVG}</button></li><li><a href="/contact" class="nav-contact-btn">Contact us</a></li></ul>`;
   }
+  navTools.append(toolsWrapper);
+
+  const searchPanel = document.createElement('div');
+  searchPanel.className = 'nav-search-panel';
+  searchPanel.setAttribute('aria-hidden', 'true');
+  searchPanel.innerHTML = `<div class="nav-search-card"><form class="nav-search-form"><span class="nav-search-input-icon">${SEARCH_ICON_SVG}</span><input type="search" name="q" placeholder="Discover more..." aria-label="Search" autocomplete="off" /><button type="submit" class="nav-search-submit" aria-label="Submit search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></form><div class="nav-search-suggestions"><p class="nav-search-suggestions-label">Suggested Search Terms</p><div class="nav-search-tags">${['Co-Innovation', 'Adobe', 'Acquia', 'CDP', 'Salesforce', 'Google'].map((term) => `<button type="button" class="nav-search-tag" data-term="${term}">${term}</button>`).join('')}</div></div></div>`;
+
+  const searchBtn = toolsWrapper.querySelector('.nav-search-btn');
+  const searchInput = searchPanel.querySelector('input');
+  const searchCard = searchPanel.querySelector('.nav-search-card');
+
+  toggleSearch = (forceState) => {
+    const isOpen = typeof forceState === 'boolean' ? forceState : searchPanel.getAttribute('aria-hidden') === 'true';
+    if (isOpen) closeAllDropdowns();
+    searchPanel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
+    if (searchBtn) {
+      searchBtn.innerHTML = isOpen ? CLOSE_ICON_SVG : SEARCH_ICON_SVG;
+      searchBtn.setAttribute('aria-label', isOpen ? 'Close search' : 'Search');
+    }
+    if (isOpen) setTimeout(() => searchInput?.focus(), 50);
+  };
+
+  searchBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleSearch();
+  });
+
+  searchPanel.querySelector('form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+  });
+
+  searchPanel.querySelectorAll('.nav-search-tag').forEach((tag) => {
+    tag.addEventListener('click', () => {
+      if (searchInput) {
+        searchInput.value = tag.dataset.term;
+        searchInput.focus();
+      }
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    const clickedInsideSearchBox = searchCard && searchCard.contains(e.target);
+    const clickedSearchBtn = searchBtn && searchBtn.contains(e.target);
+    if (!clickedInsideSearchBox && !clickedSearchBtn) {
+      toggleSearch(false);
+    }
+    if (!nav.contains(e.target)) {
+      closeAllDropdowns();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeAllDropdowns();
+      toggleSearch(false);
+    }
+  });
 
   nav.append(navBrand, navSections, navTools);
-
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
-  navWrapper.append(nav);
+  navWrapper.append(nav, searchPanel);
   block.append(navWrapper);
 }
