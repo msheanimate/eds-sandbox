@@ -60,11 +60,12 @@
 
 .arc-banner-content p {
     color: #f3f4f6;
-    font-size: 23px;
-    line-height: 1.55;
-    margin: 0 0 28px;
+    font-size: 25px;
+    line-height: 1.25;
+    margin: 0 0 27px;
     max-width: 463px;
-    font-weight: 600;
+    font-weight: 500;
+    font-family: 'Nunito Sans', sans-serif;
 }
 
 .arc-banner-cta-wrap {

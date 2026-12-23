@@ -1,5 +1,5 @@
 /* Full-bleed dark section styling */
-.section.solutions-section {
+/* .section.solutions-section {
   background-color: #0b0e18;
   background-image: radial-gradient(
     ellipse 70% 35% at 50% 0%,
@@ -7,10 +7,17 @@
     transparent 75%
   );
   color: #ffffff;
-  padding: 96px 24px 112px;
+  padding: 24px 24px 112px;
   font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
-}
+} */
 
+.section.solutions-section {
+    background-color: #0b0e18;
+    background-image: radial-gradient( ellipse 56% 51% at 51% -11%, rgba(67, 71, 210, 28.22) -52%, transparent 77% );
+    color: #ffffff;
+    padding: 24px 24px 112px;
+    font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
 .section.solutions-section > div {
   max-width: 1400px;
   margin: 0 auto;
@@ -33,7 +40,7 @@
 
 .solutions-heading {
   font-size: clamp(1.85rem, 3.2vw, 2.75rem);
-  font-weight: 500;
+  font-weight: 300;
   line-height: 1.24;
   letter-spacing: -0.015em;
   color: #ffffff;
@@ -167,7 +174,7 @@ a.solutions-card:hover .solutions-card-media img {
   margin-top: auto;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 8px; 
   font-size: 0.875rem;
   font-weight: 600;
   color: #ffffff;
