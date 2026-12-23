@@ -1,31 +1,22 @@
 main .logo-scroller-container {
-  background-color: #101223;
+  background-color: #101223 !important;
   color: #ffffff;
-  padding: 4.5rem 0 !important;
-  margin: 0 !important;
   max-width: 100% !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 6em 0 auto !important;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: 'Plus Jakarta Sans', sans-serif;
+  position: relative;
+  z-index: 1;
 }
-
 main .logo-scroller-wrapper {
   max-width: 1440px !important;
-  margin: 0 auto !important;
+  margin: 6em 0 auto !important;
   padding: 0 3rem !important;
 }
-
-.logo-scroller-label {
-  text-align: center;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #b8bad0;
-  margin: 0 0 2.25rem;
+.logo-scroller {
+  padding-top: 8.5rem !important;
+  padding-bottom: 4.5rem !important;
 }
-
-/* Edge fade mask so logos dissolve smoothly at the left and right edges */
 .logo-scroller-viewport {
   position: relative;
   width: 100%;
@@ -33,32 +24,26 @@ main .logo-scroller-wrapper {
   mask-image: linear-gradient(90deg, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000000 10%, #000000 90%, transparent 100%);
 }
-
 .logo-scroller-track {
   display: flex;
   width: max-content;
   animation: logo-marquee 28s linear infinite;
 }
-
 .logo-scroller-viewport:hover .logo-scroller-track {
   animation-play-state: paused;
 }
-
 .logo-scroller-group {
   display: flex;
   align-items: center;
   gap: 5rem;
   padding-right: 5rem;
 }
-
 .logo-scroller-item {
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
-
-/* Monochrome crisp white logos that brighten to 100% opacity on hover */
 .logo-scroller-item img {
   height: 36px;
   width: auto;
@@ -69,17 +54,15 @@ main .logo-scroller-wrapper {
   opacity: 0.72;
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
-
 .logo-scroller-item:hover img {
   opacity: 1;
   transform: scale(1.05);
 }
-
 @keyframes logo-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+/* Stop pulling the next section underneath the hero so Logo Scroller is 100% visible */
+.portal-hero {
+  margin-bottom: 0 !important;
 }
