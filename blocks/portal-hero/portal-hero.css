@@ -203,10 +203,9 @@ main .portal-hero-wrapper {
 
 /* Remove top padding from the section below so it tucks right behind the angled cut */
 main .portal-hero-container + .section {
-  padding-top: 0 !important;
-  margin-top: 0 !important;
   position: relative;
   z-index: 1;
+  top: 3em;
 }
 
 /* Hide old arrows and position connected dots on the middle-right */
