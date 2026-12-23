@@ -85,9 +85,9 @@ export default async function decorate(block) {
   const rawText = block.textContent.replace(/\s+/g, '').trim();
   let csvUrl = '';
 
-  if (link && link.href.includes('https://google.com')) {
+  if (link && link.href.includes('output=csv')) {
     csvUrl = link.href;
-  } else if (rawText.includes('https://google.com')) {
+  } else if (rawText.includes('output=csv')) {
     csvUrl = rawText;
   }
 
@@ -123,9 +123,9 @@ export default async function decorate(block) {
         const href = colD;
 
         if (!description && (colB.includes('|') || colB.includes('\n'))) {
-          const parts = colB.split(/\||\r?\n/).map((s) => s.trim()).filter(Boolean);
-          [title, ...parts] = parts;
-          description = parts.join(' ');
+          const [first, ...rest] = colB.split(/\||\r?\n/).map((s) => s.trim()).filter(Boolean);
+          title = first || '';
+          description = rest.join(' ');
         }
 
         grid.append(createCard({ imgSrc, title, description, href }));
