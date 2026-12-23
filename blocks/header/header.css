@@ -1,5 +1,4 @@
 header {
-  background-color: #101223;
   color: #ffffff;
   width: 100%;
   position: sticky;
@@ -8,10 +7,8 @@ header {
 }
 
 header .nav-wrapper {
-  background-color: #101223;
   width: 100%;
   position: relative;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 header nav {
@@ -55,7 +52,7 @@ header nav .nav-brand p {
 }
 
 header nav .nav-brand img {
-  height: 36px;
+  height: 75px;
   width: auto;
   max-width: 220px;
   display: block;
@@ -472,3 +469,162 @@ header nav .nav-tools .nav-contact-btn:focus {
   box-shadow: none !important;
   text-decoration: none !important;
 }
+
+/* Hide hamburger on desktop */
+@media (min-width: 1024px) {
+  header nav .nav-hamburger {
+    display: none !important;
+  }
+}
+
+/* Mobile & Tablet Responsive Navigation (< 1024px) */
+@media (max-width: 1023px) {
+  header nav {
+    padding: 0 1.5rem !important;
+    height: 72px !important;
+  }
+
+  header nav .nav-brand img {
+    height: 30px !important;
+  }
+
+  /* Hamburger Button (3 animated white lines -> X) */
+  header nav .nav-hamburger {
+    display: inline-flex !important;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+    background: transparent !important;
+    border: none !important;
+    cursor: pointer;
+  }
+
+  header nav .nav-hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: #ffffff;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+
+  header nav .nav-hamburger[aria-expanded='true'] span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  header nav .nav-hamburger[aria-expanded='true'] span:nth-child(2) {
+    opacity: 0;
+  }
+
+  header nav .nav-hamburger[aria-expanded='true'] span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* Full-Screen Mobile Drawer */
+  header nav .nav-sections {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #101223;
+    padding: 1.5rem 1.75rem 3rem;
+    overflow-y: auto;
+    display: block !important;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+    z-index: 999;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+  }
+
+  header nav .nav-sections .default-content-wrapper > ul > li {
+    height: auto !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  header nav .nav-sections .nav-link,
+  header nav .nav-sections .nav-trigger {
+    width: 100% !important;
+    justify-content: space-between !important;
+    padding: 1.15rem 0 !important;
+    font-size: 1.0625rem !important;
+    transform: none !important;
+  }
+
+  /* Keep carets visible on mobile so users know items expand */
+  header nav .nav-caret {
+    opacity: 1 !important;
+    position: static !important;
+    transform: none !important;
+    transition: transform 0.25s ease !important;
+  }
+
+  header nav .nav-drop[aria-expanded='true'] .nav-caret-down {
+    transform: rotate(180deg) !important;
+  }
+
+  /* Mobile Accordion Dropdowns (Single column, stacked inline) */
+  header nav .nav-sections .nav-drop > ul,
+  header nav .nav-sections .default-content-wrapper > ul > li:nth-last-child(-n+2).nav-drop > ul {
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    left: auto !important;
+    right: auto !important;
+    padding: 0 0 1.25rem 0.75rem !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: none !important;
+    grid-template-columns: 1fr !important;
+    grid-template-rows: auto !important;
+    grid-auto-flow: row !important;
+    gap: 1.15rem !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  header nav .nav-sections .nav-drop[aria-expanded='true'] > ul {
+    display: grid !important;
+  }
+
+  /* Compact right tools & search overlay on mobile */
+  header nav .nav-tools {
+    gap: 1rem !important;
+  }
+
+  header nav .nav-tools a,
+  header nav .nav-tools .nav-contact-btn {
+    padding: 0.55rem 1.2rem !important;
+    font-size: 0.875rem !important;
+  }
+
+  header .nav-search-panel {
+    padding: 0 1rem !important;
+  }
+
+  header .nav-search-card {
+    padding: 1.75rem 1.5rem !important;
+  }
+}
+

@@ -74,9 +74,10 @@ export default async function decorate(block) {
           if (subP) subP.replaceWith(...subP.childNodes);
 
           const rawText = subLi.textContent.trim();
-          const dashMatch = rawText.match(/^([^-\u2013\u2014]+?)\s*[-\u2013\u2014]\s*(.+)$/s);
+          const dashMatch = rawText.match(/^(.+?)\s+[-\u2013\u2014]\s+(.+)$/s);
           const isFirstItem = subLi === subMenu.firstElementChild;
-          const isIntroLine = isFirstItem && !dashMatch && rawText.length > 30;
+          const isIntroLine = isFirstItem && !dashMatch && /^(see|find)\s/i.test(rawText);
+
 
           if (isIntroLine) {
             subLi.classList.add('dropdown-intro-tagline');
@@ -169,6 +170,24 @@ export default async function decorate(block) {
     toolsWrapper.innerHTML = `<ul><li><button type="button" class="nav-search-btn" aria-label="Search">${SEARCH_ICON_SVG}</button></li><li><a href="/contact" class="nav-contact-btn">Contact us</a></li></ul>`;
   }
   navTools.append(toolsWrapper);
+    const hamburger = document.createElement('button');
+  hamburger.type = 'button';
+  hamburger.className = 'nav-hamburger';
+  hamburger.setAttribute('aria-label', 'Open navigation');
+  hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.innerHTML = '<span></span><span></span><span></span>';
+  navTools.append(hamburger);
+
+  hamburger.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = nav.getAttribute('aria-expanded') === 'true';
+    nav.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    hamburger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+    hamburger.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
+    document.body.style.overflow = isOpen ? '' : 'hidden';
+    if (!isOpen) toggleSearch(false);
+  });
+
 
   const searchPanel = document.createElement('div');
   searchPanel.className = 'nav-search-panel';
