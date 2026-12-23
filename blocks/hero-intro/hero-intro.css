@@ -81,3 +81,75 @@
     transform: translateY(0);
   }
 }
+
+/* Full-bleed hero-intro with geometric bottom mask */
+main .hero-intro-container,
+main .section.hero-intro-container {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  background: transparent !important;
+}
+main .hero-intro-wrapper {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.hero-intro {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  background-color: #101223 !important;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem 8rem !important;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), 68% 100%, 0 calc(100% - 45px));
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), 68% 100%, 0 calc(100% - 45px));
+  z-index: 2;
+}
+main .hero-intro-container + .section {
+  margin-top: -90px !important;
+  padding-top: 110px !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Knock out the solid black background on body, main, and hero-intro wrappers */
+html,
+body,
+main,
+main .hero-intro-container,
+main .section.hero-intro-container,
+main .hero-intro-wrapper {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Pull the section right below hero-intro all the way up behind the angled cut */
+main .hero-intro-container + .section,
+main .parallax-container {
+  margin-top: -100px !important;
+  padding-top: 0 !important;
+  position: relative;
+  z-index: 1;
+}
+
+main .hero-intro-container + .section > div,
+main .parallax-wrapper,
+main .parallax {
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+/* Pull the section below hero-intro up into the clipped bottom triangles so zero white shows */
+.hero-intro {
+  margin-bottom: -95px !important;
+}
+
+main .hero-intro-container + .section {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}

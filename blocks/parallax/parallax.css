@@ -55,3 +55,12 @@ main > .section.parallax-container > .parallax-wrapper {
   from { transform: translateY(-12px); }
   to { transform: translateY(12px); }
 }
+
+/* Make the section and parallax block backgrounds completely transparent */
+main .parallax-container,
+main .parallax-wrapper,
+.parallax,
+.parallax > div {
+  background: transparent !important;
+  background-color: transparent !important;
+}
