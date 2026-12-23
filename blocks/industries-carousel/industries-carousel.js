@@ -159,7 +159,7 @@ export default async function decorate(block) {
         introCol.append(eyebrow, h2, descP, cta);
       }
 
-      // Rows 2..N (index 2+) = Cards (Col A = Image URL, Col B = Title, Col C = Subtitle, Col D = Detail, Col E = Link)
+      // Rows 2..N (index 2+) = Cards
       cards = rows.slice(2).filter((cols) => cols[0] || cols[1]).map((cols, idx) => {
         const [imgSrc, title = '', subtitle = '', detail = '', href = '#'] = cols;
         const card = buildCarouselCard({ imgSrc, title, subtitle, detail, href }, idx);
@@ -209,9 +209,9 @@ export default async function decorate(block) {
 
   if (!cards.length) return;
 
-  // Bottom Controls Bar
+    // Bottom Controls Bar (Starts paused; user clicks Play to start autoplay)
   let activeIndex = 0;
-  let isPlaying = true;
+  let isPlaying = false;
   let autoplayTimer = null;
 
   const controlsBar = document.createElement('div');
@@ -220,8 +220,8 @@ export default async function decorate(block) {
   const pauseBtn = document.createElement('button');
   pauseBtn.type = 'button';
   pauseBtn.className = 'industries-pause-btn';
-  pauseBtn.setAttribute('aria-label', 'Pause carousel');
-  pauseBtn.textContent = '❚❚';
+  pauseBtn.setAttribute('aria-label', 'Play carousel');
+  pauseBtn.textContent = '▶';
 
   const progressTrack = document.createElement('div');
   progressTrack.className = 'industries-progress-track';
@@ -248,13 +248,20 @@ export default async function decorate(block) {
   controlsBar.append(pauseBtn, progressTrack, navArrows);
 
   function setActiveSlide(newIndex) {
-    activeIndex = (newIndex + cards.length) % cards.length;
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 16;
+
+    if (newIndex > activeIndex && atEnd) {
+      activeIndex = 0;
+    } else {
+      activeIndex = (newIndex + cards.length) % cards.length;
+    }
+
     cards.forEach((c, i) => c.classList.toggle('is-active', i === activeIndex));
 
     const targetCard = cards[activeIndex];
     if (targetCard) {
       track.scrollTo({
-        left: targetCard.offsetLeft - track.offsetLeft,
+        left: targetCard.offsetLeft,
         behavior: 'smooth',
       });
     }
@@ -266,28 +273,31 @@ export default async function decorate(block) {
   function startAutoplay() {
     clearInterval(autoplayTimer);
     if (!isPlaying) return;
-    autoplayTimer = setInterval(() => setActiveSlide(activeIndex + 1), 4500);
+    autoplayTimer = setInterval(() => {
+      setActiveSlide(activeIndex + 1);
+    }, 3500);
   }
 
   pauseBtn.addEventListener('click', () => {
     isPlaying = !isPlaying;
     pauseBtn.textContent = isPlaying ? '❚❚' : '▶';
-    if (isPlaying) startAutoplay();
-    else clearInterval(autoplayTimer);
+    pauseBtn.setAttribute('aria-label', isPlaying ? 'Pause carousel' : 'Play carousel');
+    if (isPlaying) {
+      setActiveSlide(activeIndex + 1);
+      startAutoplay();
+    } else {
+      clearInterval(autoplayTimer);
+    }
   });
 
   prevBtn.addEventListener('click', () => {
     setActiveSlide(activeIndex - 1);
-    startAutoplay();
+    if (isPlaying) startAutoplay();
   });
 
   nextBtn.addEventListener('click', () => {
     setActiveSlide(activeIndex + 1);
-    startAutoplay();
-  });
-
-  cards.forEach((card, idx) => {
-    card.addEventListener('mouseenter', () => setActiveSlide(idx));
+    if (isPlaying) startAutoplay();
   });
 
   carouselCol.append(track, controlsBar);
@@ -295,5 +305,4 @@ export default async function decorate(block) {
   block.replaceChildren(layout);
 
   setActiveSlide(0);
-  startAutoplay();
 }

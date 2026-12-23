@@ -2,14 +2,14 @@
 .section.industries-section {
   background-color: #0b0e18;
   color: #ffffff;
-  padding: 100px 0 110px 24px;
+  padding: 0px 0 110px 32px;
   overflow: hidden;
   font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
 }
 
 .section.industries-section > div {
-  max-width: 1440px;
-  margin-left: auto;
+  max-width: none;
+  margin-left: max(0px, calc((100vw - 1240px) / 2));
   margin-right: 0;
 }
 
@@ -95,6 +95,7 @@ a.industries-intro-cta:hover {
 }
 
 .industries-track {
+  position: relative;
   display: flex;
   gap: 22px;
   overflow-x: auto;
@@ -133,28 +134,35 @@ a.industries-card:any-link {
   }
 }
 
-/* Bottom Photography + Soft White Top Fade */
+/* Bottom Photography + Smooth Zoom & Blur on Hover */
 .industries-card-media {
   position: absolute;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
 }
 
 .industries-card-media picture,
 .industries-card-media img {
   width: 100%;
-  height: 100%;
+  height: 101%;
   object-fit: cover;
   object-position: center bottom;
   display: block;
-  transition: transform 0.5s ease;
+  transform: scale(1);
+  filter: blur(0px);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.industries-card:hover .industries-card-media img {
-  transform: scale(1.04);
+/* Pronounced Zoom + Soft Blur when rolling over the card */
+.industries-card:hover .industries-card-media img,
+.industries-card:focus-visible .industries-card-media img {
+  transform: scale(1.12);
+  filter: blur(5px);
 }
 
-/* White top-to-transparent gradient over the photo */
+/* White top-to-transparent gradient over the photo (10% lighter/higher fade) */
 .industries-card-media::after {
   content: '';
   position: absolute;
@@ -162,25 +170,23 @@ a.industries-card:any-link {
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    #ffffff 36%,
-    rgba(255, 255, 255, 0.88) 56%,
-    rgba(255, 255, 255, 0.2) 78%,
-    rgba(255, 255, 255, 0) 100%
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.78) 20%,
+    rgba(255, 255, 255, 0.14) 58%,
+    rgba(255, 255, 255, 0) 90%
   );
-  transition: background 0.35s ease;
+  transition: background 0.4s ease;
   pointer-events: none;
 }
-
-/* Deepen white fade slightly on active/hovered card so the extra detail paragraph is crisp */
-.industries-card.is-active .industries-card-media::after,
-.industries-card:hover .industries-card-media::after {
+/* Frosted white wash on hover so the revealed paragraph and "Learn more" read crisply */
+.industries-card:hover .industries-card-media::after,
+.industries-card:focus-visible .industries-card-media::after {
   background: linear-gradient(
     180deg,
     #ffffff 0%,
-    #ffffff 48%,
-    rgba(255, 255, 255, 0.92) 68%,
-    rgba(255, 255, 255, 0.35) 86%,
-    rgba(255, 255, 255, 0.15) 100%
+    #ffffff 54%,
+    rgba(255, 255, 255, 0.84) 76%,
+    rgba(255, 255, 255, 0.52) 100%
   );
 }
 
@@ -188,6 +194,7 @@ a.industries-card:any-link {
 .industries-card-content {
   position: relative;
   z-index: 1;
+  padding-bottom: 36px;
 }
 
 .industries-card-title {
@@ -206,7 +213,7 @@ a.industries-card:any-link {
   margin: 0 0 12px;
 }
 
-/* Detail Paragraph: Hidden until active/hovered */
+/* Detail Paragraph: Hidden until card hover */
 .industries-card-detail {
   font-size: 0.85rem;
   line-height: 1.55;
@@ -215,45 +222,51 @@ a.industries-card:any-link {
   opacity: 0;
   max-height: 0;
   overflow: hidden;
-  transform: translateY(8px);
-  transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.35s ease;
+  transform: translateY(10px);
+  transition: opacity 0.35s ease,
+              transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              max-height 0.4s ease;
 }
 
-.industries-card.is-active .industries-card-detail,
-.industries-card:hover .industries-card-detail {
+.industries-card:hover .industries-card-detail,
+.industries-card:focus-visible .industries-card-detail {
   opacity: 1;
-  max-height: 140px;
+  max-height: 150px;
   transform: translateY(0);
 }
 
-/* Bottom Left "Learn more ->" inside active/hovered card */
+/* Bottom Left "Learn more ->": Flies up from bottom on hover */
 .industries-card-cta {
   position: relative;
   z-index: 1;
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   font-size: 0.875rem;
   font-weight: 700;
   color: #0f172a;
+  text-decoration: none !important;
   opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(16px);
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.05s,
+              transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.05s;
 }
 
 .industries-card-arrow {
   display: inline-block;
-  transition: transform 0.25s ease;
+  transition: transform 0.25s ease 0.1s;
 }
 
-.industries-card.is-active .industries-card-cta,
-.industries-card:hover .industries-card-cta {
+.industries-card:hover .industries-card-cta,
+.industries-card:focus-visible .industries-card-cta {
   opacity: 1;
   transform: translateY(0);
 }
 
-.industries-card:hover .industries-card-arrow {
-  transform: translateX(5px);
+.industries-card:hover .industries-card-arrow,
+.industries-card:focus-visible .industries-card-arrow {
+  transform: translateX(6px);
 }
 
 /* Bottom Carousel Controls (Pause | Progress Line | Arrows) */
@@ -271,7 +284,7 @@ a.industries-card:any-link {
   border: none !important;
   padding: 4px 6px !important;
   color: #ffffff;
-  font-size: 0.75rem;
+  font-size: 2.75rem;
   letter-spacing: 1px;
   cursor: pointer;
 }
