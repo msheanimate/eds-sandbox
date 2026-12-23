@@ -1,12 +1,88 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
+// Reusable inline SVG icons for carets, search toggle, and close state
 const RIGHT_CARET_SVG = '<svg class="nav-caret nav-caret-right" width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="M1.5 1.5L6 6L1.5 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const DOWN_CARET_SVG = '<svg class="nav-caret nav-caret-down" width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1.5 1.5L6 6L10.5 1.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const SEARCH_ICON_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>';
 const CLOSE_ICON_SVG = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
+const SUGGESTED_TERMS = ['Co-Innovation', 'Adobe', 'Acquia', 'CDP', 'Salesforce', 'Google'];
+
+/**
+ * Formats an individual sub-menu item into a structured title + optional description card.
+ */
+function decorateDropdownItem(subLi, isFirstItem) {
+  const subP = subLi.querySelector(':scope > p');
+  if (subP) subP.replaceWith(...subP.childNodes);
+
+  const rawText = subLi.textContent.trim();
+  // Require spaces around dashes so hyphenated words (e.g., "AI-Enhanced") stay intact
+  const dashMatch = rawText.match(/^(.+?)\s+[-\u2013\u2014]\s+(.+)$/s);
+  const isIntroLine = isFirstItem && !dashMatch && /^(see|find)\s/i.test(rawText);
+
+  if (isIntroLine) {
+    subLi.classList.add('dropdown-intro-tagline');
+    subLi.textContent = rawText;
+    return;
+  }
+
+  const existingLink = subLi.querySelector(':scope > a');
+  if (existingLink) {
+    existingLink.classList.add('dropdown-item-title');
+    const linkDashMatch = existingLink.textContent.trim().match(/^(.+?)\s+[-\u2013\u2014]\s+(.+)$/s);
+
+    if (linkDashMatch) {
+      const [, cleanTitle, inlineDesc] = linkDashMatch;
+      existingLink.textContent = cleanTitle.trim();
+      const descSpan = document.createElement('span');
+      descSpan.className = 'dropdown-item-desc';
+      descSpan.textContent = inlineDesc.trim();
+      subLi.append(descSpan);
+    } else {
+      const trailingNodes = [...subLi.childNodes].filter(
+        (node) => node !== existingLink && node.textContent.trim().length > 0,
+      );
+      if (trailingNodes.length > 0) {
+        const rawDesc = trailingNodes
+          .map((n) => n.textContent)
+          .join(' ')
+          .replace(/^\s*[-\u2013\u2014]\s*/, '')
+          .trim();
+        trailingNodes.forEach((n) => n.remove());
+
+        if (rawDesc) {
+          const descSpan = document.createElement('span');
+          descSpan.className = 'dropdown-item-desc';
+          descSpan.textContent = rawDesc;
+          subLi.append(descSpan);
+        }
+      }
+    }
+  } else if (dashMatch) {
+    const [, titleText, descText] = dashMatch;
+    subLi.textContent = '';
+    const a = document.createElement('a');
+    a.href = '#';
+    a.className = 'dropdown-item-title';
+    a.textContent = titleText.trim();
+
+    const descSpan = document.createElement('span');
+    descSpan.className = 'dropdown-item-desc';
+    descSpan.textContent = descText.trim();
+    subLi.append(a, descSpan);
+  } else {
+    subLi.textContent = '';
+    const a = document.createElement('a');
+    a.href = '#';
+    a.className = 'dropdown-item-title';
+    a.textContent = rawText;
+    subLi.append(a);
+  }
+}
+
 export default async function decorate(block) {
+  // 1. Load the authored navigation fragment (defaults to /nav)
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
@@ -16,6 +92,7 @@ export default async function decorate(block) {
   nav.id = 'nav';
   nav.setAttribute('aria-expanded', 'false');
 
+  // 2. Build the left brand logo container
   const brandPic = fragment.querySelector('picture, img');
   const brandLink = brandPic?.closest('a');
   const lists = [...fragment.querySelectorAll('ul')].filter((ul) => !ul.parentElement.closest('ul'));
@@ -31,6 +108,7 @@ export default async function decorate(block) {
     navBrand.append(a);
   }
 
+  // 3. Build primary navigation links and multi-column dropdown menus
   const navSections = document.createElement('div');
   navSections.className = 'nav-sections';
 
@@ -59,77 +137,23 @@ export default async function decorate(block) {
         const textNodes = [...li.childNodes].filter(
           (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim().length > 0,
         );
-        const labelText = topLink ? topLink.textContent.trim() : textNodes.map((n) => n.textContent.trim()).join(' ');
+        const labelText = topLink
+          ? topLink.textContent.trim()
+          : textNodes.map((n) => n.textContent.trim()).join(' ');
 
         if (topLink) topLink.remove();
         textNodes.forEach((n) => n.remove());
 
+        // Replace top-level text with an accessible dropdown trigger button
         const trigger = document.createElement('button');
         trigger.type = 'button';
         trigger.className = 'nav-trigger';
         trigger.innerHTML = `<span>${labelText}</span>${DOWN_CARET_SVG}`;
         li.insertBefore(trigger, subMenu);
-        subMenu.querySelectorAll(':scope > li').forEach((subLi) => {
-          const subP = subLi.querySelector(':scope > p');
-          if (subP) subP.replaceWith(...subP.childNodes);
 
-          const rawText = subLi.textContent.trim();
-          const dashMatch = rawText.match(/^(.+?)\s+[-\u2013\u2014]\s+(.+)$/s);
-          const isFirstItem = subLi === subMenu.firstElementChild;
-          const isIntroLine = isFirstItem && !dashMatch && /^(see|find)\s/i.test(rawText);
-
-
-          if (isIntroLine) {
-            subLi.classList.add('dropdown-intro-tagline');
-            subLi.textContent = rawText;
-            return;
-          }
-
-          const existingLink = subLi.querySelector(':scope > a');
-          if (existingLink) {
-            existingLink.classList.add('dropdown-item-title');
-            const linkDashMatch = existingLink.textContent.trim().match(/^([^-\u2013\u2014]+?)\s*[-\u2013\u2014]\s*(.+)$/s);
-            if (linkDashMatch) {
-              const [, cleanTitle, inlineDesc] = linkDashMatch;
-              existingLink.textContent = cleanTitle.trim();
-              const descSpan = document.createElement('span');
-              descSpan.className = 'dropdown-item-desc';
-              descSpan.textContent = inlineDesc.trim();
-              subLi.append(descSpan);
-            } else {
-              const trailingNodes = [...subLi.childNodes].filter(
-                (node) => node !== existingLink && node.textContent.trim().length > 0,
-              );
-              if (trailingNodes.length > 0) {
-                const rawDesc = trailingNodes.map((n) => n.textContent).join(' ').replace(/^\s*[-\u2013\u2014]\s*/, '').trim();
-                trailingNodes.forEach((n) => n.remove());
-                if (rawDesc) {
-                  const descSpan = document.createElement('span');
-                  descSpan.className = 'dropdown-item-desc';
-                  descSpan.textContent = rawDesc;
-                  subLi.append(descSpan);
-                }
-              }
-            }
-          } else if (dashMatch) {
-            const [, titleText, descText] = dashMatch;
-            subLi.textContent = '';
-            const a = document.createElement('a');
-            a.href = '#';
-            a.className = 'dropdown-item-title';
-            a.textContent = titleText.trim();
-            const descSpan = document.createElement('span');
-            descSpan.className = 'dropdown-item-desc';
-            descSpan.textContent = descText.trim();
-            subLi.append(a, descSpan);
-          } else {
-            subLi.textContent = '';
-            const a = document.createElement('a');
-            a.href = '#';
-            a.className = 'dropdown-item-title';
-            a.textContent = rawText;
-            subLi.append(a);
-          }
+        // Format every sub-item inside the dropdown
+        subMenu.querySelectorAll(':scope > li').forEach((subLi, idx) => {
+          decorateDropdownItem(subLi, idx === 0);
         });
 
         trigger.addEventListener('click', (e) => {
@@ -140,6 +164,7 @@ export default async function decorate(block) {
           li.setAttribute('aria-expanded', expanded ? 'false' : 'true');
         });
       } else {
+        // Standalone top-level link (e.g., Bounteous Arc)
         const link = li.querySelector('a');
         if (link) {
           link.classList.add('nav-link');
@@ -149,7 +174,7 @@ export default async function decorate(block) {
       }
     });
   }
-
+  // 4. Build right-side utility tools (Search icon, Contact CTA, and mobile hamburger button)
   const navTools = document.createElement('div');
   navTools.className = 'nav-tools';
   const toolsWrapper = document.createElement('div');
@@ -170,7 +195,8 @@ export default async function decorate(block) {
     toolsWrapper.innerHTML = `<ul><li><button type="button" class="nav-search-btn" aria-label="Search">${SEARCH_ICON_SVG}</button></li><li><a href="/contact" class="nav-contact-btn">Contact us</a></li></ul>`;
   }
   navTools.append(toolsWrapper);
-    const hamburger = document.createElement('button');
+
+  const hamburger = document.createElement('button');
   hamburger.type = 'button';
   hamburger.className = 'nav-hamburger';
   hamburger.setAttribute('aria-label', 'Open navigation');
@@ -178,21 +204,42 @@ export default async function decorate(block) {
   hamburger.innerHTML = '<span></span><span></span><span></span>';
   navTools.append(hamburger);
 
+  // Helper to open/close the mobile drawer and lock background scrolling
+  const setMobileNavOpen = (isOpen) => {
+    nav.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    hamburger.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+    if (isOpen) toggleSearch(false);
+  };
+
   hamburger.addEventListener('click', (e) => {
     e.stopPropagation();
-    const isOpen = nav.getAttribute('aria-expanded') === 'true';
-    nav.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-    hamburger.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
-    hamburger.setAttribute('aria-label', isOpen ? 'Open navigation' : 'Close navigation');
-    document.body.style.overflow = isOpen ? '' : 'hidden';
-    if (!isOpen) toggleSearch(false);
+    const isCurrentlyOpen = nav.getAttribute('aria-expanded') === 'true';
+    setMobileNavOpen(!isCurrentlyOpen);
   });
 
-
+  // 5. Build the full-width search overlay panel and suggested term chips
   const searchPanel = document.createElement('div');
   searchPanel.className = 'nav-search-panel';
   searchPanel.setAttribute('aria-hidden', 'true');
-  searchPanel.innerHTML = `<div class="nav-search-card"><form class="nav-search-form"><span class="nav-search-input-icon">${SEARCH_ICON_SVG}</span><input type="search" name="q" placeholder="Discover more..." aria-label="Search" autocomplete="off" /><button type="submit" class="nav-search-submit" aria-label="Submit search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button></form><div class="nav-search-suggestions"><p class="nav-search-suggestions-label">Suggested Search Terms</p><div class="nav-search-tags">${['Co-Innovation', 'Adobe', 'Acquia', 'CDP', 'Salesforce', 'Google'].map((term) => `<button type="button" class="nav-search-tag" data-term="${term}">${term}</button>`).join('')}</div></div></div>`;
+  searchPanel.innerHTML = `
+    <div class="nav-search-card">
+      <form class="nav-search-form">
+        <span class="nav-search-input-icon">${SEARCH_ICON_SVG}</span>
+        <input type="search" name="q" placeholder="Discover more..." aria-label="Search" autocomplete="off" />
+        <button type="submit" class="nav-search-submit" aria-label="Submit search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+      </form>
+      <div class="nav-search-suggestions">
+        <p class="nav-search-suggestions-label">Suggested Search Terms</p>
+        <div class="nav-search-tags">
+          ${SUGGESTED_TERMS.map((term) => `<button type="button" class="nav-search-tag" data-term="${term}">${term}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+  `;
 
   const searchBtn = toolsWrapper.querySelector('.nav-search-btn');
   const searchInput = searchPanel.querySelector('input');
@@ -200,7 +247,10 @@ export default async function decorate(block) {
 
   toggleSearch = (forceState) => {
     const isOpen = typeof forceState === 'boolean' ? forceState : searchPanel.getAttribute('aria-hidden') === 'true';
-    if (isOpen) closeAllDropdowns();
+    if (isOpen) {
+      closeAllDropdowns();
+      setMobileNavOpen(false);
+    }
     searchPanel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
     if (searchBtn) {
       searchBtn.innerHTML = isOpen ? CLOSE_ICON_SVG : SEARCH_ICON_SVG;
@@ -227,6 +277,7 @@ export default async function decorate(block) {
     });
   });
 
+  // 6. Close open dropdowns, search overlay, or mobile drawer on outside click or Escape key
   document.addEventListener('click', (e) => {
     const clickedInsideSearchBox = searchCard && searchCard.contains(e.target);
     const clickedSearchBtn = searchBtn && searchBtn.contains(e.target);
@@ -242,9 +293,11 @@ export default async function decorate(block) {
     if (e.key === 'Escape') {
       closeAllDropdowns();
       toggleSearch(false);
+      setMobileNavOpen(false);
     }
   });
 
+  // 7. Assemble and mount the complete header bar
   nav.append(navBrand, navSections, navTools);
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';

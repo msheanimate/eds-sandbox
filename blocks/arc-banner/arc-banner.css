@@ -1,0 +1,93 @@
+.arc-banner-wrapper {
+  max-width: unset !important;
+  padding: 0 !important;
+}
+
+.arc-banner {
+  background-color: #0a111d;
+  color: #ffffff;
+  padding: 80px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.arc-banner > div {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 48px;
+}
+
+@media (width >= 900px) {
+  .arc-banner > div {
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 64px;
+  }
+}
+
+.arc-banner-media {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0;
+}
+
+.arc-banner-media::before {
+  content: '';
+  position: absolute;
+  width: 75%;
+  height: 160px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(116, 75, 224, 0.4) 0%,
+    rgba(64, 128, 240, 0.14) 45%,
+    transparent 75%
+  );
+  filter: blur(24px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.arc-banner-media img {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.arc-banner-content p {
+  color: #f3f4f6;
+  font-size: 1.125rem;
+  line-height: 1.55;
+  margin: 0 0 28px;
+  max-width: 420px;
+}
+
+.arc-banner-cta-wrap {
+  margin: 0;
+}
+
+.arc-banner a.arc-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 32px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #3ea6ff 0%, #8b5cf6 100%);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.arc-banner a.arc-banner-cta:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.45);
+  color: #ffffff;
+}

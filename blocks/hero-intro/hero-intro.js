@@ -1,23 +1,31 @@
+/**
+ * Decorates the hero-intro block by extracting an optional logo and up to two
+ * lines of text (headline + subheader), rebuilding clean semantic markup, and
+ * triggering the sequenced CSS entrance animation.
+ */
 export default function decorate(block) {
+  // 1. Capture the first authored logo (<picture> or standalone <img>)
   const logo = block.querySelector('picture, img');
 
-  // Grab every non-empty text line in the block, regardless of tag (h1, h2, p, div)
-  const textLines = [...block.querySelectorAll('h1, h2, h3, h4, p, div')]
-    .filter((el) => el.children.length === 0 && el.textContent.trim().length > 0)
-    .map((el) => el.textContent.trim());
+  // 2. Collect unique, non-empty leaf text lines regardless of authored tag
+  const leafNodes = [...block.querySelectorAll('h1, h2, h3, h4, p, div')].filter(
+    (el) => el.children.length === 0 && el.textContent.trim().length > 0,
+  );
 
-  // Fallback if text was placed directly inside a cell without inner tags
-  if (textLines.length === 0) {
-    block.innerText
+  let textLines = [...new Set(leafNodes.map((el) => el.textContent.trim()))];
+
+  // Fallback: split raw text lines if authored directly inside a table cell without inner tags
+  if (!textLines.length) {
+    textLines = block.textContent
       .split('\n')
       .map((line) => line.trim())
-      .filter(Boolean)
-      .forEach((line) => textLines.push(line));
+      .filter(Boolean);
   }
 
+  // Clear raw table markup before mounting structured elements
   block.textContent = '';
 
-  // 1. Logo
+  // 3. Mount the logo wrapper if an image was provided
   if (logo) {
     const logoWrap = document.createElement('div');
     logoWrap.className = 'hero-intro-logo';
@@ -25,27 +33,30 @@ export default function decorate(block) {
     block.append(logoWrap);
   }
 
-  // 2. Heading (1st line of text) & Subheader (2nd line of text)
-  const contentWrap = document.createElement('div');
-  contentWrap.className = 'hero-intro-content';
+  // 4. Mount the primary headline (line 1) and subheader (line 2)
+  const [titleText, subtitleText] = textLines;
+  if (titleText || subtitleText) {
+    const contentWrap = document.createElement('div');
+    contentWrap.className = 'hero-intro-content';
 
-  if (textLines[0]) {
-    const h1 = document.createElement('h1');
-    h1.className = 'hero-intro-title';
-    h1.textContent = textLines[0];
-    contentWrap.append(h1);
+    if (titleText) {
+      const h1 = document.createElement('h1');
+      h1.className = 'hero-intro-title';
+      h1.textContent = titleText;
+      contentWrap.append(h1);
+    }
+
+    if (subtitleText) {
+      const p = document.createElement('p');
+      p.className = 'hero-intro-subtitle';
+      p.textContent = subtitleText;
+      contentWrap.append(p);
+    }
+
+    block.append(contentWrap);
   }
 
-  if (textLines[1]) {
-    const p = document.createElement('p');
-    p.className = 'hero-intro-subtitle';
-    p.textContent = textLines[1];
-    contentWrap.append(p);
-  }
-
-  block.append(contentWrap);
-
-  // 3. Trigger animation
+  // 5. Wait two animation frames so initial CSS states paint before triggering transitions
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       block.classList.add('is-visible');

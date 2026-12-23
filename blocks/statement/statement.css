@@ -1,0 +1,57 @@
+
+
+main{
+    background: #0a111d;
+}
+
+main .section.statement-container {
+  background-color: #0a111d !important;
+  color: #ffffff !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 6.5rem 0 !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+main .section.statement-container .statement-wrapper {
+  max-width: 1040px !important;
+  margin: 0 auto !important;
+  padding: 0 2.5rem !important;
+}
+
+/* Target .statement, its inner divs, and p tags with high specificity so styles.css cannot override it */
+main .section.statement-container .statement,
+main .section.statement-container .statement > div > div,
+main .section.statement-container .statement p {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(1.85rem, 3.3vw, 2.65rem) !important;
+  font-weight: 300 !important;
+  line-height: 1.38 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center !important;
+  margin: 0 !important;
+}
+
+/* First bold phrase: sky-blue to electric-violet gradient */
+main .section.statement-container .statement strong:nth-of-type(1) {
+  display: inline-block !important;
+  font-weight: 700 !important;
+  background: linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #8b5cf6 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* Second bold phrase: electric-violet to sky-blue mirrored gradient */
+main .section.statement-container .statement strong:nth-of-type(2) {
+  display: inline-block !important;
+  font-weight: 700 !important;
+  background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 45%, #38bdf8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}

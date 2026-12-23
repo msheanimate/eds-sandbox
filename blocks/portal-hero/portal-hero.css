@@ -275,4 +275,161 @@ main .portal-hero-container + .section {
   transform: scale(1.1);
 }
 
+@media (max-width: 768px) {
+  .portal-hero-controls {
+    top: auto !important;
+    bottom: 3.25rem !important;
+    left: 50% !important;
+    right: auto !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .portal-hero-dots {
+    flex-direction: row !important;
+    gap: 1.75rem !important;
+  }
+
+  .portal-connector-line {
+    top: 50% !important;
+    bottom: auto !important;
+    left: 6px !important;
+    right: 6px !important;
+    width: auto !important;
+    height: 2px !important;
+    transform: translateY(-50%) !important;
+  }
+}
+/* Bounteous-style Hero Typography & Color Hierarchy */
+.portal-hero-content {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1. Eyebrow tag (uppercase turquoise with wide tracking) */
+.portal-hero-content p:first-child strong {
+  display: inline-block;
+  font-size: 0.8125rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #29f0e3 !important;
+  margin-bottom: 1.1rem !important;
+}
+
+/* 2. Oversized pure white display headline */
+.portal-hero-content h1 {
+  font-size: clamp(2.75rem, 5.2vw, 4.25rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.03em !important;
+  color: #ffffff !important;
+  margin: 0 0 1.35rem !important;
+}
+
+/* 3. Bounteous signature turquoise-to-violet gradient for <span> or <em> words in H1 */
+.portal-hero-content h1 span,
+.portal-hero-content h1 em {
+  font-style: normal !important;
+  background: linear-gradient(90deg, #29f0e3 0%, #6366f1 55%, #a855f7 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+/* 4. Subheader copy in soft slate-lavender */
+.portal-hero-content p:not(:first-child):not(:last-child) {
+  font-size: 1.1875rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  color: #c4c6d6 !important;
+  max-width: 560px;
+  margin: 0 0 2.25rem !important;
+}
+
+/* 5. Bounteous dark pill CTA button with turquoise hover border & glow */
+.portal-hero-content a {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 0.85rem 2.1rem !important;
+  border-radius: 9999px !important;
+  background-color: #242636 !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-decoration: none !important;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease !important;
+}
+
+.portal-hero-content a:hover {
+  background-color: rgba(41, 240, 227, 0.14) !important;
+  border-color: #29f0e3 !important;
+  color: #29f0e3 !important;
+  transform: translateY(-2px) !important;
+}
+/* Apply the Bounteous turquoise-to-violet gradient directly to the H1 headline */
+.portal-hero-content h1 {
+  font-size: clamp(2.75rem, 5.2vw, 4.25rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.03em !important;
+  background: linear-gradient(90deg, #ffffff 0%, #29f0e3 55%, #a855f7 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  margin: 0 0 1.35rem !important;
+}
+
+/* Force two-tone white + indigo-to-sky-blue gradient on span highlights */
+.portal-hero-content h1 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+.portal-hero-content h1 span,
+.portal-hero-content h1 em {
+  display: inline-block !important;
+  font-style: normal !important;
+  background: linear-gradient(90deg, #6b5ce7 0%, #5b8def 55%, #38bdf8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+/* Remove the pill oval and style the CTA as clean text with a right arrow */
+.portal-hero-content a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  font-size: 1.0625rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  text-decoration: none !important;
+  transition: color 0.2s ease !important;
+}
+
+.portal-hero-content a::after {
+  content: '\2192';
+  display: inline-block;
+  font-size: 1.15em;
+  line-height: 1;
+  transition: transform 0.25s ease;
+}
+
+.portal-hero-content a:hover {
+  background-color: transparent !important;
+  border: none !important;
+  color: #b8bad0 !important;
+  transform: none !important;
+}
+
+.portal-hero-content a:hover::after {
+  transform: translateX(5px);
+}
+
+
 
