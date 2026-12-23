@@ -188,3 +188,92 @@ main .portal-hero-wrapper {
   border-color: #29f0e3;
   color: #29f0e3;
 }
+/* Geometric bottom mask on Portal Hero + zero-gap pull-up for the next section */
+.portal-hero {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), 68% 100%, 0 calc(100% - 45px)) !important;
+  -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), 68% 100%, 0 calc(100% - 45px)) !important;
+  margin-bottom: -95px !important;
+  z-index: 2;
+}
+
+/* Lift slide controls slightly so they sit cleanly above the geometric bottom cut */
+.portal-hero-controls {
+  bottom: 4.5rem !important;
+}
+
+/* Remove top padding from the section below so it tucks right behind the angled cut */
+main .portal-hero-container + .section {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  position: relative;
+  z-index: 1;
+}
+
+/* Hide old arrows and position connected dots on the middle-right */
+.portal-hero-arrows {
+  display: none !important;
+}
+
+.portal-hero-controls {
+  position: absolute !important;
+  top: 50% !important;
+  bottom: auto !important;
+  left: auto !important;
+  right: 3rem !important;
+  transform: translateY(-50%) !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 0 !important;
+  z-index: 10;
+}
+
+.portal-hero-dots {
+  position: relative;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 1.75rem !important;
+}
+
+/* Continuous vertical line connecting the three dots */
+.portal-connector-line {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  background: linear-gradient(180deg, rgba(41, 240, 227, 0.45), rgba(255, 255, 255, 0.25));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Individual circular dots sitting on top of the connecting line */
+.portal-dot {
+  position: relative;
+  z-index: 2;
+  width: 12px !important;
+  height: 12px !important;
+  border-radius: 50% !important;
+  background-color: #101223 !important;
+  border: 2px solid rgba(255, 255, 255, 0.55) !important;
+  padding: 0 !important;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.portal-dot:hover {
+  border-color: #29f0e3 !important;
+  transform: scale(1.15);
+}
+
+.portal-dot.is-active {
+  width: 14px !important;
+  height: 14px !important;
+  background-color: #29f0e3 !important;
+  border-color: #29f0e3 !important;
+  box-shadow: 0 0 12px rgba(41, 240, 227, 0.75) !important;
+  transform: scale(1.1);
+}
+
+
