@@ -1,18 +1,22 @@
 /* Full-bleed dark section styling */
 .section.solutions-section {
-    background-color: #0b0e18;
-    background-image: radial-gradient( ellipse 79% 48% at 48% -4%, rgba(67, 56, 202, 0.22) 33%, transparent 53% );
-    color: #ffffff;
-    padding: 102px 24px 76px;
-    font-family: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0b0e18;
+  background-image: radial-gradient(
+    ellipse 70% 35% at 50% 0%,
+    rgba(67, 56, 202, 0.22) 0%,
+    transparent 75%
+  );
+  color: #ffffff;
+  padding: 96px 24px 112px;
+  font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
 }
 
 .section.solutions-section > div {
-  max-width: 1240px;
+  max-width: 1400px;
   margin: 0 auto;
 }
 
-/* Section Header (Eyebrow + Gradient H2) */
+/* Section Header */
 .section.solutions-section .default-content-wrapper {
   text-align: center;
   margin-bottom: 56px;
@@ -37,7 +41,6 @@
   margin: 0 auto;
 }
 
-/* Blue-to-purple gradient on bolded "Enterprise AI solutions" */
 .solutions-heading strong {
   font-weight: 600;
   background: linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%);
@@ -63,12 +66,12 @@
   .solutions-cards-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 22px;
-    background: #0a111d;
   }
 }
 
 /* Individual Card */
-.solutions-card {
+a.solutions-card,
+a.solutions-card:any-link {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -77,16 +80,18 @@
   border-radius: 12px;
   overflow: hidden;
   background-color: #131629;
-  /* border: 1px solid rgba(255, 255, 255, 0.1); */
-  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-decoration: none !important;
   color: #ffffff;
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
-.solutions-card:hover {
+a.solutions-card:hover,
+a.solutions-card:focus-visible {
   transform: translateY(-4px);
   border-color: rgba(139, 92, 246, 0.45);
   box-shadow: 0 16px 36px rgba(10, 12, 28, 0.65);
+  text-decoration: none !important;
 }
 
 /* Card Background Artwork */
@@ -106,11 +111,11 @@
   transition: transform 0.45s ease;
 }
 
-.solutions-card:hover .solutions-card-media img {
+a.solutions-card:hover .solutions-card-media img {
   transform: scale(1.04);
 }
 
-/* Smooth Dark Fade Overlay so Text Reads Clearly */
+/* Smooth Dark Fade Overlay */
 .solutions-card-media::after {
   content: '';
   position: absolute;
@@ -129,24 +134,79 @@
 .solutions-card-content {
   position: relative;
   z-index: 1;
-  padding: 28px 24px 30px;
+  padding: 28px 24px 28px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  min-height: 175px;
+  min-height: 205px;
 }
 
 .solutions-card-title {
-  font-size: 1.1875rem;
-  font-weight: 600;
-  line-height: 1.32;
-  color: #ffffff;
-  margin: 0 0 12px;
+    font-size: 1.3775rem;
+    font-weight: 500;
+    line-height: 1.32;
+    color: #ffffff;
+    margin: 0 0 10px;
+    text-decoration: none !important;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    font-stretch: expanded;
+    font-stretch: 105%;
 }
 
 .solutions-card-desc {
   font-size: 0.875rem;
   line-height: 1.55;
   color: #cbd5e1;
-  margin: 0;
+  margin: 0 0 18px;
+  text-decoration: none !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Individual Card CTA: White, No Underline, Starts Invisible & Below */
+.solutions-card-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none !important;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.solutions-card-arrow {
+  display: inline-block;
+  color: #ffffff;
+  text-decoration: none !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1) 0.06s;
+}
+
+/* Hover Triggered Strictly on the Individual Card */
+a.solutions-card:hover .solutions-card-title,
+a.solutions-card:focus-visible .solutions-card-title,
+a.solutions-card:hover .solutions-card-desc,
+a.solutions-card:focus-visible .solutions-card-desc {
+  transform: translateY(-4px);
+}
+
+a.solutions-card:hover .solutions-card-cta,
+a.solutions-card:focus-visible .solutions-card-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+a.solutions-card:hover .solutions-card-arrow,
+a.solutions-card:focus-visible .solutions-card-arrow {
+  transform: translateX(5px);
+}
+
+.section.solutions-section > div {
+    max-width: 1600px;
+    margin: 0 auto;
+}
+

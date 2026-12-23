@@ -24,9 +24,9 @@ function parseCSVRow(line) {
 }
 
 function createCard({ imgSrc, pictureEl, title, description, href }) {
-  const card = document.createElement(href ? 'a' : 'article');
+  const card = document.createElement('a');
   card.className = 'solutions-card';
-  if (href) card.href = href;
+  card.href = href || '#';
 
   const mediaWrap = document.createElement('div');
   mediaWrap.className = 'solutions-card-media';
@@ -56,6 +56,11 @@ function createCard({ imgSrc, pictureEl, title, description, href }) {
     contentWrap.append(descEl);
   }
 
+  const ctaEl = document.createElement('span');
+  ctaEl.className = 'solutions-card-cta';
+  ctaEl.innerHTML = 'Learn more <span class="solutions-card-arrow" aria-hidden="true">&rarr;</span>';
+  contentWrap.append(ctaEl);
+
   card.append(mediaWrap, contentWrap);
   return card;
 }
@@ -80,7 +85,6 @@ export default async function decorate(block) {
   const grid = document.createElement('div');
   grid.className = 'solutions-cards-grid';
 
-  // Fetch from published Google Sheet CSV URL
   const link = block.querySelector('a');
   const rawText = block.textContent.replace(/\s+/g, '').trim();
   let csvUrl = '';
@@ -113,7 +117,6 @@ export default async function decorate(block) {
       }
       if (current.trim()) rows.push(parseCSVRow(current));
 
-      // Skip row 0 ("Solutions Cards") and build cards from rows 1..4
       rows.slice(1).forEach((cols) => {
         const [imgSrc, colB = '', colC = '', colD = ''] = cols;
         if (!imgSrc && !colB) return;
@@ -139,7 +142,6 @@ export default async function decorate(block) {
     return;
   }
 
-  // Fallback for inline da.live table rows
   [...block.children].forEach((row) => {
     const [mediaCol, textCol] = row.children;
     if (!mediaCol || !textCol) return;

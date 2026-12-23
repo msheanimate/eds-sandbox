@@ -639,3 +639,57 @@ header nav .nav-tools .nav-contact-btn:focus {
   }
 }
 
+/* Strip global pill button & purple glow from navigation links */
+header nav a.button:any-link,
+header nav .button-container a {
+  background: transparent;
+  box-shadow: none;
+  border: none;
+  border-radius: 0;
+  padding: 8px 12px;
+  color: #ffffff;
+  font-weight: 500;
+  transform: none;
+  filter: none;
+}
+
+header nav a.button:hover,
+header nav .button-container a:hover {
+  background: transparent;
+  box-shadow: none;
+  color: #3ab4ff;
+  transform: none;
+  filter: none;
+}
+/* Keep the gradient pill button ONLY on the last CTA link in the nav tools section */
+header nav .nav-tools a.button:any-link {
+  padding: 12px 28px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #3ab4ff 0%, #7d5df6 100%);
+  box-shadow: 0 4px 20px rgba(96, 108, 245, 0.22);
+  color: #ffffff;
+}
+/* Remove dark pill background and purple box-shadow glow from ALL header items */
+header nav a,
+header nav a.button:any-link,
+header nav button,
+header nav li,
+header nav .button-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius:999 !important;
+  filter: none !important;
+}
+
+header nav a:hover,
+header nav a.button:hover,
+header nav button:hover {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: #3ab4ff !important;
+  transform: none !important;
+}
+
+
