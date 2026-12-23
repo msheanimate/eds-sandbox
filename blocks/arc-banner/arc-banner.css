@@ -6,25 +6,24 @@
 .arc-banner {
   background-color: #0a111d;
   color: #ffffff;
-  padding: 80px 24px;
+  padding: 0px 24px;
   position: relative;
   overflow: hidden;
 }
 
 .arc-banner > div {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  gap: 48px;
+    max-width: 1450px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 48px;
 }
-
 @media (width >= 900px) {
-  .arc-banner > div {
-    grid-template-columns: 1.25fr 0.75fr;
-    gap: 64px;
-  }
+    .arc-banner > div {
+        grid-template-columns: 1.25fr 0.75fr;
+        gap: 130px;
+    }
 }
 
 .arc-banner-media {
@@ -60,11 +59,12 @@
 }
 
 .arc-banner-content p {
-  color: #f3f4f6;
-  font-size: 1.125rem;
-  line-height: 1.55;
-  margin: 0 0 28px;
-  max-width: 420px;
+    color: #f3f4f6;
+    font-size: 23px;
+    line-height: 1.55;
+    margin: 0 0 28px;
+    max-width: 463px;
+    font-weight: 600;
 }
 
 .arc-banner-cta-wrap {
