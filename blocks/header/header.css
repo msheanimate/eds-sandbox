@@ -26,7 +26,7 @@ header nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  max-width: 1600px;
+  max-width: 1920px;
   height: 84px;
   margin: 0 auto;
   padding: 0 3rem;
@@ -114,7 +114,7 @@ header nav .nav-sections .default-content-wrapper > ul > li:hover > .nav-link,
 header nav .nav-sections .nav-link:hover,
 header nav .nav-sections .default-content-wrapper > ul > li:hover > .nav-trigger,
 header nav .nav-sections .nav-drop[aria-expanded='true'] > .nav-trigger {
-  color: #29f0e3 !important;
+  color: #8ee7ff !important;
   transform: translateX(-2px) !important;
 }
 
@@ -122,7 +122,7 @@ header nav .nav-caret {
   position: absolute !important;
   right: 0.1rem !important;
   top: 50% !important;
-  color: #29f0e3 !important;
+  color: #8ee7ff !important;
   opacity: 0;
   pointer-events: none;
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease !important;
@@ -274,7 +274,7 @@ header nav .nav-tools .nav-search-btn {
 }
 
 header nav .nav-tools .nav-search-btn:hover {
-  color: #29f0e3;
+  color: #8ee7ff;
 }
 
 header nav .nav-tools .icon-search svg,
@@ -304,8 +304,8 @@ header nav .nav-tools .nav-contact-btn {
 header nav .nav-tools a:hover,
 header nav .nav-tools .nav-contact-btn:hover {
   background-color: rgba(41, 240, 227, 0.14);
-  border-color: #29f0e3;
-  color: #29f0e3 !important;
+  border-color: #8ee7ff;
+  color: #8ee7ff !important;
 }
 
 header .nav-search-panel {

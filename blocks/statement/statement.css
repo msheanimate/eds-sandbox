@@ -9,7 +9,7 @@ main .section.statement-container {
   color: #ffffff !important;
   max-width: 100% !important;
   margin: 0 !important;
-  padding: 6.5rem 0 !important;
+  padding: 6.5rem 0 1em!important;
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
 }
 

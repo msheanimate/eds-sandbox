@@ -1,20 +1,28 @@
-/* Full-bleed dark section with bottom-left violet ambient glow */
-.section.partners-section {
+/* Full-bleed dark section with rich bottom-left purple/violet ambient glow */
+main .section.partners-section {
   position: relative;
-  background-image: radial-gradient(
-    ellipse 55% 65% at 15% 100%,
-    rgba(91, 33, 182, 0.42) 0%,
-    rgba(67, 56, 202, 0.18) 45%,
-    transparent 78%
-  );
+  background-color: #0b0e18;
+  background-image:
+    radial-gradient(
+      ellipse 52% 65% at 12% 100%,
+      rgba(109, 40, 217, 0.52) 0%,
+      rgba(79, 70, 229, 0.28) 42%,
+      rgba(11, 14, 24, 0) 76%
+    ),
+    radial-gradient(
+      circle at 0% 95%,
+      rgba(139, 92, 246, 0.35) 20%,
+      transparent 48%
+    );
   color: #ffffff;
   padding: 110px 24px 120px;
   overflow: hidden;
   font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
 }
 
+
 .section.partners-section > div {
-  max-width: 1240px;
+  max-width: 1600px;
   margin: 0 auto;
 }
 
@@ -44,8 +52,8 @@
 }
 
 .partners-intro h2 {
-  font-size: clamp(2rem, 3.2vw, 2.75rem);
-  font-weight: 400;
+  font-size: clamp(2rem, 3.2vw, 2.85rem);
+  font-weight: 300;
   line-height: 1.2;
   letter-spacing: -0.015em;
   color: #ffffff;
@@ -94,6 +102,7 @@ a.partners-cta:hover {
   list-style: none;
   margin: 0;
   padding: 0;
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 36px 28px;
@@ -104,9 +113,20 @@ a.partners-cta:hover {
 @media (width >= 600px) {
   .partners-logos {
     grid-template-columns: repeat(3, 1fr);
-    gap: 44px 40px;
+    gap: 15px 40px;
   }
 }
+
+@media (width >= 960px) {
+  .partners-logos {
+    max-width: 720px;
+    margin-left: auto;
+    justify-self: end;
+    justify-items: end;
+  }
+}
+
+
 
 .partners-logo-item {
   display: flex;
@@ -136,3 +156,15 @@ a.partners-cta:hover {
   opacity: 1;
   transform: translateY(-2px);
 }
+
+/* Full-bleed dark section with rich bottom-left purple/violet ambient glow */
+main .section.partners-section {
+    position: relative;
+    background-color: #0b0e18;
+    background-image: radial-gradient( ellipse 52% 65% at 12% 100%, rgb(44 18 138) 0%, rgb(30 18 221) 52%, rgb(16 59 204 / 22%) 76% ), radial-gradient( circle at -6% 56%, rgb(75 13 215) 16%, #00000000 27% );
+    color: #ffffff;
+    padding: 110px 24px 120px;
+    overflow: hidden;
+    font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+

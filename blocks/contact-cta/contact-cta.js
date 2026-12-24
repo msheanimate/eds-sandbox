@@ -1,3 +1,6 @@
+import { fetchSheetCSV } from '../../scripts/scripts.js';
+
+
 function parseCSVRow(line) {
   const cols = [];
   let val = '';
@@ -136,10 +139,8 @@ export default async function decorate(block) {
 
   if (csvUrl) {
     try {
-      const resp = await fetch(csvUrl);
-      if (!resp.ok) throw new Error(`Failed to fetch CSV: ${resp.status}`);
+      const csvText = await fetchSheetCSV(csvUrl);
 
-      const csvText = await resp.text();
       const rows = [];
       let current = '';
       let inQuotes = false;
@@ -155,6 +156,8 @@ export default async function decorate(block) {
         }
       }
       if (current.trim()) rows.push(parseCSVRow(current));
+
+      
 
       if (rows[1]) {
         const [colA, colB, colC, colD, colE] = rows[1];
@@ -193,9 +196,10 @@ export default async function decorate(block) {
     }
   }
 
-  if (section && bgSrc) {
-    section.style.backgroundImage = `url('${bgSrc}')`;
+  if (bgSrc) {
+    block.style.backgroundImage = `url('${bgSrc}')`;
   }
+
 
   const layout = document.createElement('div');
   layout.className = 'contact-cta-layout';

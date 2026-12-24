@@ -1,3 +1,4 @@
+
 /**
  * Decorates the parallax block by separating the background media (<picture> or <img>)
  * from foreground content, then applying GPU-accelerated vertical parallax scrolling

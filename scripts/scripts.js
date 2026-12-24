@@ -237,3 +237,32 @@ async function loadPage() {
 }
 
 loadPage();
+
+export async function fetchSheetCSV(url, timeoutMs = 3000) {
+  const cacheKey = `eds_csv_cache_${url}`;
+  const cached = sessionStorage.getItem(cacheKey);
+
+  const fetchFresh = async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const resp = await fetch(url, { signal: controller.signal });
+      clearTimeout(timer);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const text = await resp.text();
+      sessionStorage.setItem(cacheKey, text);
+      return text;
+    } catch (err) {
+      clearTimeout(timer);
+      throw err;
+    }
+  };
+
+  if (cached) {
+    fetchFresh().catch(() => {});
+    return cached;
+  }
+
+  return fetchFresh();
+}
+

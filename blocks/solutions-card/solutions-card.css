@@ -14,7 +14,7 @@
 .section.solutions-section {
     background-image: radial-gradient( ellipse 56% 51% at 51% -11%, rgba(67, 71, 210, 28.22) -52%, transparent 77% );
     color: #ffffff;
-    padding: 24px 24px 112px;
+    padding: 24px 24px 170px;
     font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
 }
 .section.solutions-section > div {
@@ -29,24 +29,24 @@
 }
 
 .solutions-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #cbd5e1;
-  margin: 0 0 18px;
+    font-size: 1.3rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #cbd5e1;
+    margin: 50px 0 -14px;
 }
+
 
 .solutions-heading {
-  font-size: clamp(1.85rem, 3.2vw, 2.75rem);
-  font-weight: 300;
-  line-height: 1.24;
-  letter-spacing: -0.015em;
-  color: #ffffff;
-  max-width: 780px;
-  margin: 0 auto;
+    font-size: clamp(1.85rem, 3.2vw, 3.4rem);
+    font-weight: 300;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    color: #ffffff;
+    max-width: 19em;
+    margin: 36px auto 0;
 }
-
 .solutions-heading strong {
   font-weight: 600;
   background: linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%);
@@ -212,7 +212,7 @@ a.solutions-card:focus-visible .solutions-card-arrow {
 }
 
 .section.solutions-section > div {
-    max-width: 1600px;
+    max-width: 1920px;
     margin: 0 auto;
 }
 

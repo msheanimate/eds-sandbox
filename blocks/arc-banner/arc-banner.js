@@ -1,3 +1,6 @@
+
+import { fetchSheetCSV } from '../../scripts/scripts.js';
+
 /**
  * Splits a single CSV line into an array of cell values, properly handling
  * commas inside double-quoted strings and escaped double quotes ("").
@@ -93,11 +96,9 @@ export default async function decorate(block) {
   // Mode A: Fetch and render from the published Google Sheet CSV
   if (csvUrl) {
     try {
-      const resp = await fetch(csvUrl);
-      if (!resp.ok) throw new Error(`Failed to fetch CSV: ${resp.status}`);
+        const csvText = await fetchSheetCSV(csvUrl);
 
-      const csvText = await resp.text();
-      const lines = csvText.split(/\r?\n/).filter((line) => line.trim() !== '');
+        const lines = csvText.split(/\r?\n/).filter((line) => line.trim() !== '');
 
       // Row 0 is the "Arc Banner" header (A1); Row 1 holds [logoUrl, copyText, optionalLink]
       if (lines.length >= 2) {

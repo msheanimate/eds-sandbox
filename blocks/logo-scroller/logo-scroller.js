@@ -1,3 +1,4 @@
+
 export default async function decorate(block) {
   let logoUrls = [];
   const linkEl = block.querySelector('a');

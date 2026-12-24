@@ -1,3 +1,4 @@
+
 /**
  * Decorates the hero-intro block by extracting an optional logo and up to two
  * lines of text (headline + subheader), rebuilding clean semantic markup, and

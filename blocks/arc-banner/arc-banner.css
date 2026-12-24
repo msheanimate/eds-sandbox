@@ -12,7 +12,7 @@
 }
 
 .arc-banner > div {
-    max-width: 1450px;
+    max-width: 1920px;
     margin: 0 auto;
     display: grid;
     grid-template-columns: 1fr;
@@ -21,8 +21,8 @@
 }
 @media (width >= 900px) {
     .arc-banner > div {
-        grid-template-columns: 1.25fr 0.75fr;
-        gap: 130px;
+        grid-template-columns: 1.25fr .75fr;
+        gap: 8em;
     }
 }
 

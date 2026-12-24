@@ -1,3 +1,6 @@
+
+import { fetchSheetCSV } from '../../scripts/scripts.js';
+
 function parseCSVRow(line) {
   const cols = [];
   let val = '';
@@ -97,10 +100,8 @@ export default async function decorate(block) {
 
   if (csvUrl) {
     try {
-      const resp = await fetch(csvUrl);
-      if (!resp.ok) throw new Error(`Failed to fetch CSV: ${resp.status}`);
+     const csvText = await fetchSheetCSV(csvUrl);
 
-      const csvText = await resp.text();
       const rows = [];
       let current = '';
       let inQuotes = false;

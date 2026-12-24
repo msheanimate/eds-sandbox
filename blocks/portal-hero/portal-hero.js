@@ -1,3 +1,6 @@
+
+import { fetchSheetCSV } from '../../scripts/scripts.js';
+
 /**
  * Parses raw CSV text from a published Google Sheet into an array of row objects.
  * Handles quoted cells, escaped double quotes, and CRLF/LF line endings.

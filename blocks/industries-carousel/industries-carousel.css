@@ -1,7 +1,7 @@
 /* Full-bleed dark section */
 .section.industries-section {
   color: #ffffff;
-  padding: 0px 0 110px 32px;
+  padding: 0px 0 20px 32px;
   overflow: hidden;
   font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
 }
