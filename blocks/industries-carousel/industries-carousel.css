@@ -7,9 +7,9 @@
 }
 
 .section.industries-section > div {
-  max-width: none;
-  margin-left: max(0px, calc((100vw - 1240px) / 2));
-  margin-right: 0;
+    max-width: none;
+    margin-left: max(0px, calc((77vw - 1243px) / 2));
+    margin-right: 13em;
 }
 
 /* Two-Column Split Layout */
