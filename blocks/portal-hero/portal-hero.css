@@ -430,6 +430,23 @@ main .portal-hero-container + .section {
 .portal-hero-content a:hover::after {
   transform: translateX(5px);
 }
+/* Lighten the overlay scrim over the first hero slide */
+.portal-hero-slide:first-child::after,
+.portal-hero::after {
+  background: linear-gradient(
+    90deg,
+    rgba(11, 14, 24, 0.48) 0%,
+    rgba(11, 14, 24, 0.22) 55%,
+    rgba(11, 14, 24, 0.12) 100%
+  );
+}
+
+.portal-hero-slide:first-child img,
+.portal-hero-slide:first-child video,
+.portal-hero picture img {
+  filter: brightness(1.25) contrast(1.04);
+  opacity: 1;
+}
 
 
 
