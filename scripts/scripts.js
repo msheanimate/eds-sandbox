@@ -208,6 +208,28 @@ function loadDelayed() {
   // load anything that can be postponed to the latest here
 }
 
+export async function fetchCachedCSV(url, timeoutMs = 3500) {
+  const cacheKey = `eds_csv_${url}`;
+  const cached = sessionStorage.getItem(cacheKey);
+  if (cached) return cached;
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+
+  try {
+    const resp = await fetch(url, { signal: controller.signal });
+    clearTimeout(timer);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const text = await resp.text();
+    sessionStorage.setItem(cacheKey, text);
+    return text;
+  } catch (err) {
+    clearTimeout(timer);
+    throw err;
+  }
+}
+
+
 async function loadPage() {
   await loadEager(document);
   await loadLazy(document);
