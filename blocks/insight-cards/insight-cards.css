@@ -1,0 +1,203 @@
+
+/* Full-bleed dark section */
+.section.insights-section {
+  background-color: #0b0e18;
+  color: #ffffff;
+  padding: 96px 24px 112px;
+  font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.section.insights-section > div {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Top Centered Header */
+.insights-header {
+  text-align: center;
+  margin-bottom: 52px;
+}
+
+.insights-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin: 0 0 14px;
+}
+
+.insights-header h2 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* 3-Column Grid */
+.insights-cards-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (width >= 768px) {
+  .insights-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Individual Insight Card */
+a.insights-card,
+a.insights-card:any-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #1b1f2c;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  text-decoration: none !important;
+  color: #ffffff;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+}
+
+a.insights-card:hover,
+a.insights-card:focus-visible {
+  transform: translateY(-4px);
+  border-color: rgba(124, 58, 237, 0.55);
+  box-shadow: 0 16px 36px rgba(49, 27, 146, 0.35);
+  text-decoration: none !important;
+}
+
+/* Top Image Container */
+.insights-card-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #121521;
+}
+
+.insights-card-media picture,
+.insights-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+a.insights-card:hover .insights-card-media img {
+  transform: scale(1.05);
+}
+
+/* Bottom Text Container + Indigo Hover Gradient Glow */
+.insights-card-body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 26px;
+  min-height: 165px;
+  background: linear-gradient(180deg, #1b1f2c 0%, #1b1f2c 100%);
+  z-index: 1;
+}
+
+/* Deep purple/indigo gradient overlay that fades in on individual card hover */
+.insights-card-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(27, 31, 44, 0.92) 0%,
+    rgba(46, 26, 118, 0.72) 55%,
+    rgba(67, 32, 168, 0.85) 100%
+  );
+  opacity: 0;
+  z-index: -1;
+  transition: opacity 0.35s ease;
+}
+
+a.insights-card:hover .insights-card-body::before,
+a.insights-card:focus-visible .insights-card-body::before {
+  opacity: 1;
+}
+
+.insights-card-category {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  margin-bottom: 10px;
+}
+
+.insights-card-title {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.42;
+  color: #ffffff;
+  margin: 0 0 20px;
+}
+
+/* "Read more ->" CTA: Hidden at rest, flies up on individual card hover */
+.insights-card-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ffffff;
+  text-decoration: none !important;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.insights-card-arrow {
+  display: inline-block;
+  transition: transform 0.25s ease 0.05s;
+}
+
+a.insights-card:hover .insights-card-cta,
+a.insights-card:focus-visible .insights-card-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+a.insights-card:hover .insights-card-arrow,
+a.insights-card:focus-visible .insights-card-arrow {
+  transform: translateX(4px);
+}
+
+/* Bottom Centered "View more perspectives" Dark Pill CTA */
+.insights-footer {
+  text-align: center;
+  margin-top: 48px;
+}
+
+a.insights-more-btn:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 30px;
+  border-radius: 9999px;
+  background-color: #262a36;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  box-shadow: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+a.insights-more-btn:hover {
+  background-color: #323747;
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
