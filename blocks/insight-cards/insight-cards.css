@@ -1,7 +1,6 @@
 
 /* Full-bleed dark section */
 .section.insights-section {
-  background-color: #0b0e18;
   color: #ffffff;
   padding: 96px 24px 112px;
   font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
@@ -134,11 +133,12 @@ a.insights-card:focus-visible .insights-card-body::before {
 }
 
 .insights-card-title {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.42;
-  color: #ffffff;
-  margin: 0 0 20px;
+    font-size: 1.3625rem;
+    font-weight: 500;
+    line-height: 1.42;
+    color: #ffffff;
+    margin: 0 0 20px;
+    font-family: 'Nunito Sans', sans-serif;
 }
 
 /* "Read more ->" CTA: Hidden at rest, flies up on individual card hover */

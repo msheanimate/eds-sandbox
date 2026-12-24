@@ -1,6 +1,5 @@
 /* Full-bleed dark section */
 .section.industries-section {
-  background-color: #0b0e18;
   color: #ffffff;
   padding: 0px 0 110px 32px;
   overflow: hidden;
@@ -124,6 +123,16 @@ a.industries-card:any-link {
   justify-content: space-between;
   padding: 28px 26px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+@media (width <= 768px) {
+    .section.industries-section{
+        padding: 0px !important;
+    }
+
+    main > .section > div{
+        padding: 32px !important;
+    }
+
 }
 
 @media (width >= 768px) {

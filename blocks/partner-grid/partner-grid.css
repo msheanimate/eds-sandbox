@@ -1,0 +1,139 @@
+/* Full-bleed dark section with bottom-left violet ambient glow */
+.section.partners-section {
+  position: relative;
+  background-color: #0b0e18;
+  background-image: radial-gradient(
+    ellipse 55% 65% at 15% 100%,
+    rgba(91, 33, 182, 0.42) 0%,
+    rgba(67, 56, 202, 0.18) 45%,
+    transparent 78%
+  );
+  color: #ffffff;
+  padding: 110px 24px 120px;
+  overflow: hidden;
+  font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+}
+
+.section.partners-section > div {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+/* Two-Column Split Layout */
+.partners-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+@media (width >= 960px) {
+  .partners-layout {
+    grid-template-columns: 420px 1fr;
+    gap: 72px;
+  }
+}
+
+/* Left Intro Column */
+.partners-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+  margin: 0 0 18px;
+}
+
+.partners-intro h2 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+  margin: 0 0 22px;
+}
+
+.partners-intro h2 strong {
+  font-weight: 700;
+  background: linear-gradient(90deg, #3ab4ff 0%, #6366f1 55%, #a855f7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.partners-desc {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #cbd5e1;
+  margin: 0 0 32px;
+  max-width: 390px;
+}
+
+a.partners-cta:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 36px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #3ab4ff 0%, #7d5df6 100%);
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  box-shadow: 0 4px 20px rgba(96, 108, 245, 0.25);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+a.partners-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 8px 28px rgba(125, 93, 246, 0.42);
+}
+
+/* Right 3-Column Logo Grid */
+.partners-logos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 28px;
+  align-items: center;
+  justify-items: center;
+}
+
+@media (width >= 600px) {
+  .partners-logos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 44px 40px;
+  }
+}
+
+.partners-logo-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+}
+
+.partners-logo-item a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partners-logo-item img {
+  max-height: 32px;
+  max-width: 145px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.88;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.partners-logo-item:hover img {
+  opacity: 1;
+  transform: translateY(-2px);
+}
