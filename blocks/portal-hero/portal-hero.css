@@ -331,7 +331,7 @@ main .portal-hero-container + .section {
 .portal-hero-content h1 em {
   font-style: normal !important;
   background: linear-gradient(90deg, #29f0e3 0%, #6366f1 55%, #a855f7 100%) !important;
-  /* -webkit-background-clip: text !important; */
+  -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
 }
 
@@ -374,7 +374,7 @@ main .portal-hero-container + .section {
   line-height: 1.08 !important;
   letter-spacing: -0.03em !important;
   background: linear-gradient(90deg, #ffffff 0%, #29f0e3 55%, #a855f7 100%) !important;
-  /* -webkit-background-clip: text !important; */
+  -webkit-background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   margin: 0 0 1.35rem !important;
 }
@@ -423,13 +423,14 @@ main .portal-hero-container + .section {
 .portal-hero-content a:hover {
   background-color: transparent !important;
   border: none !important;
-  color: #b8bad0 !important;
+  color: #29f0e3 !important;
   transform: none !important;
 }
 
 .portal-hero-content a:hover::after {
   transform: translateX(5px);
 }
+
 
 
 

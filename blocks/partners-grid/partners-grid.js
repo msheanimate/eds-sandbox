@@ -38,15 +38,18 @@ export default async function decorate(block) {
   const logoGrid = document.createElement('ul');
   logoGrid.className = 'partners-logos';
 
+  
+
   const link = block.querySelector('a');
   const rawText = block.textContent.replace(/\s+/g, '').trim();
   let csvUrl = '';
 
-  if (link && link.href.includes('output=csv')) {
-    csvUrl = link.href;
-  } else if (rawText.includes('output=csv')) {
-    csvUrl = rawText;
-  }
+if (link && link.href.includes('output=csv')) {
+  csvUrl = link.href;
+} else if (rawText.includes('output=csv')) {
+  csvUrl = rawText;
+}
+
 
   if (csvUrl) {
     try {
