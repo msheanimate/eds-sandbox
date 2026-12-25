@@ -23,7 +23,10 @@ export default async function decorate(block) {
   const card = document.createElement('div');
   card.className = 'footer-card';
 
-  const sections = fragment ? [...fragment.querySelectorAll('.section')] : [];
+// FIXED (selects .section OR direct child <div>s of the loaded fragment):
+const sections = fragment
+  ? [...(fragment.querySelectorAll('.section').length ? fragment.querySelectorAll('.section') : fragment.children)]
+  : [];
   const navColumns = document.createElement('div');
   navColumns.className = 'footer-columns';
 
@@ -31,10 +34,8 @@ export default async function decorate(block) {
   sections.slice(0, 5).forEach((sec) => {
     const col = document.createElement('div');
     col.className = 'footer-col';
-    const content = sec.querySelector('.default-content-wrapper');
-    if (content) {
-      col.append(...content.childNodes);
-    }
+    const content = sec.querySelector('.default-content-wrapper') || sec;
+    col.append(...content.childNodes);
     navColumns.append(col);
   });
 
