@@ -12,7 +12,7 @@ const SOCIAL_ICONS = {
 
 export default async function decorate(block) {
   const footerMeta = getMetadata('footer');
-  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/footer';
+  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/new-footer';
   const fragment = await loadFragment(footerPath);
 
   block.textContent = '';
@@ -84,7 +84,7 @@ export default async function decorate(block) {
 
   const brandLink = document.createElement('a');
   brandLink.className = 'footer-brand';
-  brandLink.href = '/';
+  brandLink.href = '/sandbox';
   brandLink.textContent = 'bounteous';
 
   const legalNav = document.createElement('div');

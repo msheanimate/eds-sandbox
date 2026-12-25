@@ -446,6 +446,10 @@ body.loader::after {
   animation: loader-spin 0.8s linear infinite, loader-timeout 0s 5s forwards;
 }
 
+.footer-columns{
+  display: none;
+}
+
 @keyframes loader-spin {
   to { transform: rotate(360deg); }
 }
