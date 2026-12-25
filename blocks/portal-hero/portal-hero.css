@@ -309,7 +309,7 @@ main .portal-hero.arc .portal-hero-media::after {
 main .portal-hero.arc .arc-hero-banner {
   position: relative !important;
   width: 100% !important;
-  height: 520px !important;
+  height: 580px !important;
   display: flex !important;
   align-items: flex-start !important;
   overflow: hidden !important;
@@ -338,15 +338,15 @@ main .portal-hero.arc .portal-hero-media picture {
 }
 
 main .portal-hero.arc .portal-hero-media img {
-  width: 100% !important;
-  height: 100% !important;
-  max-width: none !important;
-  display: block !important;
-  object-fit: cover !important;
-  object-position: right bottom !important;
-  transform: scale(1.12) !important;
-  transform-origin: right bottom !important;
-  filter: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: right bottom !important;
+    transform: scale(1.52) !important;
+    transform-origin: 42em 13em !important;
+    filter: none !important;
 }
 
 main .portal-hero.arc .portal-hero-inner {
@@ -356,7 +356,7 @@ main .portal-hero.arc .portal-hero-inner {
   max-width: 1440px !important;
   height: auto !important;
   margin: 0 auto !important;
-  padding: 6rem 4.5rem 3rem !important;
+  padding: 10rem 3.5rem 4rem 0em!important;
   display: flex !important;
   align-items: flex-start !important;
   justify-content: flex-start !important;
@@ -374,6 +374,20 @@ main .portal-hero.arc .portal-hero-content {
 main .portal-hero.arc .portal-hero-content p {
   display: block !important;
   margin: 0 0 1rem !important;
+}
+
+/* Scale up bounteous.png inside the Bounteous Arc hero banner */
+.portal-hero.arc .arc-hero-banner {
+  height: 1620px;
+}
+
+.portal-hero.arc .portal-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+  transform: scale(1.22) !important;
+  transform-origin: 70% center;
 }
 
 html body main .portal-hero.arc .portal-hero-content p:first-child strong {
@@ -437,7 +451,7 @@ html body main .portal-hero.arc .arc-hero-desc p {
   display: block !important;
   margin: 0 !important;
   max-width: 34ch !important;
-  font-size: 1.1875rem !important;
+  font-size: 1.575rem !important;
   font-weight: 500 !important;
   line-height: 1.55 !important;
   color: #ffffff !important;

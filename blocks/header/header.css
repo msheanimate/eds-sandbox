@@ -1,21 +1,39 @@
-
 html,
-body,
-header,
-header .header-wrapper,
-header .header.block,
-header .nav-wrapper {
+body {
   background-color: #0a111d !important;
   margin-top: 0 !important;
   padding-top: 0 !important;
 }
+
+header,
+header .header-wrapper,
+header .header.block,
+header .nav-wrapper {
+  background-color: transparent !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
 header {
   color: #ffffff;
   width: 100%;
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
   z-index: 1000;
+  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease;
 }
+
+header.is-scrolled,
+header:has(.nav-drop[aria-expanded='true']),
+header:has(.nav-search-panel[aria-hidden='false']),
+header:has(nav[aria-expanded='true']) {
+  background-color: rgba(10, 17, 29, 0.94) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
 
 header .nav-wrapper {
   width: 100%;

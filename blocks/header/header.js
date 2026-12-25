@@ -349,6 +349,13 @@ export default async function decorate(block) {
       setMobileNavOpen(false, true);
     }
   });
+  // Toggle solid background when scrolled past the top of the page
+  const headerEl = block.closest('header') || block;
+  const updateHeaderScroll = () => {
+    headerEl.classList.toggle('is-scrolled', window.scrollY > 20);
+  };
+  updateHeaderScroll();
+  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
 
   // 7. Assemble and mount the complete header bar
   nav.append(navBrand, navSections, navTools);
