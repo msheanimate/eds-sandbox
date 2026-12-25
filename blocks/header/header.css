@@ -691,5 +691,96 @@ header nav button:hover {
   color: #3ab4ff !important;
   transform: none !important;
 }
+@media (min-width: 1024px) {
+  header nav .nav-sections .default-content-wrapper > ul > li:nth-child(2).nav-drop > ul {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-rows: none !important;
+    grid-auto-flow: row !important;
+    gap: 24px 48px !important;
+    align-items: start !important;
+    width: 680px !important;
+    min-width: 680px !important;
+    max-width: 90vw !important;
+    padding: 32px 36px !important;
+  }
+}
+
+/* Force reverse order (title on top, description on bottom) and swap font sizes */
+header nav .nav-sections .nav-drop > ul > li,
+header nav .nav-sections .nav-drop > ul > li > p {
+  display: flex !important;
+  flex-direction: column-reverse !important;
+  gap: 4px !important;
+  margin: 0 !important;
+}
+
+header nav .nav-sections .nav-drop > ul > li .dropdown-item-desc {
+  color: #ffffff !important;
+  font-size: 0.9375rem !important;
+  font-weight: 600 !important;
+  line-height: 1.35 !important;
+}
+
+header nav .nav-sections .nav-drop > ul > li a.dropdown-item-title:any-link {
+  color: #94a3b8 !important;
+  font-size: 0.8125rem !important;
+  font-weight: 400 !important;
+  line-height: 1.45 !important;
+}
+
+/* =========================================================
+   Accessibility: Skip Link, Focus Rings & Reduced Motion
+   ========================================================= */
+
+/* Skip to main content link (visible on keyboard focus) */
+header .skip-to-main {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  z-index: 2000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  background-color: #8ee7ff !important;
+  color: #0a111d !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: top 0.15s ease;
+}
+
+header .skip-to-main:focus,
+header .skip-to-main:focus-visible {
+  top: 1rem;
+  outline: 3px solid #ffffff !important;
+  outline-offset: 2px !important;
+}
+
+/* High-contrast keyboard focus rings across all interactive header controls */
+header nav a:focus-visible,
+header nav button:focus-visible,
+header .nav-search-panel input:focus-visible,
+header .nav-search-panel button:focus-visible {
+  outline: 2px solid #8ee7ff !important;
+  outline-offset: 3px !important;
+  border-radius: 6px !important;
+}
+
+/* Respect OS reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  header nav .nav-sections .nav-link,
+  header nav .nav-sections .nav-trigger,
+  header nav .nav-caret,
+  header nav .nav-sections .nav-drop > ul,
+  header .nav-search-panel,
+  header .nav-search-submit,
+  header .nav-search-tag,
+  header nav .nav-hamburger span,
+  header nav .nav-sections {
+    transition: none !important;
+    animation: none !important;
+  }
+}
 
 

@@ -54,11 +54,11 @@ footer {
 
 /* Column Group Headings (e.g., What We Do, Who We Are, Solutions...) */
 .footer-col p {
-  margin: 0 0 12px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: #ffffff;
-  letter-spacing: 0.01em;
+    margin: 0 0 12px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #ffffff;
+    letter-spacing: 0.01em;
 }
 
 .footer-col p:not(:first-child) {

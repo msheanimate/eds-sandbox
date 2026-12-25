@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /nav
+Disallow: /new-nav
+Disallow: /footer
+Disallow: /fragments/
+Disallow: /drafts/
+
+Sitemap: https://main--eds-sandbox--msheanimate.aem.live/sitemap.xml

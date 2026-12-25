@@ -98,7 +98,7 @@ main .section.contact-cta-section > .contact-cta-wrapper {
   border: 1px solid #d3d3d3;
   border-radius: 3px;
   color: #1e293b;
-  margin-top: 2px;
+  margin-top: -7px;
 }
 
 /* Right Heading Column: Scales cleanly without squishing text */

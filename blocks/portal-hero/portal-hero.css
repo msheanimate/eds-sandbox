@@ -85,7 +85,7 @@ main .portal-hero-wrapper {
 }
 
 .portal-hero-content {
-  max-width: 640px;
+  max-width: 45em;
 }
 
 .portal-hero-content p:first-child strong {
@@ -314,12 +314,12 @@ main .portal-hero-container + .section {
   text-transform: uppercase !important;
   color: #8ee7ff !important;
   margin-bottom: 1.1rem !important;
+  display:none;
 }
 
 /* 2. Oversized pure white display headline */
 .portal-hero-content h1 {
   font-size: clamp(2.75rem, 5.2vw, 4.25rem) !important;
-  font-weight: 700 !important;
   line-height: 1.08 !important;
   letter-spacing: -0.03em !important;
   color: #ffffff !important;
@@ -370,7 +370,7 @@ main .portal-hero-container + .section {
 /* Apply the Bounteous turquoise-to-violet gradient directly to the H1 headline */
 .portal-hero-content h1 {
   font-size: clamp(2.75rem, 5.2vw, 4.25rem) !important;
-  font-weight: 700 !important;
+  font-weight: 300 !important;
   line-height: 1.08 !important;
   letter-spacing: -0.03em !important;
   background: linear-gradient(90deg, #ffffff 0%, #8ee7ff 55%, #a855f7 100%) !important;
@@ -394,6 +394,7 @@ main .portal-hero-container + .section {
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   color: transparent !important;
+  font-weight: 700!important;
 }
 /* Remove the pill oval and style the CTA as clean text with a right arrow */
 .portal-hero-content a {

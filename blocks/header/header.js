@@ -80,7 +80,6 @@ function decorateDropdownItem(subLi, isFirstItem) {
     subLi.append(a);
   }
 }
-
 export default async function decorate(block) {
   // 1. Load the authored navigation fragment (defaults to /nav)
   const navMeta = getMetadata('nav');
@@ -88,22 +87,39 @@ export default async function decorate(block) {
   const fragment = await loadFragment(navPath);
 
   block.textContent = '';
+
+  // Ensure <main> has an id target for the skip link
+  const mainEl = document.querySelector('main');
+  if (mainEl && !mainEl.id) mainEl.id = 'main';
+
+  const skipLink = document.createElement('a');
+  skipLink.href = '#main';
+  skipLink.className = 'skip-to-main';
+  skipLink.textContent = 'Skip to main content';
+
   const nav = document.createElement('nav');
   nav.id = 'nav';
+  nav.setAttribute('aria-label', 'Main navigation');
   nav.setAttribute('aria-expanded', 'false');
 
   // 2. Build the left brand logo container
   const brandPic = fragment.querySelector('picture, img');
+  const brandImg = brandPic?.tagName === 'IMG' ? brandPic : brandPic?.querySelector('img');
+  if (brandImg && !brandImg.getAttribute('alt')) {
+    brandImg.setAttribute('alt', 'Bounteous Home');
+  }
   const brandLink = brandPic?.closest('a');
   const lists = [...fragment.querySelectorAll('ul')].filter((ul) => !ul.parentElement.closest('ul'));
 
   const navBrand = document.createElement('div');
   navBrand.className = 'nav-brand';
   if (brandLink) {
+    if (!brandLink.getAttribute('aria-label')) brandLink.setAttribute('aria-label', 'Bounteous Home');
     navBrand.append(brandLink);
   } else if (brandPic) {
     const a = document.createElement('a');
     a.href = '/';
+    a.setAttribute('aria-label', 'Bounteous Home');
     a.append(brandPic);
     navBrand.append(a);
   }
@@ -111,9 +127,18 @@ export default async function decorate(block) {
   // 3. Build primary navigation links and multi-column dropdown menus
   const navSections = document.createElement('div');
   navSections.className = 'nav-sections';
+  navSections.id = 'nav-sections';
 
-  const closeAllDropdowns = () => {
-    navSections.querySelectorAll('.nav-drop').forEach((d) => d.setAttribute('aria-expanded', 'false'));
+  const closeAllDropdowns = (returnFocus = false) => {
+    navSections.querySelectorAll('.nav-drop').forEach((d) => {
+      const wasOpen = d.getAttribute('aria-expanded') === 'true';
+      d.setAttribute('aria-expanded', 'false');
+      const btn = d.querySelector('.nav-trigger');
+      if (btn) {
+        btn.setAttribute('aria-expanded', 'false');
+        if (wasOpen && returnFocus) btn.focus();
+      }
+    });
   };
 
   let toggleSearch = () => {};
@@ -124,12 +149,15 @@ export default async function decorate(block) {
     wrapper.append(lists[0]);
     navSections.append(wrapper);
 
-    wrapper.querySelectorAll(':scope > ul > li').forEach((li) => {
+    wrapper.querySelectorAll(':scope > ul > li').forEach((li, index) => {
       const p = li.querySelector(':scope > p');
       if (p) p.replaceWith(...p.childNodes);
 
       const subMenu = li.querySelector('ul');
       if (subMenu) {
+        const subMenuId = `nav-submenu-${index}`;
+        subMenu.id = subMenuId;
+
         li.classList.add('nav-drop');
         li.setAttribute('aria-expanded', 'false');
 
@@ -148,6 +176,9 @@ export default async function decorate(block) {
         const trigger = document.createElement('button');
         trigger.type = 'button';
         trigger.className = 'nav-trigger';
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.setAttribute('aria-haspopup', 'true');
+        trigger.setAttribute('aria-controls', subMenuId);
         trigger.innerHTML = `<span>${labelText}</span>${DOWN_CARET_SVG}`;
         li.insertBefore(trigger, subMenu);
 
@@ -161,7 +192,17 @@ export default async function decorate(block) {
           const expanded = li.getAttribute('aria-expanded') === 'true';
           closeAllDropdowns();
           toggleSearch(false);
-          li.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          const nextState = !expanded;
+          li.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+          trigger.setAttribute('aria-expanded', nextState ? 'true' : 'false');
+        });
+
+        // Close dropdown if keyboard user tabs completely outside the open menu item
+        li.addEventListener('focusout', (e) => {
+          if (!li.contains(e.relatedTarget)) {
+            li.setAttribute('aria-expanded', 'false');
+            trigger.setAttribute('aria-expanded', 'false');
+          }
         });
       } else {
         // Standalone top-level link (e.g., Bounteous Arc)
@@ -174,7 +215,7 @@ export default async function decorate(block) {
       }
     });
   }
-  // 4. Build right-side utility tools (Search icon, Contact CTA, and mobile hamburger button)
+    // 4. Build right-side utility tools (Search icon, Contact CTA, and mobile hamburger button)
   const navTools = document.createElement('div');
   navTools.className = 'nav-tools';
   const toolsWrapper = document.createElement('div');
@@ -187,12 +228,14 @@ export default async function decorate(block) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'nav-search-btn';
-      btn.setAttribute('aria-label', 'Search');
+      btn.setAttribute('aria-label', 'Open search');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-controls', 'nav-search-panel');
       btn.innerHTML = SEARCH_ICON_SVG;
       searchIconSpan.replaceWith(btn);
     }
   } else {
-    toolsWrapper.innerHTML = `<ul><li><button type="button" class="nav-search-btn" aria-label="Search">${SEARCH_ICON_SVG}</button></li><li><a href="/contact" class="nav-contact-btn">Contact us</a></li></ul>`;
+    toolsWrapper.innerHTML = `<ul><li><button type="button" class="nav-search-btn" aria-label="Open search" aria-expanded="false" aria-controls="nav-search-panel">${SEARCH_ICON_SVG}</button></li><li><a href="/contact" class="nav-contact-btn">Contact us</a></li></ul>`;
   }
   navTools.append(toolsWrapper);
 
@@ -201,16 +244,19 @@ export default async function decorate(block) {
   hamburger.className = 'nav-hamburger';
   hamburger.setAttribute('aria-label', 'Open navigation');
   hamburger.setAttribute('aria-expanded', 'false');
+  hamburger.setAttribute('aria-controls', 'nav-sections');
   hamburger.innerHTML = '<span></span><span></span><span></span>';
   navTools.append(hamburger);
 
   // Helper to open/close the mobile drawer and lock background scrolling
-  const setMobileNavOpen = (isOpen) => {
+  const setMobileNavOpen = (isOpen, returnFocus = false) => {
+    const wasOpen = nav.getAttribute('aria-expanded') === 'true';
     nav.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     hamburger.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
     document.body.style.overflow = isOpen ? 'hidden' : '';
     if (isOpen) toggleSearch(false);
+    if (!isOpen && wasOpen && returnFocus) hamburger.focus();
   };
 
   hamburger.addEventListener('click', (e) => {
@@ -221,15 +267,16 @@ export default async function decorate(block) {
 
   // 5. Build the full-width search overlay panel and suggested term chips
   const searchPanel = document.createElement('div');
+  searchPanel.id = 'nav-search-panel';
   searchPanel.className = 'nav-search-panel';
   searchPanel.setAttribute('aria-hidden', 'true');
   searchPanel.innerHTML = `
-    <div class="nav-search-card">
+    <div class="nav-search-card" role="dialog" aria-label="Site search">
       <form class="nav-search-form">
         <span class="nav-search-input-icon">${SEARCH_ICON_SVG}</span>
         <input type="search" name="q" placeholder="Discover more..." aria-label="Search" autocomplete="off" />
         <button type="submit" class="nav-search-submit" aria-label="Submit search">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
         </button>
       </form>
       <div class="nav-search-suggestions">
@@ -245,8 +292,9 @@ export default async function decorate(block) {
   const searchInput = searchPanel.querySelector('input');
   const searchCard = searchPanel.querySelector('.nav-search-card');
 
-  toggleSearch = (forceState) => {
-    const isOpen = typeof forceState === 'boolean' ? forceState : searchPanel.getAttribute('aria-hidden') === 'true';
+  toggleSearch = (forceState, returnFocus = false) => {
+    const wasOpen = searchPanel.getAttribute('aria-hidden') === 'false';
+    const isOpen = typeof forceState === 'boolean' ? forceState : !wasOpen;
     if (isOpen) {
       closeAllDropdowns();
       setMobileNavOpen(false);
@@ -254,9 +302,14 @@ export default async function decorate(block) {
     searchPanel.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
     if (searchBtn) {
       searchBtn.innerHTML = isOpen ? CLOSE_ICON_SVG : SEARCH_ICON_SVG;
-      searchBtn.setAttribute('aria-label', isOpen ? 'Close search' : 'Search');
+      searchBtn.setAttribute('aria-label', isOpen ? 'Close search' : 'Open search');
+      searchBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
     }
-    if (isOpen) setTimeout(() => searchInput?.focus(), 50);
+    if (isOpen) {
+      setTimeout(() => searchInput?.focus(), 50);
+    } else if (wasOpen && returnFocus) {
+      searchBtn?.focus();
+    }
   };
 
   searchBtn?.addEventListener('click', (e) => {
@@ -291,9 +344,9 @@ export default async function decorate(block) {
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeAllDropdowns();
-      toggleSearch(false);
-      setMobileNavOpen(false);
+      closeAllDropdowns(true);
+      toggleSearch(false, true);
+      setMobileNavOpen(false, true);
     }
   });
 
@@ -301,6 +354,7 @@ export default async function decorate(block) {
   nav.append(navBrand, navSections, navTools);
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
-  navWrapper.append(nav, searchPanel);
+  navWrapper.append(skipLink, nav, searchPanel);
   block.append(navWrapper);
 }
+
