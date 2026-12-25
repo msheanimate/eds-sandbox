@@ -36,7 +36,6 @@ main .portal-hero-wrapper {
   clip-path: circle(150% at 72% 50%);
 }
 
-/* Portal Reveal State: Starts as a small glowing portal on the right and expands full-screen */
 .portal-hero-slide.is-entering {
   z-index: 3;
   opacity: 1;
@@ -73,6 +72,7 @@ main .portal-hero-wrapper {
 .portal-hero-slide.is-expanded .portal-hero-media img {
   transform: scale(1);
 }
+
 .portal-hero-inner {
   position: relative;
   z-index: 2;
@@ -87,128 +87,19 @@ main .portal-hero-wrapper {
 .portal-hero-content {
   max-width: 45em;
 }
-
-.portal-hero-content p:first-child strong {
-  display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #8ee7ff;
-  margin-bottom: 1rem;
-}
-
-.portal-hero-content h1 {
-  font-size: clamp(2.5rem, 4.8vw, 3.85rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  color: #ffffff;
-  margin: 0 0 1.25rem;
-}
-
-.portal-hero-content p {
-  font-size: 1.125rem;
-  line-height: 1.6;
-  color: #e2e4f0;
-  margin: 0 0 2rem;
-}
-
-.portal-hero-content a {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.85rem 2rem;
-  border-radius: 9999px;
-  background-color: #7c3aed;
-  color: #ffffff !important;
-  font-size: 0.95rem;
-  font-weight: 600;
-  text-decoration: none !important;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.portal-hero-content a:hover {
-  background-color: #6d28d9;
-  transform: translateY(-2px);
-}
-
-.portal-hero-controls {
-  position: absolute;
-  bottom: 2.5rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 10;
-  width: 100%;
-  max-width: 1440px;
-  padding: 0 3rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.portal-hero-dots {
-  display: flex;
-  gap: 0.65rem;
-}
-
-.portal-dot {
-  width: 32px;
-  height: 4px;
-  border-radius: 9999px;
-  border: none;
-  background-color: rgba(255, 255, 255, 0.28);
-  cursor: pointer;
-  padding: 0;
-  transition: background-color 0.25s ease, width 0.25s ease;
-}
-
-.portal-dot.is-active {
-  width: 48px;
-  background-color: #8ee7ff;
-}
-
-.portal-hero-arrows {
-  display: flex;
-  gap: 0.75rem;
-}
-
-.portal-arrow {
-  width: 44px;
-  height: 44px;
-  border-radius: 9999px;
-  background-color: rgba(16, 18, 35, 0.75);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #ffffff;
-  font-size: 1.15rem;
-  cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
-}
-
-.portal-arrow:hover {
-  border-color: #8ee7ff;
-  color: #8ee7ff;
-}
-/* Geometric bottom mask on Portal Hero + zero-gap pull-up for the next section */
-.portal-hero {
+.portal-hero:not(.arc) {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), 68% 100%, 0 calc(100% - 45px)) !important;
   -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), 68% 100%, 0 calc(100% - 45px)) !important;
   margin-bottom: -95px !important;
   z-index: 2;
 }
 
-/* Lift slide controls slightly so they sit cleanly above the geometric bottom cut */
-.portal-hero-controls {
-  bottom: 4.5rem !important;
-}
-
-/* Remove top padding from the section below so it tucks right behind the angled cut */
-main .portal-hero-container + .section {
+main .portal-hero-container:not(:has(.portal-hero.arc)) + .section {
   position: relative;
   z-index: 1;
   top: 3em;
 }
 
-/* Hide old arrows and position connected dots on the middle-right */
 .portal-hero-arrows {
   display: none !important;
 }
@@ -234,7 +125,6 @@ main .portal-hero-container + .section {
   gap: 1.75rem !important;
 }
 
-/* Continuous vertical line connecting the three dots */
 .portal-connector-line {
   position: absolute;
   top: 6px;
@@ -247,7 +137,6 @@ main .portal-hero-container + .section {
   pointer-events: none;
 }
 
-/* Individual circular dots sitting on top of the connecting line */
 .portal-dot {
   position: relative;
   z-index: 2;
@@ -299,90 +188,30 @@ main .portal-hero-container + .section {
     transform: translateY(-50%) !important;
   }
 }
-/* Bounteous-style Hero Typography & Color Hierarchy */
+
 .portal-hero-content {
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
   -webkit-font-smoothing: antialiased;
 }
 
-/* 1. Eyebrow tag (uppercase turquoise with wide tracking) */
 .portal-hero-content p:first-child strong {
-  display: inline-block;
+  display: none;
   font-size: 0.8125rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
   color: #8ee7ff !important;
   margin-bottom: 1.1rem !important;
-  display:none;
 }
 
-/* 2. Oversized pure white display headline */
 .portal-hero-content h1 {
-  font-size: clamp(2.75rem, 5.2vw, 4.25rem) !important;
-  line-height: 1.08 !important;
-  letter-spacing: -0.03em !important;
-  color: #ffffff !important;
-  margin: 0 0 1.35rem !important;
-}
-
-/* 3. Bounteous signature turquoise-to-violet gradient for <span> or <em> words in H1 */
-.portal-hero-content h1 span,
-.portal-hero-content h1 em {
-  font-style: normal !important;
-  background: linear-gradient(90deg, #8ee7ff 0%, #6366f1 55%, #a855f7 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-/* 4. Subheader copy in soft slate-lavender */
-.portal-hero-content p:not(:first-child):not(:last-child) {
-  font-size: 1.1875rem !important;
-  font-weight: 400 !important;
-  line-height: 1.6 !important;
-  color: #c4c6d6 !important;
-  max-width: 560px;
-  margin: 0 0 2.25rem !important;
-}
-
-/* 5. Bounteous dark pill CTA button with turquoise hover border & glow */
-.portal-hero-content a {
-  display: inline-flex !important;
-  align-items: center !important;
-  padding: 0.85rem 2.1rem !important;
-  border-radius: 9999px !important;
-  background-color: #242636 !important;
-  border: 1px solid rgba(255, 255, 255, 0.18) !important;
-  color: #ffffff !important;
-  font-size: 0.9375rem !important;
+  font-size: clamp(2.75rem, 5.2vw, 3.7rem) !important;
   font-weight: 600 !important;
-  letter-spacing: -0.01em !important;
-  text-decoration: none !important;
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.2s ease !important;
-}
-
-.portal-hero-content a:hover {
-  background-color: rgba(41, 240, 227, 0.14) !important;
-  border-color: #8ee7ff !important;
-  color: #525556 !important;
-  transform: translateY(-2px) !important;
-}
-/* Apply the Bounteous turquoise-to-violet gradient directly to the H1 headline */
-.portal-hero-content h1 {
-  font-size: clamp(2.75rem, 5.2vw, 4.25rem) !important;
-  font-weight: 300 !important;
   line-height: 1.08 !important;
   letter-spacing: -0.03em !important;
-  background: linear-gradient(90deg, #ffffff 0%, #8ee7ff 55%, #a855f7 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  margin: 0 0 1.35rem !important;
-}
-
-/* Force two-tone white + indigo-to-sky-blue gradient on span highlights */
-.portal-hero-content h1 {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
+  margin: 0 0 1.35rem !important;
 }
 
 .portal-hero-content h1 span,
@@ -394,9 +223,20 @@ main .portal-hero-container + .section {
   background-clip: text !important;
   -webkit-text-fill-color: transparent !important;
   color: transparent !important;
-  font-weight: 700!important;
+  font-weight: 700 !important;
+  font-size: 63px;
 }
-/* Remove the pill oval and style the CTA as clean text with a right arrow */
+
+.portal-hero-content p:not(:first-child):not(:last-child) {
+  font-size: 1.1875rem !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  color: #c4c6d6 !important;
+  max-width: 560px;
+  margin: 0 0 2.25rem !important;
+  display: none;
+}
+
 .portal-hero-content a {
   display: inline-flex !important;
   align-items: center !important;
@@ -431,9 +271,9 @@ main .portal-hero-container + .section {
 .portal-hero-content a:hover::after {
   transform: translateX(5px);
 }
-/* Lighten the overlay scrim over the first hero slide */
-.portal-hero-slide:first-child::after,
-.portal-hero::after {
+
+.portal-hero:not(.arc) .portal-hero-slide:first-child::after,
+.portal-hero:not(.arc)::after {
   background: linear-gradient(
     90deg,
     rgba(11, 14, 24, 0.48) 0%,
@@ -442,13 +282,205 @@ main .portal-hero-container + .section {
   );
 }
 
-.portal-hero-slide:first-child img,
-.portal-hero-slide:first-child video,
-.portal-hero picture img {
+.portal-hero:not(.arc) .portal-hero-slide:first-child img,
+.portal-hero:not(.arc) .portal-hero-slide:first-child video,
+.portal-hero:not(.arc) picture img {
   filter: brightness(1.25) contrast(1.04);
   opacity: 1;
 }
 
+main .portal-hero.arc {
+  height: auto !important;
+  min-height: 0 !important;
+  background-color: #080d1a !important;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+}
 
+main .portal-hero.arc::after,
+main .portal-hero.arc::before,
+main .portal-hero.arc .portal-hero-media::after {
+  content: none !important;
+  display: none !important;
+}
 
+main .portal-hero.arc .arc-hero-banner {
+  position: relative !important;
+  width: 100% !important;
+  height: 520px !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  overflow: hidden !important;
+  background: radial-gradient(ellipse 65% 85% at 32% 58%, #281657 0%, #130c30 48%, #080d1a 100%) !important;
+}
 
+main .portal-hero.arc .portal-hero-media {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  width: 78% !important;
+  height: 100% !important;
+  z-index: 1 !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 18%) !important;
+}
+
+main .portal-hero.arc .portal-hero-media picture {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+main .portal-hero.arc .portal-hero-media img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: right bottom !important;
+  transform: scale(1.12) !important;
+  transform-origin: right bottom !important;
+  filter: none !important;
+}
+
+main .portal-hero.arc .portal-hero-inner {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  max-width: 1440px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+  padding: 6rem 4.5rem 3rem !important;
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+}
+
+main .portal-hero.arc .portal-hero-content {
+  max-width: 46rem !important;
+  text-align: left !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  color: white;
+}
+
+main .portal-hero.arc .portal-hero-content p {
+  display: block !important;
+  margin: 0 0 1rem !important;
+}
+
+html body main .portal-hero.arc .portal-hero-content p:first-child strong {
+  display: inline-block !important;
+  font-size: 0.8125rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+  margin: 0 !important;
+}
+
+html body main .section .portal-hero.arc .portal-hero-content h1,
+html body main .portal-hero.arc .portal-hero-content h1[id],
+html body main .portal-hero.arc h1 {
+  max-width: 18ch !important;
+  font-size: clamp(3.25rem, 5vw, 4.35rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.025em !important;
+  background: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  margin: 0 !important;
+}
+
+main .portal-hero.arc .arc-hero-subband {
+  width: 100% !important;
+  background-color: #09111d !important;
+  padding: 2.5rem 0 4.5rem !important;
+}
+
+main .portal-hero.arc .arc-hero-subband-inner {
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  padding: 0 4.5rem !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: center !important;
+  gap: 4rem !important;
+}
+
+main .portal-hero.arc .arc-hero-logo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+main .portal-hero.arc .arc-hero-logo picture,
+main .portal-hero.arc .arc-hero-logo img {
+  max-width: 600px !important;
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  filter: none !important;
+  mix-blend-mode: lighten !important;
+}
+
+html body main .section .portal-hero.arc .arc-hero-desc p,
+html body main .portal-hero.arc .arc-hero-desc p {
+  display: block !important;
+  margin: 0 !important;
+  max-width: 34ch !important;
+  font-size: 1.1875rem !important;
+  font-weight: 500 !important;
+  line-height: 1.55 !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 768px) {
+  main .portal-hero.arc .arc-hero-banner {
+    height: 420px !important;
+  }
+
+  main .portal-hero.arc .portal-hero-media {
+    width: 100% !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  main .portal-hero.arc .portal-hero-inner {
+    padding: 3.5rem 1.5rem !important;
+  }
+
+  main .portal-hero.arc .arc-hero-subband-inner {
+    grid-template-columns: 1fr !important;
+    padding: 0 1.5rem !important;
+    gap: 2rem !important;
+  }
+}
+
+main .portal-hero-container:has(.portal-hero.arc) + .section {
+  top: 0 !important;
+  margin-top: 0 !important;
+}
+h1.white_text {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+}
+
+html body main .portal-hero.arc h1.white_text,
+html body main .portal-hero.arc h1.white_text *,
+h1.white_text,
+h1.white_text * {
+  --heading-color: #ffffff !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+}
