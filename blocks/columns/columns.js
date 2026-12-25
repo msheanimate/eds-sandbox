@@ -15,4 +15,11 @@ export default function decorate(block) {
       }
     });
   });
+  // Add .light-gray to the direct child div when the block has the .checklist variant
+  if (block.classList.contains('checklist')) {
+    const innerDiv = block.querySelector(':scope > div');
+    if (innerDiv) {
+      innerDiv.classList.add('light-gray');
+    }
+  }
 }

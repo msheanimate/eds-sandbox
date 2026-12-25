@@ -25,3 +25,181 @@
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
+
+/* =========================================================
+   Bounteous Arc Dark Feature Cards Override (main .cards.arc-pillars)
+   ========================================================= */
+    main .arc-pillars-section p {
+      margin-top: 0.8em;
+      margin-bottom: 0.25em;
+      font-family: var(--heading-font-family);
+      font-weight: 400;
+      line-height: 1.3 !important;
+      letter-spacing: 0.055em !important;
+      color: #ffffff !important;
+      color: #fff;
+      font-family: 'Nunito Sans', sans-serif;
+      letter-spacing: 0;
+      margin-bottom: 2em;
+      transition: transform .3s ease;
+      display: block;
+      font-size: 1.1em;
+    }
+main .cards.arc-pillars > ul {
+  list-style: none !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  max-width: 1120px !important;
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: .75rem !important;
+}
+
+main .cards.arc-pillars > ul > li {
+  background-color: #161822 !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 14px !important;
+  padding: 2.25rem 2rem !important;
+  min-height: 310px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  color: #ffffff !important;
+  box-shadow: 0 12px 32px rgba(4, 6, 16, 0.35) !important;
+}
+
+main .cards.arc-pillars .cards-card-body {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+main .cards.arc-pillars .cards-card-body h3,
+main .cards.arc-pillars .cards-card-body p:first-child {
+  margin: 0 0 2.75rem !important;
+  font-size: 1.1rem !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.055em !important;
+  color: #ffffff !important;
+  color: #fff;
+  font-family: 'Nunito Sans', sans-serif;
+  letter-spacing: 0;
+  margin: 0;
+  transition: transform .3s ease;
+}
+
+main .cards.arc-pillars .cards-card-body p:not(:first-child) {
+  margin: 0 !important;
+  font-size: 0.9375rem !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  color: #d1d5db !important;
+}
+
+@media (max-width: 900px) {
+  main .cards.arc-pillars > ul {
+    grid-template-columns: 1fr !important;
+  }
+
+  main .cards.arc-pillars > ul > li {
+    min-height: auto !important;
+  }
+}
+/* === Dark Card Variation (Appended) === */
+.cards.dark > ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cards.dark > ul > li {
+  background-color: #161b22;
+  border: 1px solid #262c36;
+  border-radius: 12px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 360px;
+}
+
+.cards.dark > ul > li h2,
+.cards.dark > ul > li h3,
+.cards.dark > ul > li strong {
+  color: #f0f6fc;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 80px 0;
+  line-height: 1.3;
+}
+
+.cards.dark > ul > li p {
+  color: #c9d1d9;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .cards.dark > ul {
+    grid-template-columns: 1fr;
+  }
+
+  .cards.dark > ul > li {
+    min-height: auto;
+  }
+
+  .cards.dark > ul > li h2,
+  .cards.dark > ul > li h3,
+  .cards.dark > ul > li strong {
+    margin-bottom: 32px;
+  }
+}
+/* === Override inner card body & title spacing === */
+.cards.dark .cards-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.cards.dark .cards-card-body h2,
+.cards.dark .cards-card-body h3,
+.cards.dark .cards-card-body p:first-child strong {
+  display: block;
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 64px 0;
+}
+
+.cards.dark .cards-card-body p {
+  color: #c9d1d9;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.cards-card-body h5 {
+    font-weight: 400;
+}
+
+.cards-card-body strong {
+  font-size: 1.27rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: 0.015em !important;
+  color: #ffffff !important;
+  color: #fff;
+  font-family: 'Nunito Sans', sans-serif;
+  letter-spacing: 0;
+  margin-bottom: 2em;
+  transition: transform .3s ease;
+  display: block;
+}
+
+

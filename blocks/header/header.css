@@ -41,16 +41,16 @@ header .nav-wrapper {
 }
 
 header nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  max-width: 1920px;
-  height: 84px;
-  margin: 0 auto;
-  padding: 0 3rem;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  color: #ffffff;
-  -webkit-font-smoothing: antialiased;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1920px;
+    height: 84px;
+    margin: 0 auto;
+    padding: 0 2rem 0 0;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #ffffff;
+    -webkit-font-smoothing: antialiased;
 }
 
 header nav a,
@@ -97,7 +97,7 @@ header nav .nav-sections {
 header nav .nav-sections .default-content-wrapper > ul {
   display: flex;
   align-items: center;
-  gap: 2.15rem;
+  gap: 2.5rem;
 }
 
 header nav .nav-sections .default-content-wrapper > ul > li {
@@ -785,6 +785,7 @@ header .nav-search-panel button:focus-visible {
   border-radius: 6px !important;
 }
 
+
 /* Respect OS reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   header nav .nav-sections .nav-link,
@@ -800,5 +801,7 @@ header .nav-search-panel button:focus-visible {
     animation: none !important;
   }
 }
+
+
 
 

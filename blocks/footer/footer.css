@@ -2,9 +2,9 @@
 footer {
   position: relative;
   background-color: #0b0e18;
-  background-image: url('/images/hero/contact-bg-footer.png');
+  background-image: url('/images/footer-bg-footer.png');
   background-size: cover;
-  background-position: center bottom;
+  background-position: center top;
   background-repeat: no-repeat;
   color: #ffffff;
   padding: 24px 24px 48px;

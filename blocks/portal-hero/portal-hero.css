@@ -356,14 +356,14 @@ main .portal-hero.arc .portal-hero-inner {
   max-width: 1440px !important;
   height: auto !important;
   margin: 0 auto !important;
-  padding: 10rem 3.5rem 4rem 0em!important;
+  padding: 10rem 3.5rem 5rem 5em!important;
   display: flex !important;
   align-items: flex-start !important;
   justify-content: flex-start !important;
 }
 
 main .portal-hero.arc .portal-hero-content {
-  max-width: 46rem !important;
+  max-width: 52rem !important;
   text-align: left !important;
   display: flex !important;
   flex-direction: column !important;
@@ -392,7 +392,7 @@ main .portal-hero.arc .portal-hero-content p {
 
 html body main .portal-hero.arc .portal-hero-content p:first-child strong {
   display: inline-block !important;
-  font-size: 0.8125rem !important;
+  font-size: 1rem !important;
   font-weight: 600 !important;
   letter-spacing: 0.14em !important;
   text-transform: uppercase !important;
@@ -400,18 +400,16 @@ html body main .portal-hero.arc .portal-hero-content p:first-child strong {
   margin: 0 !important;
 }
 
-html body main .section .portal-hero.arc .portal-hero-content h1,
-html body main .portal-hero.arc .portal-hero-content h1[id],
-html body main .portal-hero.arc h1 {
-  max-width: 18ch !important;
-  font-size: clamp(3.25rem, 5vw, 4.35rem) !important;
-  font-weight: 600 !important;
-  line-height: 1.06 !important;
-  letter-spacing: -0.025em !important;
-  background: none !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  margin: 0 !important;
+html body main .section .portal-hero.arc .portal-hero-content h1, html body main .portal-hero.arc .portal-hero-content h1[id], html body main .portal-hero.arc h1 {
+    max-width: 19ch !important;
+    font-size: clamp(3.25rem, 9vw, 5rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.06 !important;
+    letter-spacing: -0.025em !important;
+    background: none !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    margin: 0 !important;
 }
 
 main .portal-hero.arc .arc-hero-subband {
@@ -421,13 +419,13 @@ main .portal-hero.arc .arc-hero-subband {
 }
 
 main .portal-hero.arc .arc-hero-subband-inner {
-  max-width: 1440px !important;
-  margin: 0 auto !important;
-  padding: 0 4.5rem !important;
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  align-items: center !important;
-  gap: 4rem !important;
+    max-width: 1920px !important;
+    margin: 4px auto !important;
+    padding: 0 5.5rem !important;
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    align-items: center !important;
+    gap: 4rem !important;
 }
 
 main .portal-hero.arc .arc-hero-logo {
@@ -436,14 +434,14 @@ main .portal-hero.arc .arc-hero-logo {
   justify-content: center !important;
 }
 
-main .portal-hero.arc .arc-hero-logo picture,
+main .portal-hero.arc .arc-hero-logo picture, 
 main .portal-hero.arc .arc-hero-logo img {
-  max-width: 600px !important;
-  width: 100% !important;
-  height: auto !important;
-  display: block !important;
-  filter: none !important;
-  mix-blend-mode: lighten !important;
+    max-width: 840px !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    filter: none !important;
+    mix-blend-mode: lighten !important;
 }
 
 html body main .section .portal-hero.arc .arc-hero-desc p,
@@ -497,4 +495,17 @@ h1.white_text * {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
   background: none !important;
+}
+
+/* High-specificity override to force solid white H1 inside Portal Hero on Arc */
+main .portal-hero-container .portal-hero.arc h1,
+main .portal-hero-container .portal-hero.arc h1 *,
+main .portal-hero.arc .portal-hero-content h1,
+main .portal-hero.arc .portal-hero-content h1 * {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
 }
