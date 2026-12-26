@@ -290,6 +290,10 @@ button.contact-cta-submit:hover {
   -webkit-text-fill-color: transparent;
 }
 
+.section.partners-grid-container.contact-cta-container.partners-section.contact-cta-section {
+    background: #0a111d;
+}
+
 /* === Mobile Responsive Layout (< 768px) — Matches Target Reference === */
 @media (max-width: 767px) {
   .contact-cta.block {
