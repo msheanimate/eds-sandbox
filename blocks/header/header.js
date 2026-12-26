@@ -82,7 +82,7 @@ function decorateDropdownItem(subLi, isFirstItem) {
 }
 export default async function decorate(block) {
   // 1. Load the authored navigation fragment (defaults to /nav)
-  const navMeta = getMetadata('nav');
+  const navMeta = getMetadata('new-nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
 

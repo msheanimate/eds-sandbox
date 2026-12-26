@@ -32,7 +32,9 @@
   }
 }
 
-/* === Checklist Columns Variation === */
+/* =========================================================
+   Checklist Columns Variation (.columns.checklist)
+   ========================================================= */
 .columns.checklist > div {
   display: grid;
   grid-template-columns: 1fr 1.25fr;
@@ -40,12 +42,16 @@
   align-items: start;
 }
 
+.columns.checklist > div > div {
+  gap: 6px;
+}
+
 /* Left Column: Mixed-Weight Heading */
 .columns.checklist > div > div:first-child h2 {
   font-size: 3.2rem;
   font-weight: 300;
   line-height: 1.15;
-  color: #111827!important;
+  color: #111827 !important;
   margin: 0 0 50px 0;
 }
 
@@ -61,10 +67,25 @@
   max-width: 56ch;
 }
 
-/* Right Column: 2x3 Checkmark Grid */
+.columns.checklist h2,
+.columns.checklist h3,
+.columns.checklist h4 {
+  margin-bottom: 6px;
+}
+
+.columns.checklist p {
+  margin-top: 0;
+}
+
+.columns.checklist p:empty,
+.columns.checklist > div > div:last-child ul li br {
+  display: none;
+}
+
+/* Right Column: 2x3 Checkmark Grid (<ul><li> or <p> fallback) */
 .columns.checklist > div > div:last-child ul {
   display: grid;
-  grid-template-columns: repeat(2, .3fr);
+  grid-template-columns: repeat(2, 1fr);
   column-gap: 48px;
   row-gap: 40px;
   list-style: none;
@@ -80,46 +101,18 @@
   color: #000000 !important;
 }
 
-/* Blue Checkmark Icon */
 .columns.checklist > div > div:last-child ul li::before {
   content: "";
   position: absolute;
-  left: 0;
-  top: 4px;
-  width: 14px;
-  height: 14px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 16 16' fill='none' stroke='%232563eb' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-size: contain;
+  left: 2px;
+  top: 5px;
+  width: 8px;
+  height: 17px;
+  border: solid #7c3aed;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
 }
 
-/* Tighten the vertical gap between the title and description */
-.columns.checklist h2,
-.columns.checklist h3,
-.columns.checklist h4 {
-  margin-bottom: 6px; /* Adjust to 0px–8px as needed */
-}
-
-.columns.checklist p {
-  margin-top: 0;
-}
-
-/* If the title and paragraph are inside a flex/grid wrapper with a gap */
-.columns.checklist > div > div {
-  gap: 6px;
-}
-
-/* Hide empty <p> tags that da.live sometimes adds on line breaks */
-.columns.checklist p:empty {
-  display: none;
-}
-
-/* Hide the <br> tag that da.live inserts after the bold title inside each <li> */
-.columns.checklist > div > div:last-child ul li br {
-  display: none;
-}
-
-/* Feature Title inside each list item */
 .columns.checklist > div > div:last-child ul li strong {
   display: block;
   font-size: 1rem;
@@ -128,20 +121,45 @@
   margin-bottom: 4px;
 }
 
-/* Responsive Tablet & Mobile */
+.columns.checklist > div > div:last-child:not(:has(ul)) {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: 48px;
+  row-gap: 40px;
+}
+
+.columns.checklist > div > div:last-child:not(:has(ul)) > p {
+  position: relative;
+  padding-left: 28px;
+  margin: 0;
+}
+
+.columns.checklist > div > div:last-child:not(:has(ul)) > p::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 5px;
+  width: 6px;
+  height: 11px;
+  border: solid #7c3aed;
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+
 @media (max-width: 900px) {
   .columns.checklist > div {
     grid-template-columns: 1fr;
     gap: 48px;
   }
 
-  .columns.checklist > div > div:last-child ul {
+  .columns.checklist > div > div:last-child ul,
+  .columns.checklist > div > div:last-child:not(:has(ul)) {
     grid-template-columns: 1fr;
     row-gap: 28px;
   }
 }
 
-/* Force all header text (including gradient-styled bold/span text) to black in .light-gray .columns */
+/* Force all header/body text to black inside .light-gray .columns */
 .light-gray .columns h1,
 .light-gray .columns h2,
 .light-gray .columns h3,
@@ -160,85 +178,585 @@
   background: none !important;
 }
 
-/* 1. Reset any broken SVG background-image on existing <li> items */
-/* 1. Reset any broken SVG background-image on existing <li> items */
-.columns.checklist > div > div:last-child ul li::before {
+/* =========================================================
+   Full-Bleed Dark Sections & Fluid 1200px Wrappers
+   ========================================================= */
+main .columns-container:has(.columns.solution-overview),
+main .columns-container:has(.columns.operations-card),
+main .columns-container:has(.columns.platform-card) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+  color: #ffffff;
+}
+
+main > .section > div:has(> .columns.operations-card),
+main > .section > div:has(> .columns.platform-card) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px !important;
+  margin-inline: auto !important;
+  padding-inline: 0 !important;
+}
+
+/* =========================================================
+   Solution Overview 3-Column Section (.columns.solution-overview)
+   ========================================================= */
+main .columns-container:has(.columns.solution-overview) {
+  padding: 5.5rem 2rem;
+  background-color: #0b0d17;
+}
+
+main .columns.solution-overview {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+main .columns.solution-overview > div {
+  display: grid !important;
+  grid-template-columns: 1.15fr 1fr 1fr !important;
+  align-items: start !important;
+  gap: 2.75rem !important;
+}
+
+main .columns.solution-overview h2 {
+  margin: 0;
+  font-size: clamp(1.85rem, 3vw, 2.45rem);
+  font-weight: 300;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+main .columns.solution-overview h2 strong {
+  font-weight: 700;
+  background: none !important;
+  -webkit-text-fill-color: #f43f5e !important;
+  color: #f43f5e !important;
+}
+
+main .columns.solution-overview p {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #e2e8f0;
+}
+
+@media (max-width: 900px) {
+  main .columns.solution-overview > div {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+}
+
+/* =========================================================
+   Shared Frosted Glass Card Base (.operations-card & .platform-card)
+   ========================================================= */
+main .columns.operations-card,
+main .columns.platform-card {
+  --edge-glow: 0.25;
+  --edge-glow-y: 0%;
+
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  border-radius: 16px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+
+main .columns.operations-card::before,
+main .columns.platform-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transition: opacity 0.15s linear;
+}
+
+/* =========================================================
+   Ongoing Operations Card (.columns.operations-card)
+   ========================================================= */
+main .columns-container:has(.columns.operations-card) {
+  padding: 0 2rem 6rem;
+  background-color: #160a10;
+  background-image: radial-gradient(
+    ellipse 75% 70% at 50% 60%,
+    rgba(116, 30, 48, 0.65) 0%,
+    rgba(52, 16, 26, 0.85) 55%,
+    #0b0d17 100%
+  );
+}
+
+main .columns.operations-card {
+  padding: 3.25rem 3.5rem 3.5rem;
+  background: rgba(58, 28, 38, 0.42);
+  box-shadow: 0 24px 56px rgba(8, 4, 10, 0.45);
+}
+
+main .columns.operations-card::before {
+  background: radial-gradient(
+    ellipse 85% 55% at 50% var(--edge-glow-y),
+    rgba(255, 232, 238, calc(0.28 * var(--edge-glow))) 0%,
+    rgba(225, 165, 180, calc(0.12 * var(--edge-glow))) 45%,
+    transparent 80%
+  );
+}
+
+main .columns.operations-card > div:first-child {
+  display: block !important;
+  text-align: center;
+  margin-bottom: 2.75rem;
+}
+
+main .columns.operations-card > div:first-child > div:empty {
+  display: none;
+}
+
+main .columns.operations-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+}
+
+main .columns.operations-card > div:nth-child(2) {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 3.5rem !important;
+  align-items: start !important;
+}
+
+main .columns.operations-card h4 {
+  margin: 0 0 1.15rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: -0.015em;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+}
+
+main .columns.operations-card p {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #f1f5f9;
+}
+
+/* =========================================================
+   Platform Selection Card (.columns.platform-card)
+   ========================================================= */
+main .columns-container:has(.columns.platform-card) {
+  padding: 0 2rem 1rem;
+  background-color: #0b0d17;
+  background-image: radial-gradient(
+    ellipse 70% 65% at 50% 45%,
+    rgba(96, 26, 44, 0.42) 0%,
+    rgba(32, 14, 24, 0.72) 55%,
+    #0b0d17 100%
+  );
+}
+
+main .columns.platform-card {
+  padding: 3rem 3.75rem 3.25rem;
+  background: rgba(34, 22, 30, 0.58);
+  box-shadow: 0 24px 56px rgba(6, 4, 12, 0.5);
+}
+
+main .columns.platform-card::before {
+  background: radial-gradient(
+    ellipse 85% 55% at 50% var(--edge-glow-y),
+    rgba(255, 232, 238, calc(0.24 * var(--edge-glow))) 0%,
+    rgba(225, 165, 180, calc(0.1 * var(--edge-glow))) 45%,
+    transparent 80%
+  );
+}
+
+main .columns.platform-card > div {
+  display: block !important;
+}
+
+main .columns.platform-card h3 {
+  margin: 0 0 2.5rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: -0.015em;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+}
+
+main .columns.platform-card p {
+  margin: 0 auto;
+  max-width: 980px;
+  font-size: 0.96875rem;
+  font-weight: 400;
+  line-height: 1.65;
+  text-align: left;
+  color: #e2e8f0;
+}
+
+@media (max-width: 820px) {
+  main .columns.operations-card,
+  main .columns.platform-card {
+    padding: 2.25rem 1.5rem;
+  }
+
+  main .columns.operations-card > div:nth-child(2) {
+    grid-template-columns: 1fr !important;
+gap: 2.25rem !important;
+}
+main .columns.platform-card h3 {
+margin-bottom: 1.75rem;
+}
+}
+
+/* Vertical spacing between Row 1 and Row 2 */
+main .columns.feature-split {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(3rem, 6vw, 5.5rem);
+}
+
+/* If Row 2 has text in Col 1 and image in Col 2 (checkerboard layout) */
+main .columns.feature-split > div:has(> div:first-child:not(.columns-img-col)) {
+  grid-template-columns: 1fr 1.1fr;
+}
+
+/* On mobile, always stack the image on top of the text for both rows */
+@media (max-width: 900px) {
+  main .columns.feature-split > div:has(> div:first-child:not(.columns-img-col)) {
+    grid-template-columns: 1fr;
+  }
+
+  main .columns.feature-split > div .columns-img-col {
+    order: -1;
+  }
+}
+/* Two-tone Heading ("Operationalize AI" bold coral-red, second line light white) */
+main .columns.feature-split h1,
+main .columns.feature-split h2,
+main .columns.feature-split h3 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: none !important;
   background-image: none !important;
-  content: "" !important;
-  position: absolute;
-  left: 2px;
-  top: 5px;
-  width: 8px;
-  height: 17px;
-  border: solid #7c3aed;
-  border-width: 0 2.5px 2.5px 0;
-  transform: rotate(45deg);
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
 }
 
-/* 2. If da.live rendered your checklist items as <p> tags instead of <ul><li> */
-.columns.checklist > div > div:last-child:not(:has(ul)) {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 48px;
-  row-gap: 40px;
+main .columns.feature-split h1 strong,
+main .columns.feature-split h2 strong,
+main .columns.feature-split h3 strong {
+  display: block;
+  font-weight: 700;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #f43f5e !important;
+  color: #f43f5e !important;
+}
+/* =========================================================
+   Why Bounteous 3x3 Grid Section (.columns.why-bounteous)
+   ========================================================= */
+main .section.light-gray:has(.columns.why-bounteous) {
+  background-color: #f2f3f5;
+  padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1.5rem, 4vw, 2rem);
 }
 
-.columns.checklist > div > div:last-child:not(:has(ul)) > p {
-  position: relative;
-  padding-left: 28px;
+main .columns.why-bounteous {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.5rem, 4.5vw, 3.75rem);
+}
+
+/* Row 1: 3-column grid where Col 1 holds heading and Col 2 spans Cols 2–3 */
+main .columns.why-bounteous > div:first-child {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+main .columns.why-bounteous > div:first-child > div:nth-child(2) {
+  grid-column: 2 / 4;
+}
+
+main .columns.why-bounteous > div:first-child > div:nth-child(3):empty {
+  display: none;
+}
+
+/* "Why Bounteous" Stacked Heading */
+main .columns.why-bounteous h2 {
   margin: 0;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  background: none !important;
 }
 
-.columns.checklist > div > div:last-child:not(:has(ul)) > p::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 5px;
-  width: 6px;
-  height: 11px;
-  border: solid #7c3aed;
-  border-width: 0 2.5px 2.5px 0;
-  transform: rotate(45deg);
+main .columns.why-bounteous h2 strong {
+  display: block;
+  font-weight: 700;
 }
 
+/* Intro Paragraph (Row 1, Col 2–3) */
+main .columns.why-bounteous > div:first-child p {
+  margin: 0;
+  max-width: 58ch;
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: #374151 !important;
+}
+
+/* Rows 2 & 3: 3 Equal Value Cards with Coral-Red Top Rule */
+main .columns.why-bounteous > div:not(:first-child) {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: start;
+}
+
+main .columns.why-bounteous > div:not(:first-child) > div {
+  border-top: 1px solid #f43f5e;
+  padding-top: 1.15rem;
+  min-width: 0;
+}
+
+main .columns.why-bounteous > div:not(:first-child) p {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.55;
+  color: #374151 !important;
+}
+
+/* Responsive Tablet & Mobile Stack */
 @media (max-width: 900px) {
-  .columns.checklist > div > div:last-child:not(:has(ul)) {
+  main .columns.why-bounteous > div:first-child,
+  main .columns.why-bounteous > div:not(:first-child) {
     grid-template-columns: 1fr;
-    row-gap: 28px;
+    gap: 1.75rem;
+  }
+
+  main .columns.why-bounteous > div:first-child > div:nth-child(2) {
+    grid-column: 1 / -1;
   }
 }
-
-
-/* 2. If da.live rendered your checklist items as <p> tags instead of <ul><li> */
-.columns.checklist > div > div:last-child:not(:has(ul)) {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 48px;
-  row-gap: 40px;
+/* Force all heading text (including bold/span gradients) to black in .light-gray sections */
+.light-gray .default-content-wrapper h1,
+.light-gray .default-content-wrapper h2,
+.light-gray .default-content-wrapper h3,
+.light-gray .default-content-wrapper h4,
+.light-gray .default-content-wrapper strong,
+.light-gray .default-content-wrapper span,
+.light-gray .columns h1,
+.light-gray .columns h2,
+.light-gray .columns h3,
+.light-gray .columns h4,
+.light-gray .columns strong,
+.light-gray .columns span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #111827 !important;
+  color: #111827 !important;
+}
+/* =========================================================
+   Partners Logo Section (.columns.partners)
+   ========================================================= */
+main .columns-container:has(.columns.partners) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.5rem, 4vw, 2rem);
+  background-color: #ffffff;
+  color: #111827;
 }
 
-.columns.checklist > div > div:last-child:not(:has(ul)) > p {
-  position: relative;
-  padding-left: 28px;
+main .columns.partners {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 3-Column Track: Copy Left (1.15fr) + Two Logo Columns (1fr each) */
+main .columns.partners > div {
+  display: grid !important;
+  grid-template-columns: 1.15fr 1fr 1fr;
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+/* Column 1: Eyebrow, Mixed-Weight Heading & Body Copy */
+main .columns.partners > div > div:first-child {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+main .columns.partners > div > div:first-child p:first-child {
+  margin: 0 0 1.25rem;
+  font-size: 0.725rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #4b5563 !important;
+}
+
+main .columns.partners h2 {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2rem, 3.2vw, 2.65rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #111827 !important;
+  color: #111827 !important;
+}
+
+main .columns.partners h2 strong {
+  display: block;
+  font-weight: 700;
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #111827 !important;
+  color: #111827 !important;
+}
+
+main .columns.partners > div > div:first-child p:last-child {
   margin: 0;
+  max-width: 38ch;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #4b5563 !important;
 }
 
-.columns.checklist > div > div:last-child:not(:has(ul)) > p::before {
-  content: "";
-  position: absolute;
-  left: 2px;
-  top: 5px;
-  width: 6px;
-  height: 11px;
-  border: solid #7c3aed;
-  border-width: 0 2.5px 2.5px 0;
-  transform: rotate(45deg);
+/* Columns 2 & 3: Vertically Stacked Partner Logos */
+main .columns.partners > div > div:not(:first-child) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(2rem, 3.5vw, 3rem);
 }
 
+main .columns.partners > div > div:not(:first-child) p {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+main .columns.partners img {
+  width: auto;
+  max-width: 145px;
+  max-height: 64px;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Responsive Tablet & Mobile Stack */
 @media (max-width: 900px) {
-  .columns.checklist > div > div:last-child:not(:has(ul)) {
+  main .columns.partners > div {
     grid-template-columns: 1fr;
-    row-gap: 28px;
+    gap: 2.5rem;
+  }
+
+  main .columns.partners > div > div:first-child p:last-child {
+    max-width: 100%;
+  }
+
+  main .columns.partners > div > div:not(:first-child) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 2.5rem;
   }
 }
+/* Force white background and black typography for .columns.checklist sections */
+main .section:has(.columns.checklist),
+main .columns-container:has(.columns.checklist) {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #111827 !important;
+}
 
+main .columns.checklist h2,
+main .columns.checklist h2 strong,
+main .columns.checklist h2 span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #111827 !important;
+  color: #111827 !important;
+}
+
+main .columns.checklist h2 strong {
+  display: block;
+  font-weight: 700 !important;
+}
+
+main .columns.checklist p,
+main .columns.checklist ul li {
+  color: #1f2937 !important;
+  -webkit-text-fill-color: #1f2937 !important;
+}
+
+/* Add vertical padding and white background to the outer section wrapper */
+main .columns-container:has(.columns.checklist),
+main > .section:has(.columns.checklist) {
+  background-color: #ffffff !important;
+  padding-top: 5rem;    /* Adjust top breathing room */
+  padding-bottom: 5rem; /* Adjust bottom breathing room */
+  margin-bottom: 0;     /* Removes any gap before the next dark section */
+}
+
+/* Ensure the inner block itself also sits flush on white with balanced padding */
+.columns.checklist {
+  background-color: #ffffff;
+  padding: 1rem 0;
+}

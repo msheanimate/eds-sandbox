@@ -1,6 +1,5 @@
 import { fetchSheetCSV } from '../../scripts/scripts.js';
 
-
 function parseCSVRow(line) {
   const cols = [];
   let val = '';
@@ -157,8 +156,6 @@ export default async function decorate(block) {
       }
       if (current.trim()) rows.push(parseCSVRow(current));
 
-      
-
       if (rows[1]) {
         const [colA, colB, colC, colD, colE] = rows[1];
         if (colA) bgSrc = colA;
@@ -177,21 +174,40 @@ export default async function decorate(block) {
       console.error('Error loading contact-cta CSV:', err);
     }
   } else {
-    // Mode B: Direct da.live 2-column table fallback
+    // Mode B: Direct da.live table fallback (supports 5-column or 2-column table)
     const firstRow = block.children[0];
     if (firstRow) {
-      const [col1, col2] = firstRow.children;
-      const img = col1?.querySelector('img');
-      if (img?.src) bgSrc = img.src;
-      else if (col1?.textContent.trim().startsWith('/')) bgSrc = col1.textContent.trim();
+      const cells = [...firstRow.children];
 
-      if (col2) {
-        const paragraphs = [...col2.querySelectorAll('p')];
-        const h2 = col2.querySelector('h1, h2, h3');
-        if (paragraphs[0]) eyebrowText = paragraphs[0].textContent.trim();
-        if (h2) headingHtml = h2.innerHTML;
-        if (paragraphs[1]) ctaLabel = paragraphs[1].textContent.trim();
-        if (paragraphs[2]) disclaimerText = paragraphs[2].textContent.trim();
+      if (cells.length >= 5) {
+        const [col1, col2, col3, col4, col5] = cells;
+        const img = col1?.querySelector('img');
+        if (img?.src) bgSrc = img.src;
+        else if (col1?.textContent.trim().startsWith('/')) bgSrc = col1.textContent.trim();
+
+        if (col2?.textContent.trim()) eyebrowText = col2.textContent.trim();
+        if (col3?.textContent.trim()) {
+          headingHtml = col3.textContent.trim().replace(
+            /(AI into business outcomes)/i,
+            '<strong>$1</strong>',
+          );
+        }
+        if (col4?.textContent.trim()) ctaLabel = col4.textContent.trim();
+        if (col5?.textContent.trim()) disclaimerText = col5.textContent.trim();
+      } else {
+        const [col1, col2] = cells;
+        const img = col1?.querySelector('img');
+        if (img?.src) bgSrc = img.src;
+        else if (col1?.textContent.trim().startsWith('/')) bgSrc = col1.textContent.trim();
+
+        if (col2) {
+          const paragraphs = [...col2.querySelectorAll('p')];
+          const h2 = col2.querySelector('h1, h2, h3');
+          if (paragraphs[0]) eyebrowText = paragraphs[0].textContent.trim();
+          if (h2) headingHtml = h2.innerHTML;
+          if (paragraphs[1]) ctaLabel = paragraphs[1].textContent.trim();
+          if (paragraphs[2]) disclaimerText = paragraphs[2].textContent.trim();
+        }
       }
     }
   }
@@ -199,7 +215,6 @@ export default async function decorate(block) {
   if (bgSrc) {
     block.style.backgroundImage = `url('${bgSrc}')`;
   }
-
 
   const layout = document.createElement('div');
   layout.className = 'contact-cta-layout';

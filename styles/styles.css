@@ -395,7 +395,7 @@ main img {
 
 /* sections */
 main > .section {
-  margin: 40px 0;
+  margin: 0px 0;
 }
 
 main > .section > div {
@@ -889,6 +889,150 @@ header nav {
   max-width: 100vw;
   box-sizing: border-box;
 }
+/* =========================================================
+   Solution Page Centered Crimson-Glow CTA Section (.solution-cta-banner)
+   ========================================================= */
+main .section.solution-cta-banner {
+  position: relative;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 6.5rem 1.5rem 7rem;
+  background-color: #0b0d17;
+  background-image: radial-gradient(
+    ellipse 64% 62% at 50% 50%,
+    rgba(118, 32, 54, 0.72) 0%,
+    rgba(64, 20, 34, 0.46) 48%,
+    rgba(11, 13, 23, 0.98) 80%,
+    #0b0d17 100%
+  );
+  text-align: center;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+main .section.solution-cta-banner .default-content-wrapper {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Single-line two-weight heading: "Are your platforms" (light) + "delivering their full value?" (bold) */
+main .section.solution-cta-banner h2,
+main .section.solution-cta-banner h2 * {
+  margin: 0 0 2.5rem;
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+main .section.solution-cta-banner h2 strong {
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Frosted burgundy-tinted pill CTA: "Talk to an expert" */
+main .section.solution-cta-banner p.button-wrapper,
+main .section.solution-cta-banner p:last-of-type {
+  margin: 0;
+}
+
+main .section.solution-cta-banner a:any-link,
+main .section.solution-cta-banner a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1.95rem;
+  border-radius: 9999px;
+  background: rgba(114, 58, 72, 0.55) !important;
+  border: 1px solid rgba(224, 154, 170, 0.25) !important;
+  box-shadow: 0 10px 26px rgba(8, 5, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #ffffff !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+main .section.solution-cta-banner a:hover,
+main .section.solution-cta-banner a.button:hover {
+  background: rgba(145, 72, 90, 0.75) !important;
+  border-color: rgba(244, 114, 138, 0.55) !important;
+  transform: translateY(-1px);
+}
+
+main .section.solution-cta-banner a:focus-visible,
+main .section.solution-cta-banner a.button:focus-visible {
+  outline: 2px solid #f43f5e;
+  outline-offset: 3px;
+}
+/* Force solid white text and single-line fit on desktop inside .solution-cta-banner */
+main .section.solution-cta-banner .default-content-wrapper,
+main .solution-cta-banner.section .default-content-wrapper {
+  max-width: 1140px !important;
+  width: 100% !important;
+}
+
+main .section.solution-cta-banner h2,
+main .section.solution-cta-banner h2 strong,
+main .section.solution-cta-banner h2 *,
+main .solution-cta-banner.section .default-content-wrapper h2,
+main .solution-cta-banner.section .default-content-wrapper h2 strong {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+@media (min-width: 900px) {
+  main .section.solution-cta-banner h2 {
+    white-space: nowrap;
+  }
+}
+
+/* Maximum-specificity override so <strong> inside .solution-cta-banner h2 is always solid white */
+html body main .section.solution-cta-banner :is(#are-you-platforms-delivering-their-full-value, #are-your-platforms-delivering-their-full-value, h2[id], h2) strong {
+  background: transparent none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+
+}
+
+
+/* Direct ID target for Modern Business Platform Services heading */
+html body main #modern-business-platform-services {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  font-weight: 300 !important;
+}
+
+html body main #modern-business-platform-services strong {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #f43f5e !important;
+  color: #f43f5e !important;
+  font-weight: 700 !important;
+}
+
 
 
 

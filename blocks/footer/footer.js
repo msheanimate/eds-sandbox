@@ -113,3 +113,17 @@ const sections = fragment
   shell.append(card);
   block.append(shell);
 }
+
+  const customHeading = getMetadata('footer-heading');
+  const customDesc = getMetadata('footer-description');
+
+  if (customHeading || customDesc) {
+    const pageBanner = document.createElement('div');
+    pageBanner.className = 'footer-page-cta';
+    pageBanner.innerHTML = `
+      ${customHeading ? `<h2>${customHeading}</h2>` : ''}
+      ${customDesc ? `<p>${customDesc}</p>` : ''}
+    `;
+    shell.append(pageBanner);
+  }
+
