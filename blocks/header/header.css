@@ -878,6 +878,31 @@ header .nav-search-panel button:focus-visible {
 }
 
 
+/* Force override AEM global link colors & variables in sub-navigation */
+header .nav-drop ul li a,
+header .nav-drop ul li a:any-link,
+header .nav-drop ul li a *,
+header .nav-drop ul li a:any-link * {
+  --link-color: #ffffff;
+  --link-hover-color: #9ca3af;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+  text-decoration: none !important;
+  font-weight: 500;
+}
 
+header .nav-drop ul li a:hover,
+header .nav-drop ul li a:hover *,
+header .nav-drop ul li:hover a,
+header .nav-drop ul li:hover a * {
+  color: #9ca3af !important;
+  -webkit-text-fill-color: #9ca3af !important;
+  background: none !important;
+  text-decoration: none !important;
+}
 
-
+header .nav-drop ul li strong,
+header .nav-drop ul li a strong {
+  font-weight: 300 !important;
+}
