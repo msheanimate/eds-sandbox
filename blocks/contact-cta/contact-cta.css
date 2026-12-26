@@ -289,3 +289,66 @@ button.contact-cta-submit:hover {
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+
+/* === Mobile Responsive Layout (< 768px) — Matches Target Reference === */
+@media (max-width: 767px) {
+  .contact-cta.block {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    margin-top: 0 !important;
+    padding: 48px 20px 64px !important;
+    box-sizing: border-box !important;
+  }
+
+  .contact-cta-layout {
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 32px !important;
+    box-sizing: border-box !important;
+  }
+
+  .contact-cta-copy {
+    order: -1 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    text-align: left !important;
+  }
+
+  .contact-cta-heading {
+    font-size: clamp(2rem, 7.5vw, 2.5rem) !important;
+    line-height: 1.18 !important;
+  }
+
+  .contact-cta-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 32px 24px !important;
+    border-radius: 16px !important;
+    box-sizing: border-box !important;
+  }
+
+  .contact-cta-form {
+    margin-top: 0 !important;
+    gap: 20px !important;
+  }
+
+  .contact-cta-captcha {
+    margin-top: 4px !important;
+    max-width: 100% !important;
+  }
+
+  button.contact-cta-submit {
+    width: 100% !important;
+    justify-content: center !important;
+  }
+}
+

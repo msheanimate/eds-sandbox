@@ -802,6 +802,82 @@ header .nav-search-panel button:focus-visible {
   }
 }
 
+/* === Mobile Full-Screen Menu Fix (< 1024px) === */
+@media (max-width: 1023px) {
+  header:has(nav[aria-expanded='true']) {
+    background-color: #101223 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections {
+    position: fixed !important;
+    top: 72px !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100vw !important;
+    height: calc(100dvh - 72px) !important;
+    min-height: calc(100vh - 72px) !important;
+    background-color: #101223 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    overflow-y: auto !important;
+    padding: 1rem 1.5rem 5rem !important;
+    box-sizing: border-box !important;
+    z-index: 1002 !important;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    gap: 0 !important;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections .default-content-wrapper > ul > li {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    height: auto !important;
+    width: 100% !important;
+    border-radius: 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  header nav[aria-expanded='true'] .nav-sections .nav-drop[aria-expanded='true'] > ul {
+    display: flex !important;
+    flex-direction: column !important;
+    position: static !important;
+    width: 100% !important;
+    left: auto !important;
+    padding: 0.5rem 0 1.25rem 0.75rem !important;
+    gap: 1rem !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+
+  header nav .nav-tools a,
+  header nav .nav-tools .nav-contact-btn {
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border-radius: 9999px !important;
+    padding: 0.5rem 1.15rem !important;
+  }
+}
+
+
 
 
 

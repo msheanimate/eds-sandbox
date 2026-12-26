@@ -344,7 +344,7 @@ main .portal-hero.arc .portal-hero-media img {
     display: block !important;
     object-fit: cover !important;
     object-position: right bottom !important;
-    transform: scale(1.52) !important;
+    transform: scale(1.00) !important;
     transform-origin: 42em 13em !important;
     filter: none !important;
 }
@@ -508,4 +508,26 @@ main .portal-hero.arc .portal-hero-content h1 * {
   background-clip: initial !important;
   -webkit-text-fill-color: #ffffff !important;
   color: #ffffff !important;
+}
+@media (width <= 768px) {
+main .portal-hero.arc .portal-hero-media img {
+    width: 175%!important;
+    height: 96%!important;
+    max-width: 179%!important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: right bottom !important;
+    transform: scale(.7) !important;
+    transform-origin: 0em 30em !important;
+    filter: none !important;
+}
+
+main .portal-hero.arc .arc-hero-banner {
+    height: 420px !important;
+    margin: 5em 0 0 0;
+}
+
+main .section.arc-cta-banner {
+    padding: 6rem 0rem 9.5rem
+}
 }

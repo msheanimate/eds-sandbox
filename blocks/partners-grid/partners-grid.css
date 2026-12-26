@@ -167,4 +167,11 @@ main .section.partners-section {
     overflow: hidden;
     font-family: var(--body-font-family, 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif);
 }
-
+@media (width <= 768px) {
+    main > .section > div {
+        padding: 0px !important;
+    }
+    .partners-intro {
+      padding: 0 24px 24px;
+  }
+}

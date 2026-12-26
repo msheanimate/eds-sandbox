@@ -192,3 +192,56 @@ a.footer-brand:any-link {
   color: rgba(255, 255, 255, 0.55);
   user-select: none;
 }
+
+/* === Mobile Responsive Contact Form Above Footer Card === */
+@media (max-width: 900px) {
+  /* Stack the contact wrapper vertically and center the card */
+  footer > div:not(.footer-shell),
+  footer .section,
+  footer .section > div {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    padding-inline: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Left-align the heading and intro copy at the top like the reference */
+  footer > div:not(.footer-shell) > div:first-child,
+  footer .section > div > div:first-child {
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto 32px !important;
+    text-align: left !important;
+  }
+
+  footer > div:not(.footer-shell) h1,
+  footer > div:not(.footer-shell) h2,
+  footer > div:not(.footer-shell) p {
+    text-align: left !important;
+    margin-inline: 0 !important;
+  }
+
+  /* Center the dark translucent form card below the heading */
+  footer form,
+  footer > div:not(.footer-shell) > div:last-child,
+  footer .section > div > div:last-child {
+    width: 100% !important;
+    max-width: 480px !important;
+    margin: 0 auto 48px !important;
+    padding: 36px 24px !important;
+    box-sizing: border-box !important;
+    border-radius: 16px !important;
+  }
+
+  /* Ensure form inputs and button fill the card cleanly */
+  footer form input,
+  footer form button {
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+}
+

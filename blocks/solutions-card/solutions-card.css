@@ -215,4 +215,9 @@ a.solutions-card:focus-visible .solutions-card-arrow {
     max-width: 1920px;
     margin: 0 auto;
 }
+@media (width <= 768px) {
+.section.solutions-card-container.solutions-section{
+  padding: 0 24px 24px;
+}
+}
 

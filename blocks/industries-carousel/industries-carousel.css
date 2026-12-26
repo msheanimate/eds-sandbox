@@ -341,3 +341,21 @@ a.industries-card:any-link {
   background-color: rgba(255, 255, 255, 0.1) !important;
   transform: none !important;
 }
+@media (width <= 768px) {
+    main > .section > div {
+        padding: 0px !important;
+    }
+  .section.industries-section > div {
+    max-width: none;
+    margin-left: max(0px, calc((77vw - 1243px) / 2));
+    margin: auto;
+    text-align: center;
+    
+  }
+  .section.industries-section {
+    padding: 24px 24px 43px;
+  }
+  .industries-intro{
+    padding: 0px 24px 24px;
+  }
+}
