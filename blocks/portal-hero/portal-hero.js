@@ -1,9 +1,5 @@
 import { fetchSheetCSV } from '../../scripts/scripts.js';
 
-/**
- * Parses raw CSV text from a published Google Sheet into an array of row objects.
- * Handles quoted cells, escaped double quotes, and CRLF/LF line endings.
- */
 function parseCSV(text) {
   const rows = [];
   let row = [];
@@ -33,7 +29,6 @@ function parseCSV(text) {
     }
   }
 
-  // Push any trailing cell/row at the end of the file
   if (cell.length > 0 || row.length > 0) {
     row.push(cell.trim());
     if (row.some((val) => val.length > 0)) rows.push(row);
@@ -41,15 +36,10 @@ function parseCSV(text) {
 
   if (rows.length < 2) return [];
 
-  // Normalize Row 1 headers (e.g. "CTA Text" -> "cta_text") as object keys
   const headers = rows[0].map((h) => h.toLowerCase().replace(/\s+/g, '_'));
   return rows.slice(1).map((r) => Object.fromEntries(headers.map((h, idx) => [h, r[idx] || ''])));
 }
 
-/**
- * Wraps the final two words of a headline in a <span> for two-tone gradient styling,
- * unless the author already provided custom <span> tags in the sheet.
- */
 function formatTitle(rawTitle = '') {
   if (rawTitle.includes('<span>')) return rawTitle;
   const words = rawTitle.trim().split(/\s+/);
@@ -60,11 +50,60 @@ function formatTitle(rawTitle = '') {
   return `${lead} <span>${highlight}</span>`;
 }
 
-/**
- * Renders an authored 2-row table directly from da.live (used for Portal Hero (arc))
- */
+function applyHeroTint(block, rawVal) {
+  const val = rawVal?.trim().replace(/;+$/, '');
+  if (!val) return;
+
+  if (val.includes('gradient')) {
+    block.style.setProperty('--hero-gradient', val);
+
+    const rgbaMatch = val.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+    const hexMatch = val.match(/#[0-9a-f]{6}/i);
+
+    let rgb = null;
+    if (rgbaMatch) {
+      rgb = `${rgbaMatch[1]}, ${rgbaMatch[2]}, ${rgbaMatch[3]}`;
+    } else if (hexMatch) {
+      const hex = hexMatch[0].slice(1);
+      rgb = `${parseInt(hex.slice(0, 2), 16)}, ${parseInt(hex.slice(2, 4), 16)}, ${parseInt(hex.slice(4, 6), 16)}`;
+    }
+
+    if (rgb) {
+      block.style.setProperty(
+        '--hero-fade',
+        `linear-gradient(90deg, rgb(${rgb}) 0%, rgba(${rgb}, 0.94) 44%, rgba(${rgb}, 0.35) 72%, rgba(${rgb}, 0) 100%)`,
+      );
+    }
+    return;
+  }
+
+  const hex = val.replace('#', '');
+  if (/^[0-9a-f]{6}$/i.test(hex)) {
+    const r = parseInt(hex.slice(0, 2), 16);
+    const g = parseInt(hex.slice(2, 4), 16);
+    const b = parseInt(hex.slice(4, 6), 16);
+    block.style.setProperty(
+      '--hero-gradient',
+      `linear-gradient(90deg, #${hex} 0%, rgba(${r}, ${g}, ${b}, 0.85) 52%, #080f1f 100%)`,
+    );
+    block.style.setProperty(
+      '--hero-fade',
+      `linear-gradient(90deg, #${hex} 0%, rgba(${r}, ${g}, ${b}, 0.94) 44%, rgba(${r}, ${g}, ${b}, 0.35) 72%, rgba(${r}, ${g}, ${b}, 0) 100%)`,
+    );
+  }
+}
+
 function decorateAuthoredHero(block) {
   const rows = [...block.children];
+  const tintIndex = rows.findIndex(
+    (r) => r.children[0]?.textContent.trim().toLowerCase() === 'tint',
+  );
+  if (tintIndex > -1) {
+    const [tintRow] = rows.splice(tintIndex, 1);
+    applyHeroTint(block, tintRow.children[1]?.textContent);
+    tintRow.remove();
+  }
+
   const topRow = rows[0];
   const bottomRow = rows[1];
 
@@ -75,7 +114,10 @@ function decorateAuthoredHero(block) {
   const firstEl = topCopy.firstElementChild;
   if (firstEl && firstEl.tagName === 'P' && !firstEl.querySelector('strong')) {
     const eyebrowText = firstEl.textContent.trim();
-    firstEl.innerHTML = `<strong>${eyebrowText}</strong>`;
+    const strong = document.createElement('strong');
+    strong.textContent = eyebrowText;
+    firstEl.textContent = '';
+    firstEl.append(strong);
   }
 
   const banner = document.createElement('div');
@@ -123,14 +165,12 @@ function decorateAuthoredHero(block) {
   }
 }
 export default async function decorate(block) {
-  // 1. Extract the Google Sheets CSV URL from the authored block link or plain text
   const sheetLink = block.querySelector('a[href*="spreadsheets"]');
   const rawText = block.textContent.trim();
   const csvUrl = sheetLink
     ? sheetLink.href
     : (rawText.includes('spreadsheets') ? rawText : '');
 
-  // If no Google Sheet CSV link is present, render directly from the authored da.live table
   if (!csvUrl || !csvUrl.startsWith('http')) {
     decorateAuthoredHero(block);
     return;
@@ -150,7 +190,6 @@ export default async function decorate(block) {
   let current = 0;
   let animating = false;
 
-  // 2. Build the slide track and populate each slide from the parsed CSV rows
   const track = document.createElement('div');
   track.className = 'portal-hero-track';
 
@@ -159,28 +198,52 @@ export default async function decorate(block) {
     slide.className = `portal-hero-slide${idx === 0 ? ' is-active' : ''}`;
     slide.setAttribute('aria-hidden', idx === 0 ? 'false' : 'true');
 
-    // Background media layer
     const mediaCol = document.createElement('div');
     mediaCol.className = 'portal-hero-media';
     const imgUrl = item.image || item.img || item.background || '';
     if (imgUrl) {
-      mediaCol.innerHTML = `<img src="${imgUrl}" alt="${item.title || ''}" loading="${idx === 0 ? 'eager' : 'lazy'}" />`;
+      const img = document.createElement('img');
+      img.src = imgUrl;
+      img.alt = item.title || '';
+      img.loading = idx === 0 ? 'eager' : 'lazy';
+      mediaCol.append(img);
     }
     slide.append(mediaCol);
 
-    // Foreground copy + CTA layer
     const inner = document.createElement('div');
     inner.className = 'portal-hero-inner';
     const contentCol = document.createElement('div');
     contentCol.className = 'portal-hero-content';
 
+    if (item.eyebrow) {
+      const pEye = document.createElement('p');
+      const strong = document.createElement('strong');
+      strong.textContent = item.eyebrow;
+      pEye.append(strong);
+      contentCol.append(pEye);
+    }
+
     const headline = item.title || item.headline || item.heading || '';
-    contentCol.innerHTML = `
-      ${item.eyebrow ? `<p><strong>${item.eyebrow}</strong></p>` : ''}
-      ${headline ? `<h1>${formatTitle(headline)}</h1>` : ''}
-      ${item.description ? `<p>${item.description}</p>` : ''}
-      ${item.cta_text ? `<p><a href="${item.cta_link || '#'}">${item.cta_text}</a></p>` : ''}
-    `;
+    if (headline) {
+      const h1 = document.createElement('h1');
+      h1.innerHTML = formatTitle(headline);
+      contentCol.append(h1);
+    }
+
+    if (item.description) {
+      const pDesc = document.createElement('p');
+      pDesc.textContent = item.description;
+      contentCol.append(pDesc);
+    }
+
+    if (item.cta_text) {
+      const pCta = document.createElement('p');
+      const a = document.createElement('a');
+      a.href = item.cta_link || '#';
+      a.textContent = item.cta_text;
+      pCta.append(a);
+      contentCol.append(pCta);
+    }
 
     inner.append(contentCol);
     slide.append(inner);
@@ -188,40 +251,48 @@ export default async function decorate(block) {
     return slide;
   });
 
-  // 3. Build connected dot navigation with an animated timer connector bar
   const AUTOPLAY_MS = 6000;
   let timerId = null;
 
   const controls = document.createElement('div');
   controls.className = 'portal-hero-controls';
-  controls.innerHTML = `
-    <div class="portal-hero-dots" role="tablist" aria-label="Slide navigation">
-      <span class="portal-connector-line" aria-hidden="true">
-        <span class="portal-connector-progress"></span>
-      </span>
-      ${slides
-        .map(
-          (_, i) =>
-            `<button type="button" class="portal-dot${i === 0 ? ' is-active' : ''}" data-index="${i}" aria-label="Slide ${i + 1}" aria-selected="${i === 0 ? 'true' : 'false'}"></button>`,
-        )
-        .join('')}
-    </div>
-  `;
 
+  const dotsWrap = document.createElement('div');
+  dotsWrap.className = 'portal-hero-dots';
+  dotsWrap.setAttribute('role', 'tablist');
+  dotsWrap.setAttribute('aria-label', 'Slide navigation');
+
+  const connectorLine = document.createElement('span');
+  connectorLine.className = 'portal-connector-line';
+  connectorLine.setAttribute('aria-hidden', 'true');
+
+  const progressLine = document.createElement('span');
+  progressLine.className = 'portal-connector-progress';
+  connectorLine.append(progressLine);
+  dotsWrap.append(connectorLine);
+
+  const dots = slides.map((_, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `portal-dot${i === 0 ? ' is-active' : ''}`;
+    btn.dataset.index = String(i);
+    btn.setAttribute('aria-label', `Slide ${i + 1}`);
+    btn.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    dotsWrap.append(btn);
+    return btn;
+  });
+
+  controls.append(dotsWrap);
   block.textContent = '';
   block.append(track, controls);
 
-  const dots = [...controls.querySelectorAll('.portal-dot')];
-  const progressLine = controls.querySelector('.portal-connector-progress');
-
-  // Animates the turquoise progress bar along the connector line (horizontal on mobile, vertical on desktop)
   const restartProgressAnimation = () => {
     if (!progressLine) return;
     const isMobile = window.innerWidth <= 768;
     progressLine.style.transition = 'none';
     progressLine.style.width = isMobile ? '0%' : '100%';
     progressLine.style.height = isMobile ? '100%' : '0%';
-    void progressLine.offsetHeight; // Force reflow so CSS transition restarts cleanly
+    void progressLine.offsetHeight;
 
     if (isMobile) {
       progressLine.style.transition = `width ${AUTOPLAY_MS}ms linear`;
@@ -232,7 +303,6 @@ export default async function decorate(block) {
     }
   };
 
-  // Freezes the auto-play interval and locks the progress bar at its current position
   const stopTimer = () => {
     if (timerId) {
       clearInterval(timerId);
@@ -246,7 +316,6 @@ export default async function decorate(block) {
     }
   };
 
-  // Triggers the zoom-out/blur exit on the current slide and circular portal reveal on the next slide
   const goToSlide = (nextIdx) => {
     if (animating || nextIdx === current) return;
     animating = true;
@@ -267,7 +336,6 @@ export default async function decorate(block) {
       nextSlide.classList.add('is-expanded');
     });
 
-    // Clean up transition classes once the 850ms CSS portal expansion completes
     setTimeout(() => {
       prevSlide.classList.remove('is-active', 'is-exiting', 'is-entering', 'is-expanded');
       prevSlide.setAttribute('aria-hidden', 'true');
@@ -278,7 +346,6 @@ export default async function decorate(block) {
     }, 850);
   };
 
-  // Starts or resets the 6-second auto-advance loop
   const startTimer = () => {
     stopTimer();
     if (slides.length < 2) return;
@@ -289,7 +356,6 @@ export default async function decorate(block) {
     }, AUTOPLAY_MS);
   };
 
-  // Wire up dot clicks and pause-on-hover behavior
   dots.forEach((dot) => {
     dot.addEventListener('click', (e) => {
       e.stopPropagation();

@@ -86,7 +86,10 @@ main .portal-hero-wrapper {
 
 .portal-hero-content {
   max-width: 45em;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
 }
+
 .portal-hero:not(.arc) {
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), 68% 100%, 0 calc(100% - 45px)) !important;
   -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 90px), 68% 100%, 0 calc(100% - 45px)) !important;
@@ -189,11 +192,6 @@ main .portal-hero-container:not(:has(.portal-hero.arc)) + .section {
   }
 }
 
-.portal-hero-content {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
-  -webkit-font-smoothing: antialiased;
-}
-
 .portal-hero-content p:first-child strong {
   display: none;
   font-size: 0.8125rem !important;
@@ -288,7 +286,6 @@ main .portal-hero-container:not(:has(.portal-hero.arc)) + .section {
   filter: brightness(1.25) contrast(1.04);
   opacity: 1;
 }
-
 main .portal-hero.arc {
   height: auto !important;
   min-height: 0 !important;
@@ -338,15 +335,15 @@ main .portal-hero.arc .portal-hero-media picture {
 }
 
 main .portal-hero.arc .portal-hero-media img {
-    width: 100% !important;
-    height: 100% !important;
-    max-width: none !important;
-    display: block !important;
-    object-fit: cover !important;
-    object-position: right bottom !important;
-    transform: scale(1.00) !important;
-    transform-origin: 42em 13em !important;
-    filter: none !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block !important;
+  object-fit: cover !important;
+  object-position: 65% center !important;
+  transform: scale(1.22) !important;
+  transform-origin: 70% center !important;
+  filter: none !important;
 }
 
 main .portal-hero.arc .portal-hero-inner {
@@ -356,7 +353,7 @@ main .portal-hero.arc .portal-hero-inner {
   max-width: 1440px !important;
   height: auto !important;
   margin: 0 auto !important;
-  padding: 10rem 3.5rem 5rem 5em!important;
+  padding: 10rem 3.5rem 5rem 5em !important;
   display: flex !important;
   align-items: flex-start !important;
   justify-content: flex-start !important;
@@ -368,26 +365,12 @@ main .portal-hero.arc .portal-hero-content {
   display: flex !important;
   flex-direction: column !important;
   align-items: flex-start !important;
-  color: white;
+  color: #ffffff;
 }
 
 main .portal-hero.arc .portal-hero-content p {
   display: block !important;
   margin: 0 0 1rem !important;
-}
-
-/* Scale up bounteous.png inside the Bounteous Arc hero banner */
-.portal-hero.arc .arc-hero-banner {
-  height: 1620px;
-}
-
-.portal-hero.arc .portal-hero-media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 65% center;
-  transform: scale(1.22) !important;
-  transform-origin: 70% center;
 }
 
 html body main .portal-hero.arc .portal-hero-content p:first-child strong {
@@ -400,16 +383,18 @@ html body main .portal-hero.arc .portal-hero-content p:first-child strong {
   margin: 0 !important;
 }
 
-html body main .section .portal-hero.arc .portal-hero-content h1, html body main .portal-hero.arc .portal-hero-content h1[id], html body main .portal-hero.arc h1 {
-    max-width: 19ch !important;
-    font-size: clamp(3.25rem, 9vw, 5rem) !important;
-    font-weight: 600 !important;
-    line-height: 1.06 !important;
-    letter-spacing: -0.025em !important;
-    background: none !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
-    margin: 0 !important;
+html body main .section .portal-hero.arc .portal-hero-content h1,
+html body main .portal-hero.arc .portal-hero-content h1[id],
+html body main .portal-hero.arc h1 {
+  max-width: 19ch !important;
+  font-size: clamp(3.25rem, 9vw, 5rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.025em !important;
+  background: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  margin: 0 !important;
 }
 
 main .portal-hero.arc .arc-hero-subband {
@@ -419,13 +404,13 @@ main .portal-hero.arc .arc-hero-subband {
 }
 
 main .portal-hero.arc .arc-hero-subband-inner {
-    max-width: 1920px !important;
-    margin: 4px auto !important;
-    padding: 0 5.5rem !important;
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    align-items: center !important;
-    gap: 4rem !important;
+  max-width: 1920px !important;
+  margin: 4px auto !important;
+  padding: 0 5.5rem !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  align-items: center !important;
+  gap: 4rem !important;
 }
 
 main .portal-hero.arc .arc-hero-logo {
@@ -434,14 +419,14 @@ main .portal-hero.arc .arc-hero-logo {
   justify-content: center !important;
 }
 
-main .portal-hero.arc .arc-hero-logo picture, 
+main .portal-hero.arc .arc-hero-logo picture,
 main .portal-hero.arc .arc-hero-logo img {
-    max-width: 840px !important;
-    width: 100% !important;
-    height: auto !important;
-    display: block !important;
-    filter: none !important;
-    mix-blend-mode: lighten !important;
+  max-width: 840px !important;
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  filter: none !important;
+  mix-blend-mode: lighten !important;
 }
 
 html body main .section .portal-hero.arc .arc-hero-desc p,
@@ -455,41 +440,14 @@ html body main .portal-hero.arc .arc-hero-desc p {
   color: #ffffff !important;
 }
 
-@media (max-width: 768px) {
-  main .portal-hero.arc .arc-hero-banner {
-    height: 420px !important;
-  }
-
-  main .portal-hero.arc .portal-hero-media {
-    width: 100% !important;
-    -webkit-mask-image: none !important;
-    mask-image: none !important;
-  }
-
-  main .portal-hero.arc .portal-hero-inner {
-    padding: 3.5rem 1.5rem !important;
-  }
-
-  main .portal-hero.arc .arc-hero-subband-inner {
-    grid-template-columns: 1fr !important;
-    padding: 0 1.5rem !important;
-    gap: 2rem !important;
-  }
-}
-
 main .portal-hero-container:has(.portal-hero.arc) + .section {
   top: 0 !important;
   margin-top: 0 !important;
 }
-h1.white_text {
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  background: none !important;
-}
 
+h1.white_text,
 html body main .portal-hero.arc h1.white_text,
 html body main .portal-hero.arc h1.white_text *,
-h1.white_text,
 h1.white_text * {
   --heading-color: #ffffff !important;
   color: #ffffff !important;
@@ -497,7 +455,6 @@ h1.white_text * {
   background: none !important;
 }
 
-/* High-specificity override to force solid white H1 inside Portal Hero on Arc */
 main .portal-hero-container .portal-hero.arc h1,
 main .portal-hero-container .portal-hero.arc h1 *,
 main .portal-hero.arc .portal-hero-content h1,
@@ -509,38 +466,71 @@ main .portal-hero.arc .portal-hero-content h1 * {
   -webkit-text-fill-color: #ffffff !important;
   color: #ffffff !important;
 }
-@media (width <= 768px) {
-main .portal-hero.arc .portal-hero-media img {
-    width: 175%!important;
-    height: 96%!important;
-    max-width: 179%!important;
-    display: block !important;
-    object-fit: cover !important;
-    object-position: right bottom !important;
-    transform: scale(.7) !important;
-    transform-origin: 0em 30em !important;
-    filter: none !important;
-}
 
-main .portal-hero.arc .arc-hero-banner {
+@media (max-width: 768px) {
+  main .portal-hero.arc .arc-hero-banner {
     height: 420px !important;
     margin: 5em 0 0 0;
+  }
+
+  main .portal-hero.arc .portal-hero-media {
+    width: 100% !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+
+  main .portal-hero.arc .portal-hero-media img {
+    width: 175% !important;
+    height: 96% !important;
+    max-width: 179% !important;
+    object-fit: cover !important;
+    object-position: right bottom !important;
+    transform: scale(0.7) !important;
+    transform-origin: 0em 30em !important;
+  }
+
+  main .portal-hero.arc .portal-hero-inner {
+    padding: 3.5rem 1.5rem !important;
+  }
+
+  main .portal-hero.arc .arc-hero-subband-inner {
+    grid-template-columns: 1fr !important;
+    padding: 0 1.5rem !important;
+    gap: 2rem !important;
+  }
+
+  main .section.arc-cta-banner {
+    padding: 6rem 0 9.5rem;
+  }
 }
 
-main .section.arc-cta-banner {
-    padding: 6rem 0rem 9.5rem
-}
-}
-
-/* =========================================================
-   Solution Page Hero Variant (.portal-hero.solution)
-   ========================================================= */
 .portal-hero.solution {
+  --hero-gradient: linear-gradient(90deg, #1b0e18 0%, #24111f 52%, #170b14 100%);
+  --hero-fade: linear-gradient(
+    90deg,
+    #1b0e18 0%,
+    rgba(27, 14, 24, 0.94) 44%,
+    rgba(27, 14, 24, 0.35) 72%,
+    rgba(27, 14, 24, 0) 100%
+  );
+
   position: relative;
   width: 100%;
   height: auto;
-  background: linear-gradient(90deg, #1b0e18 0%, #24111f 52%, #170b14 100%);
+  background: var(--hero-gradient);
   overflow: hidden;
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  border-radius: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.portal-hero.solution::before,
+.portal-hero.solution::after,
+.portal-hero.solution .arc-hero-banner::before,
+.portal-hero.solution .arc-hero-banner::after {
+  content: none !important;
+  display: none !important;
 }
 
 .portal-hero.solution .arc-hero-banner {
@@ -564,13 +554,7 @@ main .section.arc-cta-banner {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    90deg,
-    #1b0e18 0%,
-    rgba(27, 14, 24, 0.94) 44%,
-    rgba(27, 14, 24, 0.35) 72%,
-    rgba(27, 14, 24, 0) 100%
-  );
+  background: var(--hero-fade);
 }
 
 .portal-hero.solution .portal-hero-media img {
@@ -579,6 +563,7 @@ main .section.arc-cta-banner {
   object-fit: cover;
   object-position: right center;
   transform: none !important;
+  filter: none !important;
 }
 
 .portal-hero.solution .portal-hero-inner {
@@ -624,6 +609,11 @@ main .portal-hero-container .portal-hero.solution h1 *,
   color: #ffffff !important;
 }
 
+main .portal-hero-container:has(.portal-hero.solution) + .section {
+  top: 0 !important;
+  margin-top: 0 !important;
+}
+
 @media (max-width: 768px) {
   .portal-hero.solution .arc-hero-banner {
     height: 300px;
@@ -633,29 +623,4 @@ main .portal-hero-container .portal-hero.solution h1 *,
   .portal-hero.solution .portal-hero-inner {
     padding: 5rem 1.5rem 2.5rem;
   }
-}
-/* =========================================================
-   Remove Angled / Geometric Bottom Cutout on Solution & Arc Heroes
-   ========================================================= */
-.portal-hero.solution,
-.portal-hero.solution .arc-hero-banner,
-.portal-hero.solution .portal-hero-media,
-.portal-hero.arc,
-.portal-hero.arc .arc-hero-banner,
-.portal-hero.arc .portal-hero-media {
-  clip-path: none !important;
-  -webkit-clip-path: none !important;
-  border-radius: 0 !important;
-}
-
-.portal-hero.solution::before,
-.portal-hero.solution::after,
-.portal-hero.solution .arc-hero-banner::before,
-.portal-hero.solution .arc-hero-banner::after,
-.portal-hero.arc::before,
-.portal-hero.arc::after,
-.portal-hero.arc .arc-hero-banner::before,
-.portal-hero.arc .arc-hero-banner::after {
-  content: none !important;
-  display: none !important;
 }

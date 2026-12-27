@@ -893,22 +893,16 @@ header nav {
    Solution Page Centered Crimson-Glow CTA Section (.solution-cta-banner)
    ========================================================= */
 main .section.solution-cta-banner {
-  position: relative;
-  width: 100%;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 6.5rem 1.5rem 7rem;
-  background-color: #0b0d17;
-  background-image: radial-gradient(
-    ellipse 64% 62% at 50% 50%,
-    rgba(118, 32, 54, 0.72) 0%,
-    rgba(64, 20, 34, 0.46) 48%,
-    rgba(11, 13, 23, 0.98) 80%,
-    #0b0d17 100%
-  );
-  text-align: center;
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    position: relative;
+    width: 100%;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 5rem 1.5rem 3rem;
+    /* background-color: #0b0d17; */
+    background-image: radial-gradient( ellipse 99% 86% at 50% 51%, rgba(118, 32, 54, 0.72) 0%, rgba(64, 20, 34, 0.46) 28%, rgb(10 17 29) 43%, #0b0d17 100% );
+    text-align: center;
+    color: #ffffff;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 main .section.solution-cta-banner .default-content-wrapper {
@@ -1032,6 +1026,234 @@ html body main #modern-business-platform-services strong {
   color: #f43f5e !important;
   font-weight: 500 !important;
 }
+
+
+/* Remove reddish/plum tint across the top hero section and mask the image's left edge */
+body,
+main,
+main > .section:first-child,
+main .hero-container,
+main .hero {
+  background-color: #0b0d17 !important;
+}
+
+main > .section:first-child {
+  position: relative;
+}
+
+main > .section:first-child::after,
+main .hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0b0d17 0%,
+    #0b0d17 50%,
+    rgba(11, 13, 23, 0.85) 62%,
+    rgba(11, 13, 23, 0) 78%
+  );
+}
+
+/* Keep hero text and header above the mask */
+header,
+main .hero > div,
+main > .section:first-child .default-content-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+/* Remove reddish/plum tint ONLY on the Intelligent Product Engineering page */
+body.intelligent-product-engineering,
+body.intelligent-product-engineering header,
+body.intelligent-product-engineering header .nav-wrapper,
+body.intelligent-product-engineering main,
+body.intelligent-product-engineering main > .section:first-child,
+body.intelligent-product-engineering main .hero-container,
+body.intelligent-product-engineering main .hero {
+  background-color: #0b0d17 !important;
+  background-image: none !important;
+}
+
+body.intelligent-product-engineering main .hero picture {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: auto !important;
+  width: clamp(320px, 48vw, 720px) !important;
+  z-index: 1 !important;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 30%, #000000 55%) !important;
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 30%, #000000 55%) !important;
+}
+
+body.intelligent-product-engineering main .hero {
+  background-color: #0b0d17 !important;
+  background-image: none !important;
+}
+
+body.intelligent-product-engineering main .hero picture {
+  z-index: 0 !important;
+}
+
+/* Paint solid #0b0d17 over the reddish left side of the image, fading out over the blue 3D graphic */
+body.intelligent-product-engineering main .hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    #0b0d17 0%,
+    #0b0d17 48%,
+    rgba(11, 13, 23, 0.7) 62%,
+    rgba(11, 13, 23, 0) 76%
+  );
+}
+
+body.intelligent-product-engineering main .hero > div {
+  position: relative;
+  z-index: 2 !important;
+}
+
+body.intelligent-product-engineering main .hero {
+  position: relative !important;
+  background-color: #0b0d17 !important;
+  background-image: none !important;
+}
+
+body.intelligent-product-engineering main .hero picture {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  z-index: 0 !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+body.intelligent-product-engineering main .hero::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(
+    90deg,
+    #0b0d17 0%,
+    #0b0d17 48%,
+    rgba(11, 13, 23, 0.65) 62%,
+    rgba(11, 13, 23, 0) 76%
+  ) !important;
+}
+
+body.intelligent-product-engineering main .hero > div {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+main .section.solution-cta-banner {
+  --cta-glow: rgba(118, 32, 54, 0.72);
+  --cta-glow-mid: rgba(64, 20, 34, 0.46);
+  --cta-btn-bg: rgba(114, 58, 72, 0.55);
+  --cta-btn-border: rgba(224, 154, 170, 0.25);
+  --cta-btn-hover-bg: rgba(145, 72, 90, 0.75);
+  --cta-btn-hover-border: rgba(244, 114, 138, 0.55);
+
+  position: relative;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 5rem 1.5rem 3rem;
+  background-image: radial-gradient(
+    ellipse 99% 86% at 50% 51%,
+    var(--cta-glow) 0%,
+    var(--cta-glow-mid) 28%,
+    rgb(10 17 29) 43%,
+    #0b0d17 100%
+  );
+  text-align: center;
+  color: #ffffff;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+main .section.solution-cta-banner .default-content-wrapper,
+main .solution-cta-banner.section .default-content-wrapper {
+  max-width: 1140px !important;
+  width: 100% !important;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+main .section.solution-cta-banner h2,
+main .section.solution-cta-banner h2 *,
+main .solution-cta-banner.section .default-content-wrapper h2,
+main .solution-cta-banner.section .default-content-wrapper h2 * {
+  margin: 0 0 2.5rem;
+  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+@media (min-width: 900px) {
+  main .section.solution-cta-banner h2 {
+    white-space: nowrap;
+  }
+}
+
+html body main .section.solution-cta-banner :is(#are-you-platforms-delivering-their-full-value, #are-your-platforms-delivering-their-full-value, h2[id], h2) strong {
+  background: transparent none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+main .section.solution-cta-banner p.button-wrapper,
+main .section.solution-cta-banner p:last-of-type {
+  margin: 0;
+}
+
+main .section.solution-cta-banner a:any-link,
+main .section.solution-cta-banner a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1.95rem;
+  border-radius: 9999px;
+  background: var(--cta-btn-bg) !important;
+  border: 1px solid var(--cta-btn-border) !important;
+  box-shadow: 0 10px 26px rgba(8, 5, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #ffffff !important;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+main .section.solution-cta-banner a:hover,
+main .section.solution-cta-banner a.button:hover {
+  background: var(--cta-btn-hover-bg) !important;
+  border-color: var(--cta-btn-hover-border) !important;
+  transform: translateY(-1px);
+}
+
+
 
 
 

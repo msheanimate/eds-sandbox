@@ -1,37 +1,123 @@
-.hero-container .hero-wrapper {
-  max-width: unset;
-  padding: 0;
-}
-
-.hero {
-  position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
-}
-
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  object-fit: cover;
+/* =========================================================
+   Hero Section (.hero & .hero.solution)
+   ========================================================= */
+main .hero-container,
+main .hero-container .hero-wrapper {
   box-sizing: border-box;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.hero img {
-  object-fit: cover;
+main .hero {
+  box-sizing: border-box;
+  position: relative;
+  width: 100%;
+  min-height: clamp(460px, 56vh, 640px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: clamp(7rem, 11vw, 9.5rem) clamp(1.5rem, 4vw, 2rem) clamp(4rem, 7vw, 6rem);
+  background-color: #0b0d17 !important;
+  background-image:
+    radial-gradient(
+      ellipse 65% 85% at 38% 35%,
+      rgba(49, 34, 92, 0.72) 0%,
+      rgba(22, 18, 48, 0.88) 52%,
+      #090b14 100%
+    ),
+    radial-gradient(
+      circle at 82% 55%,
+      rgba(37, 99, 235, 0.25) 0%,
+      transparent 55%
+    ) !important;
+  color: #ffffff;
+}
+
+/* Inner 1200px fluid content wrapper (aligns left edge with sections below) */
+main .hero > div {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+main .hero > div > div {
+  max-width: 560px;
+}
+
+/* Right-anchored 3D Artwork with feathered left edge */
+main .hero picture {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: auto;
+  width: clamp(340px, 50vw, 760px);
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 28%, #000000 50%);
+  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.85) 28%, #000000 50%);
+}
+
+main .hero picture img {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  display: block;
 }
 
-@media (width >= 900px) {
-  .hero {
-    padding: 40px 32px;
+/* Eyebrow Label ("SOLUTION") */
+main .hero p:not(:has(picture)) {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+
+/* Main Stacked Heading */
+main .hero h1,
+main .hero h1 strong {
+  margin: 0;
+  max-width: 1200px;
+  font-size: clamp(2.25rem, 4.2vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* Responsive Tablet & Mobile */
+@media (max-width: 900px) {
+  main .hero {
+    min-height: 440px;
+    padding-top: 6.5rem;
+  }
+
+  main .hero picture {
+    width: 75%;
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 600px) {
+  main .hero picture {
+    width: 100%;
+    opacity: 0.32;
   }
 }

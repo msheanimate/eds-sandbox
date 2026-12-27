@@ -1,205 +1,125 @@
-.cards > ul {
+/* Section wrapper support for section-metadata variables */
+main .section:has(.cards.arc-pillars) {
+  background-color: var(--cards-section-bg, #0f172a);
+  padding: 5rem 1.5rem;
+}
+
+main .section:has(.cards.arc-pillars) .default-content-wrapper h2,
+main .section:has(.cards.arc-pillars) .default-content-wrapper h3 {
+  color: var(--cards-title-color, #ffffff);
+  margin-bottom: 2.5rem;
+}
+
+.cards.arc-pillars > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
 }
 
-.cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+.cards.arc-pillars > ul > li {
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.cards .cards-card-body {
-  margin: 16px;
+.cards.arc-pillars > ul > li:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.28);
 }
 
-.cards .cards-card-image {
+.cards.arc-pillars .cards-card-image {
+  margin-bottom: 1.25rem;
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards.arc-pillars .cards-card-image img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  border-radius: 8px;
   object-fit: cover;
 }
 
-/* =========================================================
-   Bounteous Arc Dark Feature Cards Override (main .cards.arc-pillars)
-   ========================================================= */
-    main .arc-pillars-section p {
-      margin-top: 0.8em;
-      margin-bottom: 0.25em;
-      font-family: var(--heading-font-family);
-      font-weight: 400;
-      line-height: 1.3 !important;
-      letter-spacing: 0.055em !important;
-      color: #ffffff !important;
-      color: #fff;
-      font-family: 'Nunito Sans', sans-serif;
-      letter-spacing: 0;
-      margin-bottom: 2em;
-      transition: transform .3s ease;
-      display: block;
-      font-size: 1.1em;
-    }
-main .cards.arc-pillars > ul {
-  list-style: none !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  max-width: 1120px !important;
-  display: grid !important;
-  grid-template-columns: repeat(3, 1fr) !important;
-  gap: .75rem !important;
-}
-
-main .cards.arc-pillars > ul > li {
-  background-color: #161822 !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  border-radius: 14px !important;
-  padding: 2.25rem 2rem !important;
-  min-height: 310px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-start !important;
-  color: #ffffff !important;
-  box-shadow: 0 12px 32px rgba(4, 6, 16, 0.35) !important;
-}
-
-main .cards.arc-pillars .cards-card-body {
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-main .cards.arc-pillars .cards-card-body h3,
-main .cards.arc-pillars .cards-card-body p:first-child {
-  margin: 0 0 2.75rem !important;
-  font-size: 1.1rem !important;
-  font-weight: 500 !important;
-  line-height: 1.3 !important;
-  letter-spacing: 0.055em !important;
-  color: #ffffff !important;
-  color: #fff;
-  font-family: 'Nunito Sans', sans-serif;
-  letter-spacing: 0;
-  margin: 0;
-  transition: transform .3s ease;
-}
-
-main .cards.arc-pillars .cards-card-body p:not(:first-child) {
-  margin: 0 !important;
-  font-size: 0.9375rem !important;
-  font-weight: 400 !important;
-  line-height: 1.65 !important;
-  color: #d1d5db !important;
-}
-
-@media (max-width: 900px) {
-  main .cards.arc-pillars > ul {
-    grid-template-columns: 1fr !important;
-  }
-
-  main .cards.arc-pillars > ul > li {
-    min-height: auto !important;
-  }
-}
-/* === Dark Card Variation (Appended) === */
-.cards.dark > ul {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.cards.dark > ul > li {
-  background-color: #161b22;
-  border: 1px solid #262c36;
-  border-radius: 12px;
-  padding: 40px 32px;
+.cards.arc-pillars .cards-card-body {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 360px;
+  flex-grow: 1;
 }
 
-.cards.dark > ul > li h2,
-.cards.dark > ul > li h3,
-.cards.dark > ul > li strong {
-  color: #f0f6fc;
-  font-size: 1.5rem;
-  font-weight: 600;
-  margin: 0 0 80px 0;
-  line-height: 1.3;
+.cards.arc-pillars .cards-card-title,
+.cards.arc-pillars .cards-card-title p {
+  color: var(--cards-title-color, #ffffff);
+  font-size: var(--cards-title-size, 1.5rem);
+  line-height: var(--cards-title-line-height, 1.3);
+  font-weight: 700;
+  margin: 0 0 1rem;
 }
 
-.cards.dark > ul > li p {
-  color: #c9d1d9;
-  font-size: 1rem;
-  line-height: 1.6;
+.cards.arc-pillars .cards-card-text,
+.cards.arc-pillars .cards-card-text p {
+  color: var(--cards-text-color, #cbd5e1);
+  font-size: var(--cards-text-size, 1rem);
+  line-height: var(--cards-text-line-height, 1.6);
   margin: 0;
 }
 
-@media (max-width: 900px) {
-  .cards.dark > ul {
-    grid-template-columns: 1fr;
-  }
-
-  .cards.dark > ul > li {
-    min-height: auto;
-  }
-
-  .cards.dark > ul > li h2,
-  .cards.dark > ul > li h3,
-  .cards.dark > ul > li strong {
-    margin-bottom: 32px;
-  }
-}
-/* === Override inner card body & title spacing === */
-.cards.dark .cards-card-body {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
+.cards.arc-pillars .cards-card-cta {
+  margin-top: 1.5rem;
 }
 
-.cards.dark .cards-card-body h2,
-.cards.dark .cards-card-body h3,
-.cards.dark .cards-card-body p:first-child strong {
-  display: block;
-  color: #ffffff;
-  font-size: 1.5rem;
+.cards.arc-pillars .cards-card-cta a {
+  display: inline-block;
+  background-color: var(--cards-cta-bg, #4f46e5);
+  color: var(--cards-cta-color, #ffffff);
+  padding: 0.625rem 1.25rem;
+  border-radius: 6px;
   font-weight: 600;
-  line-height: 1.3;
-  margin: 0 0 64px 0;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
 }
 
-.cards.dark .cards-card-body p {
-  color: #c9d1d9;
-  font-size: 1rem;
-  line-height: 1.6;
-  margin: 0;
+.cards.arc-pillars .cards-card-cta a:hover {
+  opacity: 0.9;
+}
+/* Force card titles inside arc-pillars to use section-metadata title-color */
+main .section[data-title-color] .cards.arc-pillars .cards-card-body .cards-card-title,
+main .section[data-title-color] .cards.arc-pillars .cards-card-body :is(h2, h3, h4, p:first-child) {
+  color: var(--cards-title-color, #ffffff) !important;
+  -webkit-text-fill-color: currentColor !important;
 }
 
-.cards-card-body h5 {
-    font-weight: 400;
+/* Solid color support for card titles (default) */
+main .section .cards.arc-pillars .cards-card-body :is(.cards-card-title, h2, h3, h4, p:first-child) {
+  color: var(--cards-title-color, #ffffff) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: none !important;
+  font-size: var(--cards-title-size, 1.5rem) !important;
+  line-height: var(--cards-title-line-height, 1.3) !important;
 }
 
-.cards-card-body strong {
-  font-size: 1.27rem !important;
-  font-weight: 600 !important;
-  line-height: 1.3 !important;
-  letter-spacing: 0.015em !important;
-  color: #ffffff !important;
-  color: #fff;
-  font-family: 'Nunito Sans', sans-serif;
-  letter-spacing: 0;
-  margin-bottom: 2em;
-  transition: transform .3s ease;
-  display: block;
+/* Gradient support when title-color in section-metadata uses linear-gradient / radial-gradient */
+main .section[data-title-color*="gradient"] .cards.arc-pillars .cards-card-body :is(.cards-card-title, h2, h3, h4, p:first-child),
+main .section[data-title-color*="gradient"] .cards.arc-pillars .cards-card-body :is(.cards-card-title, h2, h3, h4, p:first-child) * {
+  background-image: var(--cards-title-color) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  display: inline-block;
 }
-
+/* Target the card title regardless of inner wrapper class names */
+main .section .cards.arc-pillars > ul > li > div:first-child,
+main .section .cards.arc-pillars > ul > li > div:first-child *,
+main .section .cards.arc-pillars > ul > li :is(h2, h3, h4, .cards-card-title) {
+  color: var(--cards-title-color, #ffffff) !important;
+  font-size: var(--cards-title-size, 1.5rem) !important;
+  line-height: var(--cards-title-line-height, 1.3) !important;
+}
 

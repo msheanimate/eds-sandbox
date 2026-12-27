@@ -735,7 +735,7 @@ header nav .nav-sections .nav-drop > ul > li > p {
 
 header nav .nav-sections .nav-drop > ul > li .dropdown-item-desc {
   color: #ffffff !important;
-  font-size: 0.9375rem !important;
+  font-size: 1.2rem !important;
   font-weight: 600 !important;
   line-height: 1.35 !important;
 }
@@ -904,5 +904,8 @@ header .nav-drop ul li:hover a * {
 
 header .nav-drop ul li strong,
 header .nav-drop ul li a strong {
-  font-weight: 300 !important;
+    font-weight: 300 !important;
+    font-size: .98rem;
+    line-height: 1em;
+    display: block;
 }

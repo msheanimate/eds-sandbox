@@ -1,21 +1,52 @@
-export default function decorate(block) {
-  const cols = [...block.firstElementChild.children];
-  block.classList.add(`columns-${cols.length}-cols`);
+const COLOR_KEYS = {
+  'accent-color': '--col-accent',
+  accent: '--col-accent',
+  'heading-color': '--col-heading',
+  heading: '--col-heading',
+  'text-color': '--col-text',
+  text: '--col-text',
+  'bg-color': '--col-bg',
+  background: '--col-bg',
+};
 
-  // setup image columns
+function applyColumnColors(block) {
+  [...block.children].forEach((row) => {
+    const key = row.children[0]?.textContent.trim().toLowerCase();
+    const cssVar = COLOR_KEYS[key];
+    if (cssVar) {
+      const val = row.children[1]?.textContent.trim().replace(/;+$/, '');
+      if (val) {
+        block.style.setProperty(cssVar, val);
+        const section = block.closest('.section, .columns-container');
+        if (section) {
+          section.style.setProperty(cssVar, val);
+        }
+      }
+      row.remove();
+    }
+  });
+}
+
+export default function decorate(block) {
+  applyColumnColors(block);
+
+  const cols = block.firstElementChild ? [...block.firstElementChild.children] : [];
+  if (cols.length) {
+    block.classList.add(`columns-${cols.length}-cols`);
+  }
+
   [...block.children].forEach((row) => {
     [...row.children].forEach((col) => {
       const pic = col.querySelector('picture');
       if (pic) {
         const picWrapper = pic.closest('div');
         if (picWrapper && picWrapper.children.length === 1) {
-          // picture is only content in column
           picWrapper.classList.add('columns-img-col');
         }
       }
     });
   });
-  // Add .light-gray to the direct child div when the block has the .checklist variant
+
   if (block.classList.contains('checklist')) {
     const innerDiv = block.querySelector(':scope > div');
     if (innerDiv) {
@@ -24,10 +55,8 @@ export default function decorate(block) {
   }
 }
 
-// Scroll-reactive top/bottom fold lighting for .columns.operations-card
 function initOperationsCardGlow() {
-// Replace only the querySelectorAll line inside initOperationsCardGlow():
-const cards = [...document.querySelectorAll('.columns.operations-card, .columns.platform-card')];
+  const cards = [...document.querySelectorAll('.columns.operations-card, .columns.platform-card')];
   if (!cards.length) return;
 
   const updateGlow = () => {
@@ -35,7 +64,6 @@ const cards = [...document.querySelectorAll('.columns.operations-card, .columns.
     cards.forEach((card) => {
       const rect = card.getBoundingClientRect();
       const center = rect.top + rect.height / 2;
-      // Normalized distance from viewport center (-1 at top fold, 0 at center, +1 at bottom fold)
       const offset = Math.max(-1, Math.min(1, (center - vh / 2) / (vh / 2)));
       const intensity = Math.abs(offset) ** 1.4;
       const glowY = offset < 0 ? '0%' : '100%';
@@ -55,4 +83,3 @@ if (document.readyState === 'loading') {
 } else {
   initOperationsCardGlow();
 }
-
