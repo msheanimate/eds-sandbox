@@ -1,0 +1,131 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap');
+
+main > .section.contact-container {
+  margin: 0;
+  background: #0e121b;
+  color: #fff;
+  font-family: Nunito, sans-serif;
+}
+
+main > .section.contact-container > .contact-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.contact { position: relative; }
+
+.contact > picture,
+.contact > picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.contact > picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent, #0e121b 85%);
+}
+
+.contact .contact-inner {
+  position: relative;
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+  padding: 4rem 1.5rem;
+}
+
+.contact form {
+  padding: 4rem 2.5rem;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 0.75rem;
+  background: rgb(30 34 45 / 80%);
+  font-size: 0.875rem;
+}
+
+.contact input {
+  box-sizing: border-box;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  padding: 0.85rem 0.75rem;
+  border: 0;
+  font-size: 1rem;
+}
+
+.contact button {
+  margin: 0.5rem 0 0;
+  padding: 0.85rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #7c3aed, #5bb0f8);
+  color: #fff;
+}
+
+.contact button:hover { filter: brightness(1.15); }
+
+.contact form a:any-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-weight: 800;
+}
+
+.contact .contact-text p {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.contact .contact-text h2 {
+  font-family: inherit;
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.contact .contact-text strong {
+  display: block;
+  width: fit-content;
+  background: linear-gradient(135deg, #5bb0f8, #7c3aed);
+  background-clip: text;
+  color: transparent;
+  font-weight: 800;
+}
+
+@media (width >= 900px) {
+  .contact .contact-inner {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 32rem);
+    justify-content: space-between;
+    padding: 5rem 6%;
+  }
+}
+
+/* settings from section-metadata */
+.contact .contact-text p {
+  color: var(--ct-eyebrow-color, #fff);
+  font-size: var(--ct-eyebrow-size, 1rem);
+  font-weight: var(--ct-eyebrow-weight, 600);
+}
+
+.contact .contact-text h2 {
+  color: var(--ct-header-color, #fff);
+  font-size: var(--ct-header-size, clamp(2.25rem, 4vw, 4rem));
+  font-weight: var(--ct-header-weight, 300);
+}
+
+.contact .contact-text strong {
+  background: var(--ct-header-accent-color, linear-gradient(135deg, #5bb0f8, #7c3aed));
+  background-clip: text;
+  font-weight: var(--ct-header-accent-weight, 800);
+}
+
+html body main .contact button {
+  background: var(--ct-button-bg, linear-gradient(90deg, #7c3aed, #5bb0f8));
+  color: var(--ct-button-font-color, #fff);
+  font-size: var(--ct-button-font-size, 1rem);
+}

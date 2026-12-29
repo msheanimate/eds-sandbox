@@ -7,8 +7,8 @@ html body main .section:has(.industry-carousel) {
   max-width: 100% !important;
   margin: 0 !important;
   padding: 5rem 0 5rem clamp(2rem, 5vw, 5rem) !important;
-  background-color: var(--ic-bg, #0a111d) !important;
-  background: var(--ic-bg, #0a111d) !important;
+  background-color: var(--ic-bg, #0b0f18) !important;
+  background: var(--ic-bg, #0b0f18) !important;
   color: #ffffff !important;
   overflow: hidden !important;
   box-sizing: border-box !important;

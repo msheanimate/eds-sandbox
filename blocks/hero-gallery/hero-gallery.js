@@ -38,7 +38,7 @@ function applyHeroGalleryMetadata(block) {
 
   const metaMap = {
     background: ['--hg-bg', fixColor],
-    headingColor: ['--hg-heading-color', fixColor],
+    headingColor: ['--hg-heading-color', fixColor], eyebrowColor: ['--hg-eyebrow-color', fixColor], eyebrowSize: ['--hg-eyebrow-size', fixUnit], eyebrowWeight: ['--hg-eyebrow-weight', (v) => v.trim()],
     headingAccentColor: ['--hg-accent-color', fixColor],
     titleSize: ['--hg-title-size', fixUnit],
     titleLineHeight: ['--hg-title-line-height', (v) => v.trim()],

@@ -4,7 +4,7 @@
 main > .section.insights-container {
   margin: 0;
   padding: 5rem 0;
-  background: #0e121b;
+  background: #0b0f18 !important;
   color: #fff;
   font-family: Nunito, sans-serif;
 }

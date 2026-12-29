@@ -807,3 +807,9 @@ html body main .section .hero-gallery .hg-nav-rail button.hg-dot.hg-dot {
   transform: none !important;
   margin: 0 !important;
 }
+
+html body main .section .hg-intro p.hg-eyebrow {
+  color: var(--hg-eyebrow-color, #fff) !important;
+  font-size: var(--hg-eyebrow-size, 0.875rem) !important;
+  font-weight: var(--hg-eyebrow-weight, 500) !important;
+}

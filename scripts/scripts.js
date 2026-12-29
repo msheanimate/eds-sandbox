@@ -568,5 +568,6 @@ if (bgObserverTarget) {
     attributeFilter: ['class', 'data-background'],
   });
 }
+
 window.addEventListener('load', syncBannerBgImages);
 

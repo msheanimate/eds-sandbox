@@ -1080,7 +1080,7 @@ body.intelligent-product-engineering main,
 body.intelligent-product-engineering main > .section:first-child,
 body.intelligent-product-engineering main .hero-container,
 body.intelligent-product-engineering main .hero {
-  background-color: #0b0d17 !important;
+  background-color: #0b0f18 !important;
   background-image: none !important;
 }
 
@@ -1765,6 +1765,20 @@ header nav#nav .nav-sections {
 
 header nav#nav .nav-tools {
   flex: 0 0 auto !important;
+}
+/* Heading typography controlled by section-metadata */
+main .section h1,
+main .section h2 {
+  font-size: var(--heading-size, 2.5rem);
+  font-weight: var(--heading-weight, 700);
+}
+
+/* Subhead typography controlled by section-metadata */
+main .section .subhead,
+main .section p.subhead {
+  color: var(--subhead-color, #111827);
+  font-size: var(--subhead-size, 1.125rem);
+  font-weight: var(--subhead-weight, 400);
 }
 
 

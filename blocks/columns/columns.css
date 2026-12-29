@@ -620,7 +620,7 @@ html body main .section .columns.partners .partners-text-col > p:first-child {
 html body main .section .columns.partners .partners-text-col :is(h1, h2) {
   margin: 0 0 1.75rem !important;
   font-size: var(--ptr-heading-size, clamp(1.85rem, 3vw, 2.5rem)) !important;
-  font-weight: 700 !important;
+  font-weight: var(--ptr-heading-weight, 700) !important;
   line-height: 1.15 !important;
   color: var(--ptr-heading-color, #111827) !important;
   -webkit-text-fill-color: var(--ptr-heading-color, #111827) !important;
@@ -630,7 +630,7 @@ html body main .section .columns.partners .partners-text-col :is(h1, h2) {
 html body main .section .columns.partners .partners-text-col :is(h3, h4, p:nth-of-type(2):not(:last-child)) {
   margin: 0 0 1rem !important;
   font-size: var(--ptr-subhead-size, clamp(1.45rem, 2.4vw, 2rem)) !important;
-  font-weight: 300 !important;
+  font-weight: var(--ptr-subhead-weight, 300) !important;
   line-height: 1.2 !important;
   color: var(--ptr-subhead-color, #111827) !important;
   -webkit-text-fill-color: var(--ptr-subhead-color, #111827) !important;
@@ -800,7 +800,7 @@ html body main .section .columns.media-card .media-card-img-col img {
 
 /* Scoped section-metadata overrides for feature-split / default columns */
 html body main .section:has(.columns:not(.checklist, .partners, .media-card, .why-bounteous)) {
-  background-color: var(--col-section-bg, var(--col-bg, #0f172a)) !important;
+  background-color: var(--col-section-bg, var(--col-bg, #0b0f18)) !important;
   padding: var(--col-section-padding, 5rem 1.5rem) !important;
   margin: var(--col-section-margin, 0 auto) !important;
 }
@@ -917,4 +917,17 @@ html body main .section[data-text-position="right"] .columns.media-card .media-c
 html body main .section[data-text-position="right"] .columns.media-card .media-card-img-col {
 order: unset !important;
 }
+}
+
+
+html body main .section .columns.partners .partners-text-col > p:first-child {
+  font-weight: var(--ptr-eyebrow-weight, 500) !important;
+}
+
+html body main .section .columns.partners .partners-text-col > p:first-child {
+  font-weight: var(--ptr-eyebrow-weight, 500) !important;
+}
+
+html body main .section .columns.partners .partners-text-col > p:first-child {
+  font-weight: var(--ptr-eyebrow-weight, 500) !important;
 }
