@@ -176,6 +176,7 @@
   -webkit-text-fill-color: var(--col-text, #000000) !important;
   background: none !important;
 }
+
 main .columns-container:has(.columns.solution-overview),
 main .columns-container:has(.columns.operations-card),
 main .columns-container:has(.columns.platform-card) {
@@ -212,6 +213,10 @@ main .columns.solution-overview > div {
   gap: 2.75rem !important;
 }
 
+main .columns.solution-overview > div:not(:first-child) {
+  display: none !important;
+}
+
 main .columns.solution-overview h2 {
   margin: 0;
   font-size: clamp(1.85rem, 3vw, 2.45rem);
@@ -246,7 +251,6 @@ main .columns.solution-overview p {
     gap: 1.5rem !important;
   }
 }
-
 main .columns.operations-card,
 main .columns.platform-card {
   --edge-glow: 0.25;
@@ -420,6 +424,7 @@ main .columns.platform-card p {
     margin-bottom: 1.75rem;
   }
 }
+
 main .columns.feature-split {
   display: flex;
   flex-direction: column;
@@ -442,8 +447,8 @@ main .columns.feature-split h3 {
   background-image: none !important;
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
-  -webkit-text-fill-color: var(--col-heading, #ffffff) !important;
-  color: var(--col-heading, #ffffff) !important;
+  -webkit-text-fill-color: var(--col-heading-color, var(--col-heading, #ffffff)) !important;
+  color: var(--col-heading-color, var(--col-heading, #ffffff)) !important;
 }
 
 main .columns.feature-split h1 strong,
@@ -455,12 +460,13 @@ main .columns.feature-split h3 strong {
   background-image: none !important;
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
-  -webkit-text-fill-color: var(--col-accent, #f43f5e) !important;
-  color: var(--col-accent, #f43f5e) !important;
+  -webkit-text-fill-color: var(--col-heading-accent-color, var(--col-accent, #f43f5e)) !important;
+  color: var(--col-heading-accent-color, var(--col-accent, #f43f5e)) !important;
 }
 
 main .columns.feature-split p {
-  color: var(--col-text, #cbd5e1) !important;
+  color: var(--col-text-color, var(--col-text, #cbd5e1)) !important;
+  -webkit-text-fill-color: var(--col-text-color, var(--col-text, #cbd5e1)) !important;
 }
 
 @media (max-width: 900px) {
@@ -514,11 +520,12 @@ main .columns.why-bounteous h2 {
   background: none !important;
 }
 
-main .columns.why-bounteous h2 strong {
+main .columns.why-bounteous h2 strong,
+main .columns.why-bounteous h2 .wb-accent {
   display: block;
   font-weight: 700;
-  color: var(--col-accent, #111827) !important;
-  -webkit-text-fill-color: var(--col-accent, #111827) !important;
+  color: var(--wb-heading-accent, var(--col-accent, #111827)) !important;
+  -webkit-text-fill-color: var(--wb-heading-accent, var(--col-accent, #111827)) !important;
 }
 
 main .columns.why-bounteous > div:first-child p {
@@ -538,7 +545,7 @@ main .columns.why-bounteous > div:not(:first-child) {
 }
 
 main .columns.why-bounteous > div:not(:first-child) > div {
-  border-top: 1px solid var(--col-accent, #f43f5e);
+  border-top: 1px solid var(--section-divider-color, var(--wb-divider-color, var(--col-accent, #f43f5e)));
   padding-top: 1.15rem;
   min-width: 0;
 }
@@ -562,173 +569,352 @@ main .columns.why-bounteous > div:not(:first-child) p {
     grid-column: 1 / -1;
   }
 }
-
-.light-gray .default-content-wrapper h1,
-.light-gray .default-content-wrapper h2,
-.light-gray .default-content-wrapper h3,
-.light-gray .default-content-wrapper h4,
-.light-gray .default-content-wrapper strong,
-.light-gray .default-content-wrapper span,
-.light-gray .columns h1,
-.light-gray .columns h2,
-.light-gray .columns h3,
-.light-gray .columns h4,
-.light-gray .columns strong,
-.light-gray .columns span {
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: var(--col-heading, #111827) !important;
-  color: var(--col-heading, #111827) !important;
+/* Unified 2-column Partners layout */
+html body main .section:has(.columns.partners),
+html body main .columns-container:has(.columns.partners) {
+  background-color: var(--ptr-bg, #ffffff) !important;
+  padding: var(--ptr-padding, clamp(4rem, 7vw, 6.5rem) clamp(1.5rem, 4vw, 2rem)) !important;
 }
 
-main .columns-container:has(.columns.partners) {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.5rem, 4vw, 2rem);
-  background-color: var(--col-bg, #ffffff);
-  color: #111827;
+html body main .section .columns.partners {
+  max-width: var(--ptr-width, 1200px) !important;
+  width: 100% !important;
+  margin: 0 auto !important;
 }
 
-main .columns.partners {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-main .columns.partners > div {
+html body main .section .columns.partners > .partners-unified-row {
   display: grid !important;
-  grid-template-columns: 1.15fr 1fr 1fr;
-  align-items: center;
-  gap: clamp(2.5rem, 5vw, 5rem);
+  grid-template-columns: minmax(280px, 0.95fr) 1.25fr !important;
+  align-items: center !important;
+  gap: clamp(2.5rem, 5vw, 5rem) !important;
 }
 
-main .columns.partners > div > div:first-child {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  min-width: 0;
+html body main .section[data-text-position="right"] .columns.partners > .partners-unified-row {
+  grid-template-columns: 1.25fr minmax(280px, 0.95fr) !important;
 }
 
-main .columns.partners > div > div:first-child p:first-child {
-  margin: 0 0 1.25rem;
-  font-size: 0.725rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--col-accent, #4b5563) !important;
+html body main .section[data-text-position="right"] .columns.partners .partners-text-col {
+  order: 2 !important;
 }
 
-main .columns.partners h2 {
-  margin: 0 0 1.25rem;
-  font-size: clamp(2rem, 3.2vw, 2.65rem);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  background: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: var(--col-heading, #111827) !important;
-  color: var(--col-heading, #111827) !important;
+html body main .section[data-text-position="right"] .columns.partners .partners-logo-col {
+  order: 1 !important;
 }
 
-main .columns.partners h2 strong {
-  display: block;
-  font-weight: 700;
-  background: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: var(--col-heading, #111827) !important;
-  color: var(--col-heading, #111827) !important;
+html body main .section .columns.partners .partners-text-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
 }
 
-main .columns.partners > div > div:first-child p:last-child {
-  margin: 0;
-  max-width: 38ch;
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.65;
-  color: var(--col-text, #4b5563) !important;
+html body main .section .columns.partners .partners-text-col > p:first-child {
+  margin: 0 0 0.75rem !important;
+  font-size: var(--ptr-eyebrow-size, 0.725rem) !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  color: var(--ptr-eyebrow-color, #4b5563) !important;
 }
 
-main .columns.partners > div > div:not(:first-child) {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(2rem, 3.5vw, 3rem);
-}
-
-main .columns.partners > div > div:not(:first-child) p {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-main .columns.partners img {
-  width: auto;
-  max-width: 145px;
-  max-height: 64px;
-  height: auto;
-  object-fit: contain;
-}
-
-@media (max-width: 900px) {
-  main .columns.partners > div {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  main .columns.partners > div > div:first-child p:last-child {
-    max-width: 100%;
-  }
-
-  main .columns.partners > div > div:not(:first-child) {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: flex-start;
-    gap: 2.5rem;
-  }
-}
-
-main .section:has(.columns.checklist),
-main .columns-container:has(.columns.checklist) {
-  background-color: var(--col-bg, #ffffff) !important;
-  background-image: none !important;
-  color: var(--col-heading, #111827) !important;
-  padding-top: 5rem;
-  padding-bottom: 5rem;
-  margin-bottom: 0;
-}
-
-main .columns.checklist h2,
-main .columns.checklist h2 strong,
-main .columns.checklist h2 span {
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: var(--col-heading, #111827) !important;
-  color: var(--col-heading, #111827) !important;
-}
-
-main .columns.checklist h2 strong {
-  display: block;
+html body main .section .columns.partners .partners-text-col :is(h1, h2) {
+  margin: 0 0 1.75rem !important;
+  font-size: var(--ptr-heading-size, clamp(1.85rem, 3vw, 2.5rem)) !important;
   font-weight: 700 !important;
+  line-height: 1.15 !important;
+  color: var(--ptr-heading-color, #111827) !important;
+  -webkit-text-fill-color: var(--ptr-heading-color, #111827) !important;
+  background: none !important;
 }
 
-main .columns.checklist p,
-main .columns.checklist ul li {
-  color: var(--col-text, #1f2937) !important;
-  -webkit-text-fill-color: var(--col-text, #1f2937) !important;
+html body main .section .columns.partners .partners-text-col :is(h3, h4, p:nth-of-type(2):not(:last-child)) {
+  margin: 0 0 1rem !important;
+  font-size: var(--ptr-subhead-size, clamp(1.45rem, 2.4vw, 2rem)) !important;
+  font-weight: 300 !important;
+  line-height: 1.2 !important;
+  color: var(--ptr-subhead-color, #111827) !important;
+  -webkit-text-fill-color: var(--ptr-subhead-color, #111827) !important;
+  background: none !important;
 }
 
-.columns.checklist {
-  background-color: var(--col-bg, #ffffff);
-  padding: 1rem 0;
+html body main .section .columns.partners .partners-text-col > p:last-child {
+  margin: 0 !important;
+  max-width: 38ch !important;
+  font-size: var(--ptr-text-size, 0.8rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  letter-spacing: 0.04em !important;
+  color: var(--ptr-text-color, #4b5563) !important;
+}
+
+html body main .section .columns.partners .partners-logo-col {
+  display: grid !important;
+  grid-template-columns: repeat(var(--ptr-grid-cols, 2), minmax(110px, 1fr)) !important;
+  align-items: center !important;
+  justify-items: center !important;
+  gap: var(--ptr-logo-gap, clamp(2rem, 3.5vw, 3.25rem)) !important;
+}
+
+html body main .section .columns.partners .partners-logo-col :is(picture, img) {
+  width: auto !important;
+  max-width: var(--ptr-logo-w, 145px) !important;
+  max-height: var(--ptr-logo-h, 64px) !important;
+  height: auto !important;
+  object-fit: contain !important;
+}
+
+/* Media Card Split Variant (.columns.media-card) */
+html body main .section:has(.columns.media-card),
+html body main .columns-container:has(.columns.media-card) {
+  background-color: var(--mc-bg, #0b0d17) !important;
+  background-image: none !important;
+  padding: var(--mc-section-padding, 4rem 1.5rem) !important;
+}
+
+html body main .section .columns.media-card {
+  max-width: var(--mc-width, 1200px) !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+html body main .section .columns.media-card > div {
+  display: grid !important;
+  grid-template-columns: 0.9fr 1.1fr !important;
+  gap: var(--mc-gap, 2rem) !important;
+  align-items: stretch !important;
+}
+
+html body main .section[data-text-position="right"] .columns.media-card > div {
+  grid-template-columns: 1.1fr 0.9fr !important;
+}
+
+html body main .section[data-text-position="right"] .columns.media-card .media-card-text-col {
+  order: 2 !important;
+}
+
+html body main .section[data-text-position="right"] .columns.media-card .media-card-img-col {
+  order: 1 !important;
+}
+
+html body main .section .columns.media-card .media-card-text-col {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  background-color: var(--mc-card-bg, #1c202b) !important;
+  border: 1px solid var(--mc-card-border, rgba(255, 255, 255, 0.08)) !important;
+  border-radius: var(--mc-radius, 12px) !important;
+  padding: var(--mc-card-padding, clamp(2rem, 4vw, 3.25rem)) !important;
+  box-sizing: border-box !important;
+}
+
+html body main .section .columns.media-card .media-card-text-col > p:first-child {
+  margin: 0 0 1.25rem !important;
+  font-size: var(--mc-eyebrow-size, 0.7rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: var(--mc-eyebrow-color, #94a3b8) !important;
+  -webkit-text-fill-color: var(--mc-eyebrow-color, #94a3b8) !important;
+}
+
+html body main .section .columns.media-card .media-card-text-col :is(h1, h2, h3) {
+  margin: 0 0 1.25rem !important;
+  font-size: var(--mc-title-size, clamp(1.5rem, 2.4vw, 1.95rem)) !important;
+  font-weight: 500 !important;
+  line-height: var(--mc-title-line-height, 1.25) !important;
+  letter-spacing: -0.015em !important;
+  color: var(--mc-heading-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--mc-heading-color, #ffffff) !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+html body main .section .columns.media-card .media-card-text-col > p:not(:first-child):not(.button-container):not(.button-wrapper):not(:has(> a)) {
+  margin: 0 !important;
+  font-size: var(--mc-text-size, 0.875rem) !important;
+  font-weight: 400 !important;
+  line-height: var(--mc-text-line-height, 1.65) !important;
+  color: var(--mc-text-color, #cbd5e1) !important;
+  -webkit-text-fill-color: var(--mc-text-color, #cbd5e1) !important;
+}
+
+html body main .section .columns.media-card .media-card-text-col p:has(> a),
+html body main .section .columns.media-card .media-card-text-col p.button-container,
+html body main .section .columns.media-card .media-card-text-col p.button-wrapper {
+  margin: var(--mc-cta-margin, 2rem 0 0 0) !important;
+}
+
+html body main .section .columns.media-card .media-card-text-col a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  background: var(--mc-btn-bg, #2b303d) !important;
+  border: var(--mc-btn-border, 1px solid rgba(255, 255, 255, 0.28)) !important;
+  border-radius: var(--mc-cta-radius, 999px) !important;
+  padding: var(--mc-cta-padding, 10px 28px) !important;
+  font-size: var(--mc-cta-size, 0.8125rem) !important;
+  font-weight: 500 !important;
+  color: var(--mc-cta-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--mc-cta-color, #ffffff) !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+html body main .section .columns.media-card .media-card-img-col {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 260px !important;
+  border-radius: var(--mc-radius, 12px) !important;
+  overflow: hidden !important;
+  display: flex !important;
+}
+
+html body main .section .columns.media-card .media-card-img-col:has(picture + picture, img + img, p + p) {
+  flex-direction: column !important;
+  gap: var(--mc-img-gap, 16px) !important;
+  overflow: visible !important;
+}
+
+html body main .section .columns.media-card .media-card-img-col p {
+  margin: 0 !important;
+  display: contents !important;
+}
+
+html body main .section .columns.media-card .media-card-img-col picture {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+html body main .section .columns.media-card .media-card-img-col img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  object-fit: var(--mc-img-fit, cover) !important;
+  border-radius: var(--mc-radius, 12px) !important;
+  display: block !important;
+}
+
+/* Scoped section-metadata overrides for feature-split / default columns */
+html body main .section:has(.columns:not(.checklist, .partners, .media-card, .why-bounteous)) {
+  background-color: var(--col-section-bg, var(--col-bg, #0f172a)) !important;
+  padding: var(--col-section-padding, 5rem 1.5rem) !important;
+  margin: var(--col-section-margin, 0 auto) !important;
+}
+
+html body main .section .columns:not(.checklist, .partners, .operations-card, .platform-card, .media-card) {
+  max-width: var(--col-width, 1200px) !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+html body main .section .columns.feature-split > div {
+  gap: var(--col-gap, 3rem) !important;
+  align-items: center !important;
+}
+
+@media (width >= 900px) {
+  html body main .section[data-image-width] .columns > div > div:has(picture, img) {
+    flex: 0 0 var(--col-image-width, 50%) !important;
+    max-width: var(--col-image-width, 50%) !important;
+  }
+
+  html body main .section[data-image-position="right"] .columns > div {
+    flex-direction: row-reverse !important;
+  }
+}
+
+html body main .section .columns:not(.partners, .media-card) img,
+html body main .section .columns:not(.partners, .media-card) picture img {
+  border-radius: var(--col-image-radius, 12px) !important;
+}
+
+html body main .section:is([data-heading-color], [data-title-color], [data-title-size], [data-title-line-height]) .columns.feature-split :is(h1, h2, h3, h4) {
+  color: var(--col-heading-color, #ffffff) !important;
+-webkit-text-fill-color: var(--col-heading-color, #ffffff) !important;
+font-size: var(--col-title-size, 36px) !important;
+line-height: var(--col-title-line-height, 1.2) !important;
+}
+html body main .section[data-heading-accent-color] .columns.feature-split :is(h1, h2, h3, h4) :is(strong, em, span) {
+color: var(--col-heading-accent-color, #3ab4ff) !important;
+-webkit-text-fill-color: var(--col-heading-accent-color, #3ab4ff) !important;
+}
+html body main .section[data-text-color] .columns.feature-split p,
+html body main .section[data-text-color] .columns.feature-split p * {
+color: var(--col-text-color, #cbd5e1) !important;
+-webkit-text-fill-color: var(--col-text-color, #cbd5e1) !important;
+font-size: var(--col-text-size, 16px) !important;
+line-height: var(--col-text-line-height, 1.6) !important;
+}
+/* Checklist high-specificity overrides */
+html body main .section:has(.columns.checklist) {
+background-color: var(--col-bg, #ffffff) !important;
+background-image: none !important;
+padding: var(--chk-section-padding, 5rem 1.5rem) !important;
+margin: var(--chk-section-margin, 0 auto) !important;
+}
+html body main .section .columns.checklist {
+max-width: var(--chk-width, 1200px) !important;
+width: 100% !important;
+margin: 0 auto !important;
+}
+html body main .section .columns.checklist > div {
+gap: var(--chk-col-gap, 7.5rem) !important;
+}
+html body main .section .columns.checklist > div > div:first-child :is(h1, h2, h3) {
+color: var(--col-heading, #111827) !important;
+-webkit-text-fill-color: var(--col-heading, #111827) !important;
+font-size: var(--chk-title-size, 3.2rem) !important;
+line-height: var(--chk-title-line-height, 1.15) !important;
+}
+html body main .section .columns.checklist > div > div:first-child :is(h1, h2, h3) strong {
+color: var(--col-heading-accent, var(--col-accent, #111827)) !important;
+-webkit-text-fill-color: var(--col-heading-accent, var(--col-accent, #111827)) !important;
+}
+html body main .section .columns.checklist > div > div:first-child p {
+color: var(--col-text, #374151) !important;
+-webkit-text-fill-color: var(--col-text, #374151) !important;
+font-size: var(--chk-text-size, 0.95rem) !important;
+line-height: var(--chk-text-line-height, 1.65) !important;
+}
+html body main .section .columns.checklist > div > div:last-child ul {
+column-gap: var(--chk-grid-col-gap, 48px) !important;
+row-gap: var(--chk-grid-row-gap, 40px) !important;
+}
+html body main .section .columns.checklist > div > div:last-child ul li {
+color: var(--chk-list-color, var(--col-text, #1f2937)) !important;
+-webkit-text-fill-color: var(--chk-list-color, var(--col-text, #1f2937)) !important;
+font-size: var(--chk-list-size, 0.9rem) !important;
+line-height: var(--chk-list-line-height, 1.55) !important;
+}
+html body main .section .columns.checklist > div > div:last-child ul li::before {
+border-color: var(--col-accent, #7c3aed) !important;
+color: var(--col-accent, #7c3aed) !important;
+}
+html body main .section .columns.checklist[data-marker-mode="glyph"] > div > div:last-child ul li::before {
+content: var(--chk-marker-glyph, "→") !important;
+border: none !important;
+transform: none !important;
+width: auto !important;
+height: auto !important;
+top: 0 !important;
+left: 0 !important;
+}
+@media (max-width: 900px) {
+html body main .section .columns.partners > .partners-unified-row,
+html body main .section[data-text-position="right"] .columns.partners > .partners-unified-row,
+html body main .section .columns.media-card > div,
+html body main .section[data-text-position="right"] .columns.media-card > div {
+grid-template-columns: 1fr !important;
+gap: 1.5rem !important;
+}
+html body main .section[data-text-position="right"] .columns.partners .partners-text-col,
+html body main .section[data-text-position="right"] .columns.partners .partners-logo-col,
+html body main .section[data-text-position="right"] .columns.media-card .media-card-text-col,
+html body main .section[data-text-position="right"] .columns.media-card .media-card-img-col {
+order: unset !important;
+}
 }

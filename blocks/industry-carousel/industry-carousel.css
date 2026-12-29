@@ -1,0 +1,356 @@
+html body main > .section.industry-carousel-container,
+html body main .section:has(.industry-carousel) {
+  position: relative !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 5rem 0 5rem clamp(2rem, 5vw, 5rem) !important;
+  background-color: var(--ic-bg, #0a111d) !important;
+  background: var(--ic-bg, #0a111d) !important;
+  color: #ffffff !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html body main .section:has(.industry-carousel) > .industry-carousel-wrapper,
+html body main .section:has(.industry-carousel) > div {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html body main .industry-carousel {
+  display: grid !important;
+  grid-template-columns: 340px minmax(0, 1fr) !important;
+  gap: 3.5rem !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html body main .industry-carousel .ic-intro {
+  position: relative !important;
+  z-index: 3 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  margin: var(--ic-text-margin, 0) !important;
+  padding: var(--ic-text-padding, 0) !important;
+}
+
+html body main .industry-carousel .ic-eyebrow {
+  margin: 0 0 1.25rem !important;
+  font-size: var(--ic-eyebrow-size, 0.72rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: var(--ic-eyebrow-color, #cbd5e1) !important;
+}
+
+html body main .industry-carousel .ic-heading {
+  margin: 0 0 1.35rem !important;
+  font-size: var(--ic-heading-size, clamp(2.1rem, 3.2vw, 2.75rem)) !important;
+  font-weight: 400 !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ic-heading-color, #ffffff) !important;
+}
+
+html body main .industry-carousel .ic-heading strong {
+  display: block !important;
+  font-weight: 700 !important;
+  background: var(--ic-heading-accent, linear-gradient(90deg, #38bdf8 0%, #7c3aed 100%)) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+html body main .industry-carousel .ic-description {
+  margin: 0 0 2rem !important;
+  font-size: var(--ic-desc-size, 0.85rem) !important;
+  line-height: 1.65 !important;
+  color: var(--ic-desc-color, rgba(226, 232, 240, 0.82)) !important;
+}
+
+html body main .industry-carousel .ic-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0.85rem 1.75rem !important;
+  border-radius: 999px !important;
+  background: var(--ic-cta-bg, linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #7c3aed 100%)) !important;
+  color: var(--ic-cta-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--ic-cta-color, #ffffff) !important;
+  font-size: var(--ic-cta-size, 0.82rem) !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+html body main .industry-carousel .ic-cta:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 26px rgba(99, 102, 241, 0.4) !important;
+}
+
+html body main .industry-carousel .ic-carousel-col {
+  min-width: 0 !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1.5rem !important;
+}
+
+html body main .industry-carousel .ic-track {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0.5rem 2.5rem 0.5rem 0 !important;
+  display: flex !important;
+  gap: var(--ic-card-gap, 1.25rem) !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory !important;
+  scrollbar-width: none !important;
+}
+
+html body main .industry-carousel .ic-track::-webkit-scrollbar {
+  display: none !important;
+}
+html body main .industry-carousel .ic-card {
+  position: relative !important;
+  flex: 0 0 var(--ic-card-width, 295px) !important;
+  width: var(--ic-card-width, 295px) !important;
+  max-width: var(--ic-card-width, 295px) !important;
+  height: var(--ic-card-height, 440px) !important;
+  border-radius: var(--ic-card-radius, 16px) !important;
+  background: var(--ic-card-bg, #ffffff) !important;
+  overflow: hidden !important;
+  scroll-snap-align: start !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  box-sizing: border-box !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.35s ease !important;
+}
+
+html body main .industry-carousel .ic-card:hover {
+  transform: translateY(-4px) !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45) !important;
+  background: var(--ic-hover-solid, var(--ic-card-bg, #ffffff)) !important;
+}
+
+html body main .industry-carousel .ic-card-image {
+  position: absolute !important;
+  inset: -20px !important;
+  z-index: 0 !important;
+  transition: filter 0.35s ease !important;
+}
+
+html body main .industry-carousel .ic-card:hover .ic-card-image {
+  filter: blur(var(--ic-hover-blur, 18px)) !important;
+}
+
+html body main .industry-carousel .ic-card-image::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 20px !important;
+  background: var(--ic-card-gradient, linear-gradient(
+    180deg,
+    var(--ic-card-bg, #ffffff) 0%,
+    var(--ic-card-bg, #ffffff) var(--ic-card-gradient-stop, 34%),
+    rgba(255, 255, 255, 0.72) 52%,
+    rgba(255, 255, 255, 0) 72%
+  )) !important;
+  transition: opacity 0.35s ease !important;
+}
+
+html body main .industry-carousel .ic-card:hover .ic-card-image::after {
+  opacity: 0 !important;
+}
+
+html body main .industry-carousel .ic-card::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  background: var(--ic-hover-overlay, rgba(255, 255, 255, 0.75)) !important;
+  opacity: 0 !important;
+  transition: opacity 0.35s ease !important;
+  pointer-events: none !important;
+}
+
+html body main .industry-carousel .ic-card:hover::before {
+  opacity: 1 !important;
+}
+
+html body main .industry-carousel .ic-card-image picture,
+html body main .industry-carousel .ic-card-image img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center bottom !important;
+  display: block !important;
+  transition: transform 0.45s ease !important;
+}
+
+html body main .industry-carousel .ic-card:hover .ic-card-image img {
+  transform: scale(var(--ic-card-hover-zoom, 1.04)) !important;
+}
+
+html body main .industry-carousel .ic-card-body {
+  position: relative !important;
+  z-index: 2 !important;
+  padding: 1.85rem 1.65rem !important;
+  text-align: left !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+}
+
+html body main .industry-carousel .ic-card-title {
+  margin: 0 0 0.75rem !important;
+  font-size: var(--ic-card-title-size, 1.15rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--ic-card-title-color, #0f172a) !important;
+}
+
+html body main .industry-carousel .ic-card-subtitle {
+  margin: 0 !important;
+  font-size: var(--ic-card-subtitle-size, 0.82rem) !important;
+  font-weight: 600 !important;
+  line-height: 1.48 !important;
+  color: var(--ic-card-subtitle-color, #1e293b) !important;
+}
+
+html body main .industry-carousel .ic-card-hover-reveal {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  max-height: 0 !important;
+  opacity: 0 !important;
+  transform: translateY(8px) !important;
+  overflow: hidden !important;
+  margin-top: 0 !important;
+  transition: max-height 0.35s ease, opacity 0.3s ease, transform 0.35s ease, margin-top 0.35s ease !important;
+}
+
+html body main .industry-carousel .ic-card:hover .ic-card-hover-reveal,
+html body main .industry-carousel .ic-card:focus-within .ic-card-hover-reveal {
+  max-height: 12rem !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  margin-top: 0.85rem !important;
+}
+
+html body main .industry-carousel .ic-card-detail {
+  margin: 0 0 1.15rem !important;
+  font-size: var(--ic-card-detail-size, 0.8rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.52 !important;
+  color: var(--ic-card-detail-color, #334155) !important;
+}
+
+html body main .industry-carousel .ic-card-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  font-size: var(--ic-card-cta-size, 0.82rem) !important;
+  font-weight: 600 !important;
+  color: var(--ic-card-cta-color, #0f172a) !important;
+  -webkit-text-fill-color: var(--ic-card-cta-color, #0f172a) !important;
+  text-decoration: none !important;
+}
+
+html body main .industry-carousel .ic-card-cta::after {
+  content: '\2192' !important;
+  display: inline-block !important;
+  transition: transform 0.2s ease !important;
+}
+
+html body main .industry-carousel .ic-card:hover .ic-card-cta:hover::after {
+  transform: translateX(4px) !important;
+}
+
+html body main .industry-carousel .ic-controls {
+  display: flex !important;
+  align-items: center !important;
+  gap: 1.25rem !important;
+  padding-right: clamp(2rem, 5vw, 5rem) !important;
+}
+
+html body main .industry-carousel .ic-controls[hidden] {
+  display: none !important;
+}
+
+html body main .industry-carousel .ic-pause,
+html body main .industry-carousel .ic-prev,
+html body main .industry-carousel .ic-next {
+  background: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  color: #ffffff !important;
+  font-size: 1rem !important;
+  cursor: pointer !important;
+  padding: 0.25rem 0.4rem !important;
+  margin: 0 !important;
+  opacity: 0.85 !important;
+}
+
+html body main .industry-carousel .ic-progress {
+  flex: 1 !important;
+  height: 2px !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border-radius: 2px !important;
+  overflow: hidden !important;
+}
+
+html body main .industry-carousel .ic-progress-bar {
+  height: 100% !important;
+  width: 35% !important;
+  background: #ffffff !important;
+  transition: width 0.25s ease !important;
+}
+
+html body main .industry-carousel .ic-arrows {
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.85rem !important;
+}
+
+@media (max-width: 900px) {
+  html body main > .section.industry-carousel-container,
+  html body main .section:has(.industry-carousel) {
+    padding: 3.5rem 1.5rem !important;
+  }
+
+  html body main .industry-carousel {
+    grid-template-columns: 1fr !important;
+    gap: 2.5rem !important;
+  }
+
+  html body main .industry-carousel .ic-card-hover-reveal {
+    max-height: 12rem !important;
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    margin-top: 0.85rem !important;
+  }
+
+  html body main .industry-carousel .ic-controls {
+    padding-right: 0 !important;
+  }
+}

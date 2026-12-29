@@ -400,7 +400,7 @@ main > .section {
 
 main > .section > div {
   max-width: 1920px;
-  margin: 3em auto;
+  margin: 3em 0 0 0;
   padding: 0 24px;
 }
 
@@ -410,7 +410,7 @@ main > .section:first-of-type {
 
 @media (width >= 900px) {
   main > .section > div {
-    padding: 0 90px;
+    padding: 0 0px;
   }
 }
 
@@ -455,7 +455,7 @@ main .section.arc-cta-banner {
   width: 100%;
   max-width: 100% !important;
   margin: 0 !important;
-  padding: 6.5rem 1.5rem 7rem;
+  padding: 3.5rem 1.5rem 2rem;
   background-color: #0d0e1a;
   background-image: radial-gradient(
     ellipse 58% 68% at 50% 50%,
@@ -1027,14 +1027,16 @@ html body main #modern-business-platform-services strong {
   font-weight: 500 !important;
 }
 
-
+h2#where-agentic-engineering-and-human-experience-converge-to-deliver-tranformative-business-outcomes {
+    padding: 0 1em;
+}
 /* Remove reddish/plum tint across the top hero section and mask the image's left edge */
 body,
 main,
 main > .section:first-child,
 main .hero-container,
 main .hero {
-  background-color: #0b0d17 !important;
+  background-color: #0a111d!important;
 }
 
 main > .section:first-child {
@@ -1048,13 +1050,14 @@ main .hero::after {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
+  background:linear-gradient(
     90deg,
-    #0b0d17 0%,
-    #0b0d17 50%,
-    rgba(11, 13, 23, 0.85) 62%,
-    rgba(11, 13, 23, 0) 78%
+    #0b0d17 29%,
+    #0b0d17 12%,
+    rgba(11, 13, 23, 0.55) 38%,
+    rgba(11, 13, 23, 0) 52%
   );
+  height: 37em;
 }
 
 /* Keep hero text and header above the mask */
@@ -1253,6 +1256,135 @@ main .section.solution-cta-banner a.button:hover {
   transform: translateY(-1px);
 }
 
+/* Centered CTA Banner section driven by section-metadata (style: cta-banner) */
+html body main .section.cta-banner {
+  background: var(--banner-bg, #f3f4f6) !important;
+ padding: 8em 0 2em 0em !important;
+
+
+  margin: var(--banner-margin, 0 auto) !important;
+  text-align: center !important;
+}
+
+html body main .section.cta-banner .default-content-wrapper {
+  max-width: var(--banner-width, 1200px) !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+
+html body main .section.cta-banner :is(h1, h2, h3) {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--banner-heading-color, #111827) !important;
+  -webkit-text-fill-color: var(--banner-heading-color, #111827) !important;
+  font-size: var(--banner-title-size, clamp(1.5rem, 2.6vw, 2rem)) !important;
+  font-weight: 300 !important;
+  line-height: var(--banner-title-line-height, 1.3) !important;
+  margin: 0 auto !important;
+}
+
+html body main .section.cta-banner :is(h1, h2, h3) strong {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--banner-accent-color, var(--banner-heading-color, #000000)) !important;
+  -webkit-text-fill-color: var(--banner-accent-color, var(--banner-heading-color, #000000)) !important;
+  font-weight: 700 !important;
+}
+
+html body main .section.cta-banner p.button-container,
+html body main .section.cta-banner p:has(> a) {
+  margin: var(--banner-cta-margin, 1.75rem auto 0 auto) !important;
+  text-align: center !important;
+}
+
+html body main .section.cta-banner a.button,
+html body main .section.cta-banner p a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  background: var(--banner-cta-bg, linear-gradient(90deg, #38bdf8 0%, #7c3aed 100%)) !important;
+  color: var(--banner-cta-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--banner-cta-color, #ffffff) !important;
+  font-size: var(--banner-cta-size, 14px) !important;
+  font-weight: 500 !important;
+  padding: var(--banner-cta-padding, 14px 32px) !important;
+  border-radius: var(--banner-cta-radius, 999px) !important;
+  border: none !important;
+  text-decoration: none !important;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+html body main .section.cta-banner a.button:hover,
+html body main .section.cta-banner p a:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+/* Scroll-reactive ambient radial glow layer for cta-banner (when glow-color is set) */
+html body main .section.cta-banner[data-glow-color] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+html body main .section.cta-banner[data-glow-color]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  opacity: var(--banner-glow-opacity, 0.75);
+  background: radial-gradient(
+    ellipse 70% 65% at 50% var(--banner-glow-y, 50%),
+    var(--banner-glow-color, rgba(116, 30, 48, 0.55)) 0%,
+    transparent 75%
+  );
+  transition: opacity 0.15s linear;
+}
+
+/* Ensure cta-banner glow sits above section background and behind heading/button */
+html body main .section.cta-banner[data-glow-color] {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+
+html body main .section.cta-banner[data-glow-color]::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  opacity: var(--banner-glow-opacity, 0.85) !important;
+  background: radial-gradient(
+    ellipse 70% 65% at 50% var(--banner-glow-y, 50%),
+    var(--banner-glow-color, rgba(116, 30, 48, 0.65)) 0%,
+    transparent 75%
+  ) !important;
+}
+
+html body main .section.cta-banner[data-glow-color] > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+/* Control radial glow width and height via section-metadata glow-width & glow-height */
+html body main .section.cta-banner[data-glow-color]::before {
+  background: radial-gradient(
+    ellipse var(--banner-glow-w, 70%) var(--banner-glow-h, 65%) at 50% var(--banner-glow-y, 50%),
+    var(--banner-glow-color, rgba(116, 30, 48, 0.65)) 0%,
+    transparent 75%
+  ) !important;
+}
+/* Support btn-bg and btn-border on cta-banner buttons */
+html body main .section.cta-banner a.button,
+html body main .section.cta-banner p a {
+  background: var(--banner-cta-bg, linear-gradient(90deg, #38bdf8 0%, #7c3aed 100%)) !important;
+  border: var(--banner-btn-border, none) !important;
+}
 
 
 
@@ -1260,5 +1392,375 @@ main .section.solution-cta-banner a.button:hover {
 
 
 
+
+
+
+
+/* Complete unified CSS for .cta-banner & .solution-cta-banner (supports [data-glow] + all font/btn vars) */
+html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color]) {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color])::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+  opacity: calc(var(--banner-glow-opacity, 1) * var(--banner-glow-max-opacity, 1)) !important;
+  background: radial-gradient(
+    ellipse var(--banner-glow-w, 55%) var(--banner-glow-h, 75%) at 50% var(--banner-glow-y, 50%),
+    var(--banner-glow-color, rgba(52, 180, 255, 0.25)) 0%,
+    transparent 75%
+  ) !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color]) > * {
+  position: relative !important;
+  z-index: 1 !important;
+  background: transparent !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner) :is(h1, h2, h3) {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--banner-heading-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--banner-heading-color, #ffffff) !important;
+  font-size: var(--banner-title-size, 36px) !important;
+  line-height: var(--banner-title-line-height, 1.25) !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner) :is(h1, h2, h3) strong {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--banner-accent-color, var(--banner-heading-color, #34b4ff)) !important;
+  -webkit-text-fill-color: var(--banner-accent-color, var(--banner-heading-color, #34b4ff)) !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner) p:not(.button-container) {
+  color: var(--banner-text-color, #cbd5e1) !important;
+  -webkit-text-fill-color: var(--banner-text-color, #cbd5e1) !important;
+  font-size: var(--banner-text-size, 16px) !important;
+  line-height: var(--banner-text-line-height, 1.6) !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner) a.button,
+html body main .section:is(.cta-banner, .solution-cta-banner) p a {
+  background: var(--banner-cta-bg, rgba(52, 180, 255, 0.05)) !important;
+  border: var(--banner-btn-border, 1px solid rgba(147, 197, 253, 0.35)) !important;
+  color: var(--banner-cta-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--banner-cta-color, #ffffff) !important;
+  font-size: var(--banner-cta-size, 15px) !important;
+  padding: var(--banner-cta-padding, 14px 32px) !important;
+  border-radius: var(--banner-cta-radius, 999px) !important;
+}
+/* Ensure radial glow fades completely to transparent before reaching section edges */
+html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color])::before {
+  background: radial-gradient(
+    ellipse var(--banner-glow-w, 55%) var(--banner-glow-h, 75%) at 50% var(--banner-glow-y, 50%),
+    var(--banner-glow-color, rgba(52, 180, 255, 0.25)) 0%,
+    transparent 68%
+  ) !important;
+}
+/* Ensure radial glow fades completely to transparent before reaching section edges */
+html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color])::before {
+  background: radial-gradient(
+    ellipse var(--banner-glow-w, 55%) var(--banner-glow-h, 75%) at 50% var(--banner-glow-y, 50%),
+    var(--banner-glow-color, rgba(52, 180, 255, 0.25)) 0%,
+    transparent 68%
+  ) !important;
+}
+/* Ensure --banner-bg-image always overrides shorthand background: var(--banner-bg) */
+html body main .section:is(.cta-banner, .solution-cta-banner)[data-background] {
+  background-color: var(--banner-bg, #0f182a) !important;
+  background-image: var(--banner-bg-image, none) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+/* Global typography matching the Bounteous geometric sans-serif hierarchy */
+:root {
+  --body-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --heading-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html body,
+html body main,
+html body main :is(h1, h2, h3, h4, h5, h6, p, a, li, span, button) {
+  font-family: var(--body-font-family) !important;
+}
+
+/*Mask gradeint on Hero Image
+/* 1. Override the high-specificity section/hero ::after rule so it stops covering the block */
+main > .section:first-child::after,
+main .hero::after,
+main .hero-gallery::after {
+    content: none !important;
+}
+
+/* 2. Keep the image wrapper at the bottom */
+main .hero-gallery .hg-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+/* 3. Put the gradient INSIDE .hg-media so it sits right on top of the <img> */
+main .hero-gallery .hg-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, #0b0d17 29%, #0b0d17 12%, rgba(11, 13, 23, 0.55) 38%, rgba(11, 13, 23, 0) 52%);
+    height: auto;
+}
+
+/* 4. Lift the text container cleanly above .hg-media */
+main .hero-gallery .hg-inner {
+    position: relative;
+    z-index: 2;
+}
+/* Allow background metadata in cta-banner to accept solid colors, gradients, or images */
+html body main .section:is(.cta-banner, .solution-cta-banner)[data-background] {
+  background: var(--banner-bg-image, var(--banner-bg, #0f182a)) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Allow heading-accent-color to accept either a solid color OR a linear/radial-gradient */
+html body main .section:is(.cta-banner, .solution-cta-banner) :is(h1, h2, h3) strong {
+  /* 1. Default solid color behavior (when --banner-accent-color is a hex/rgb color) */
+  background: none !important;
+  color: var(--banner-accent-color, var(--banner-heading-color, #34b4ff)) !important;
+  -webkit-text-fill-color: var(--banner-accent-color, var(--banner-heading-color, #34b4ff)) !important;
+}
+
+/* 2. Gradient text behavior when heading-accent-color contains a gradient */
+html body main .section:is(.cta-banner, .solution-cta-banner)[data-heading-accent-color*="gradient"] :is(h1, h2, h3) strong {
+  background-image: var(--banner-accent-color) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* If logos are in the same section right after .hero-gallery-wrapper */
+main .hero-gallery-wrapper + .default-content-wrapper {
+  position: relative;
+  z-index: 3;
+  margin-top: 16px !important;
+  padding-top: 16px !important;
+  padding-bottom: 24px !important;
+  background: transparent !important;
+}
+
+/* Lift slide lines up if .hg-bottom-tabs is positioned inside .hero-gallery */
+main .hero-gallery .hg-bottom-tabs,
+main .hero-gallery [class*="tab"],
+main .hero-gallery [class*="dot"] {
+  transform: translateY(-28px);
+}
+
+/* Mobile Base (< 600px) */
+.hero-gallery .hg-inner {
+  padding: 2rem 1.5rem 4rem;
+}
+
+.hero-gallery .hg-title {
+  font-size: clamp(2rem, 6vw, var(--hg-title-size, 52px));
+}
+
+/* Matches your <picture media="(min-width: 600px)"> hero swap */
+@media (width >= 600px) {
+  .hero-gallery .hg-inner {
+    padding: 2.5rem 3.5rem 5rem 2rem;
+  }
+}
+
+/* Tablet */
+@media (width >= 768px) {
+  .hero-gallery .hg-content {
+    max-width: 65%;
+  }
+}
+
+/* Desktop (Standard EDS & Bounteous Header/Grid Breakpoint) */
+@media (width >= 900px) {
+  .hero-gallery .hg-inner {
+    padding: 4rem 5rem 6.5rem 4rem;
+  }
+
+  .hero-gallery .hg-content {
+    max-width: 55%;
+  }
+}
+
+/* Wide Desktop */
+@media (width >= 1200px) {
+  .hero-gallery .hg-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+}
+
+/* Keep the entire <header> fixed at the top above all hero/section layers */
+header {
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000 !important;
+  background-color: transparent !important;
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    backdrop-filter 0.28s ease;
+}
+
+header .nav-wrapper {
+  position: relative !important;
+  background-color: transparent !important;
+}
+
+/* Filled dark background when scrolled past top */
+header.is-scrolled {
+  background-color: rgba(11, 13, 23, 0.92) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* Slide out of view when scrolling down */
+header.is-hidden {
+  transform: translateY(-100%);
+}
+header,
+header .header {
+  visibility: visible !important;
+  position: fixed !important;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000 !important;
+}
+/* Smart sticky header: transparent at top, slides up on scroll down, fills in on scroll up */
+header,
+header .nav-wrapper {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  z-index: 1000 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    backdrop-filter 0.28s ease !important;
+}
+
+/* Keep inner <nav> transparent so the wrapper's fill shows cleanly */
+header nav#nav {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+/* Filled dark frosted background when scrolled past the top */
+header.is-scrolled,
+header .nav-wrapper.is-scrolled {
+  background-color: rgba(11, 13, 23, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Slide out of view when scrolling down */
+header.is-hidden,
+header .nav-wrapper.is-hidden {
+  transform: translateY(-100%) !important;
+}
+/* 1. Visually hide .skip-to-main until focused with Tab (removes the purple bar at the top!) */
+header .skip-to-main {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+header .skip-to-main:focus {
+  position: fixed !important;
+  top: 12px !important;
+  left: 12px !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 10px 18px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  z-index: 2000 !important;
+  background: #6366f1 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+/* 2. Center the nav cleanly and fix right-edge clipping on Contact Us */
+header .nav-wrapper {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 32px !important;
+  margin: 0 auto !important;
+}
+
+header nav#nav {
+  max-width: 1360px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 12px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+}
+
+/* Prevent nav items from pushing Contact Us off-screen */
+header nav#nav .nav-sections {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+header nav#nav .nav-tools {
+  flex: 0 0 auto !important;
+}
 
 

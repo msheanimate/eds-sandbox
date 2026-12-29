@@ -1,13 +1,13 @@
 main .logo-scroller-container {
-  background-color: #0a111d!important;
   color: #ffffff;
-  padding: 7.5rem 0 4.5rem !important;
+  padding: 2rem 0 2rem !important;
   margin: 0 !important;
   max-width: 100% !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-family: 'Plus Jakarta Sans', sans-serif;
   position: relative;
   z-index: 1;
+  background:#0a111d;
+
 }
 
 main .logo-scroller-wrapper {

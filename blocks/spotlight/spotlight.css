@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700&display=swap');
+
+main > .section.spotlight-container {
+  margin: 0;
+  padding: 0rem 0;
+  background: var(--sp-bg-color, #0e121b);
+  color: var(--sp-text-color, #fff);
+  font-family: Nunito, sans-serif;
+}
+
+.spotlight > div {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (width >= 900px) {
+    .spotlight > div {
+        grid-template-columns: 3fr 2fr;
+        gap: 6rem;
+        background: #0a111d;
+    }
+}
+
+.spotlight .spotlight-media {
+  position: relative;
+  text-align: center;
+}
+
+.spotlight .spotlight-media img {
+  position: relative;
+  max-width: 100%;
+  height: auto;
+}
+
+.spotlight .spotlight-text p {
+  font-size: var(--sp-text-size, 1.375rem);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.spotlight .spotlight-text a:any-link {
+  display: inline-block;
+  margin: 0;
+  padding: 0.75rem 2.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sp-cta-background, linear-gradient(135deg, #34b4ff, #853eff));
+  color: var(--sp-cta-color, #fff);
+  font-size: var(--sp-cta-size, 1rem);
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spotlight .spotlight-text a:any-link:hover,
+.spotlight .spotlight-text a:any-link:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 0 24px rgb(133 62 255 / 70%);
+}
+
+/* optional purple glow: name the block "spotlight (glow)" */
+.spotlight.glow .spotlight-media::before {
+  content: '';
+  position: absolute;
+  inset: -40% 0;
+  background: radial-gradient(closest-side, var(--sp-glow-color, rgb(133 100 255 / 60%)), transparent);
+  animation: spotlight-pulse 4s ease-in-out infinite alternate;
+}
+
+.spotlight .spotlight-text a:any-link {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.spotlight .spotlight-text a:any-link::after {
+  content: '\2192';
+  display: inline-block;
+  margin-left: 0.5rem;
+  transition: transform 0.3s ease;
+}
+
+.spotlight .spotlight-text a:any-link:hover,
+.spotlight .spotlight-text a:any-link:focus-visible {
+  transform: none;
+  box-shadow: none;
+}
+
+
+
+.spotlight .spotlight-text a:any-link:hover::after,
+.spotlight .spotlight-text a:any-link:focus-visible::after {
+  transform: translateX(6px);
+}
+
+.spotlight .spotlight-text a:any-link::after {
+  animation: none;
+  transition: transform 0.35s ease;
+}
+
+.spotlight .spotlight-text a:any-link:hover,
+.spotlight .spotlight-text a:any-link:focus-visible {
+  color: #3ab4ff;
+  background-image: linear-gradient(#3ab4ff, #3ab4ff);
+  transform: translateX(8px);
+}
+
+.spotlight .spotlight-text a:any-link:hover::after,
+.spotlight .spotlight-text a:any-link:focus-visible::after {
+  transform: translateX(8px);
+}
+
+.spotlight .spotlight-text a:any-link,
+.spotlight .spotlight-text a:any-link:hover,
+.spotlight .spotlight-text a:any-link:focus-visible {
+  background: none;
+  box-shadow: none;
+}
+
+.spotlight .spotlight-text a:any-link:hover,
+.spotlight .spotlight-text a:any-link:focus-visible {
+  color: #3ab4ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight .spotlight-text a:any-link:hover,
+  .spotlight .spotlight-text a:any-link:focus-visible,
+  .spotlight .spotlight-text a:any-link:hover::after,
+  .spotlight .spotlight-text a:any-link:focus-visible::after { transform: none; }
+}
+@keyframes spotlight-pulse {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight.glow .spotlight-media::before { animation: none; }
+  .spotlight .spotlight-text a:any-link:hover { transform: none; }
+}

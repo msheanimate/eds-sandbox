@@ -1,4 +1,4 @@
-  import { getMetadata } from '../../scripts/aem.js';
+import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 const RIGHT_CARET_SVG = `<svg class="nav-caret nav-caret-right" width="8" height="12" viewBox="0 0 8 12" fill="none" aria-hidden="true">
@@ -105,6 +105,7 @@ function decorateDropdownItem(subLi, isFirstItem) {
     subLi.append(a);
   }
 }
+
 export default async function decorate(block) {
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/new-nav';
@@ -240,7 +241,7 @@ export default async function decorate(block) {
     });
   }
 
-    const navTools = document.createElement('div');
+  const navTools = document.createElement('div');
   navTools.className = 'nav-tools';
   const toolsWrapper = document.createElement('div');
   toolsWrapper.className = 'default-content-wrapper';
@@ -323,10 +324,7 @@ export default async function decorate(block) {
   submitBtn.type = 'submit';
   submitBtn.className = 'nav-search-submit';
   submitBtn.setAttribute('aria-label', 'Submit search');
-  submitBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <line x1="5" y1="12" x2="19" y2="12"></line>
-    <polyline points="12 5 19 12 12 19"></polyline>
-  </svg>`;
+  submitBtn.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> <line x1="5" y1="12" x2="19" y2="12"></line> <polyline points="12 5 19 12 12 19"></polyline> </svg>`;
 
   searchForm.append(inputIcon, searchInput, submitBtn);
 
@@ -436,13 +434,6 @@ export default async function decorate(block) {
     }
   });
 
-  const headerEl = block.closest('header') || block;
-  const updateHeaderScroll = () => {
-    headerEl.classList.toggle('is-scrolled', window.scrollY > 20);
-  };
-  updateHeaderScroll();
-  window.addEventListener('scroll', updateHeaderScroll, { passive: true });
-
   nav.append(navBrand, navSections, navTools);
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
@@ -456,5 +447,48 @@ export default async function decorate(block) {
       section.classList.add(`nav-${c}`);
     }
   });
+
+  // The menu always stays on screen. It sits below the banner at the top of the page,
+  // then locks to the top with a dark fill once the banner has scrolled past.
+  const headerEl = block.closest('header') || document.querySelector('header');
+  const updateHeaderState = () => {
+    // the gallery page draws its own purple strip, so count that as a banner too
+    const hasBanner = document.querySelector('.site-banner, .hero-gallery');
+    const offset = hasBanner ? Math.max(0, 43 - window.scrollY) : 0;
+    headerEl?.style.setProperty('--banner-offset', `${offset}px`);
+    headerEl?.classList.toggle('is-scrolled', window.scrollY > 43);
+  };
+
+  updateHeaderState();
+  window.addEventListener('scroll', updateHeaderState, { passive: true });
 }
 
+fetch('/banner.plain.html')
+  .then((response) => (response.ok ? response.text() : ''))
+  .then((html) => {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const lines = [...doc.querySelectorAll('p')];
+    if (!lines.length) return;
+    const bar = document.createElement('div');
+    bar.className = 'site-banner';
+    bar.append(...lines);
+    document.body.prepend(bar);
+    window.dispatchEvent(new Event('scroll'));
+  });
+
+const pinNav = () => {
+  const header = document.querySelector('body > header');
+  if (!header) return;
+  const set = (el, styles) => el && Object.entries(styles)
+    .forEach(([name, value]) => el.style.setProperty(name, value, 'important'));
+  const still = { transform: 'none', translate: 'none', margin: '0' };
+  set(header, {
+    ...still, position: 'fixed', top: `${Math.max(0, 43 - window.scrollY)}px`, left: '0', right: '0', transition: 'background-color 0.3s ease',
+  });
+  ['.header', '.nav-wrapper', 'nav'].forEach((selector) => {
+    set(header.querySelector(selector), { ...still, position: 'relative', top: '0' });
+  });
+};
+['scroll', 'resize', 'load'].forEach((type) => window.addEventListener(type, pinNav, { passive: true }));
+new MutationObserver(pinNav).observe(document.querySelector('body > header') || document.body, { childList: true, subtree: true });
+pinNav();
