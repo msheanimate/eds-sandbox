@@ -138,3 +138,29 @@ main > .section.spotlight-container {
   .spotlight.glow .spotlight-media::before { animation: none; }
   .spotlight .spotlight-text a:any-link:hover { transform: none; }
 }
+
+/* gradient pill button */
+html body main .spotlight .spotlight-text a:any-link {
+  display: inline-block;
+  padding: 0.75rem 2.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #34b4ff, #853eff);
+  color: #fff;
+  transform: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+html body main .spotlight .spotlight-text a:any-link::after {
+  content: none;
+}
+
+html body main .spotlight .spotlight-text a:any-link:hover,
+html body main .spotlight .spotlight-text a:any-link:focus-visible {
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 0 24px rgb(133 62 255 / 70%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body main .spotlight .spotlight-text a:any-link:hover { transform: none; }
+}

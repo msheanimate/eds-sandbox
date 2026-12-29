@@ -790,3 +790,20 @@ html body main > .section.hero-gallery-container { margin-top: 0 !important; }
   html body main .section .hero-gallery .hg-inner { padding-top: 219px; }
   html body main .section .hero-gallery[data-arrow-location="top-left"] .hg-arrow-bar { top: 130px !important; }
 }
+
+html body main .section .hero-gallery .hg-nav-rail {
+  display: grid !important;
+  grid-auto-rows: 12px !important;
+  row-gap: 22px !important;
+  justify-items: center !important;
+}
+
+html body main .section .hero-gallery .hg-nav-rail button.hg-dot.hg-dot {
+  grid-column: 1 !important;
+  grid-row: auto !important;
+  position: relative !important;
+  top: 0 !important;
+  translate: none !important;
+  transform: none !important;
+  margin: 0 !important;
+}
