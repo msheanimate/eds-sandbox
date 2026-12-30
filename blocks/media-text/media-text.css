@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;800&display=swap');
+
+main > .section.media-text-container {
+  margin: 0;
+  padding: clamp(3rem, 10vw, 12rem) 0;
+  background:
+    radial-gradient(circle at 0 100%, rgb(33 110 150 / 80%), transparent 45%),
+    radial-gradient(circle at 45% 100%, rgb(35 20 75 / 80%), transparent 55%),
+    var(--mt-bg-color, #0e121b);
+  color: var(--mt-text-color, #fff);
+  font-family: Nunito, sans-serif;
+}
+
+main > .section.media-text-container > .media-text-wrapper {
+  box-sizing: border-box;
+  max-width: 92rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.media-text > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.media-text img { display: block; width: 100%; height: auto; border-radius: 4px; }
+
+.media-text picture,
+.media-text p:has(picture) { display: block; margin: 0; }
+
+.media-text h2 {
+  margin: 0 0 1.5rem;
+  font-family: inherit;
+  font-size: var(--mt-heading-size, clamp(2.25rem, 4vw, 3.125rem));
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.media-text h2 strong { color: var(--mt-accent-color, #2ea8ff); font-weight: 800; }
+
+.media-text p { font-size: var(--mt-text-size, 1.125rem); line-height: 1.8; }
+
+@media (width >= 900px) {
+  .media-text > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 8vw, 7.5rem);
+  }
+}
+
+/* settings from section-metadata */
+.media-text h2 {
+  margin: var(--mt-heading-margin, 0 0 1.5rem);
+  padding: var(--mt-heading-padding, 0);
+  color: var(--mt-heading-color, inherit);
+  font-weight: var(--mt-heading-weight, 300);
+}
+
+.media-text h2 strong {
+  background: var(--mt-heading-accent-color, linear-gradient(#2ea8ff, #2ea8ff));
+  background-clip: text;
+  color: transparent;
+}
+
+.media-text p {
+  margin: var(--mt-text-margin, 0 0 1rem);
+  padding: var(--mt-text-padding, 0);
+  font-weight: var(--mt-text-weight, 400);
+}
+
+.media-text p:has(picture) { margin: 0; padding: 0; }
+
+.media-text > div > div:first-child {
+  margin: var(--mt-image-margin, 0);
+  padding: var(--mt-image-padding, 0);
+}
