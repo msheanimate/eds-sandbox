@@ -98,7 +98,7 @@ main .portal-hero-wrapper {
   
 } */
 
-main .portal-hero-container:not(:has(.portal-hero.arc)) + .section {
+main .portal-hero-container:not(:has(.portal-hero.arc))+.section {
   position: relative;
   z-index: 1;
   top: 3em;
@@ -273,12 +273,10 @@ main .portal-hero-container:not(:has(.portal-hero.arc)) + .section {
 
 .portal-hero:not(.arc) .portal-hero-slide:first-child::after,
 .portal-hero:not(.arc)::after {
-  background: linear-gradient(
-    90deg,
-    rgba(11, 14, 24, 0.48) 0%,
-    rgba(11, 14, 24, 0.22) 55%,
-    rgba(11, 14, 24, 0.12) 100%
-  );
+  background: linear-gradient(90deg,
+      rgba(11, 14, 24, 0.48) 0%,
+      rgba(11, 14, 24, 0.22) 55%,
+      rgba(11, 14, 24, 0.12) 100%);
 }
 
 .portal-hero:not(.arc) .portal-hero-slide:first-child img,
@@ -287,6 +285,7 @@ main .portal-hero-container:not(:has(.portal-hero.arc)) + .section {
   filter: brightness(1.25) contrast(1.04);
   opacity: 1;
 }
+
 main .portal-hero.arc {
   height: auto !important;
   min-height: 0 !important;
@@ -441,7 +440,7 @@ html body main .portal-hero.arc .arc-hero-desc p {
   color: #ffffff !important;
 }
 
-main .portal-hero-container:has(.portal-hero.arc) + .section {
+main .portal-hero-container:has(.portal-hero.arc)+.section {
   top: 0 !important;
   margin-top: 0 !important;
 }
@@ -505,16 +504,13 @@ main .portal-hero.arc .portal-hero-content h1 * {
   }
 }
 
-/*.portal-hero.solution {
-  --hero-gradient: linear-gradient(90deg, #1b0e18 0%, #24111f 52%, #170b14 100%);
-  --hero-fade: linear-gradient(
-    90deg,
-    #1b0e18 0%,
-    rgba(27, 14, 24, 0.94) 44%,
-    rgba(27, 14, 24, 0.35) 72%,
-    rgba(27, 14, 24, 0) 100%
-  );
-
+.portal-hero.solution {
+  --hero-gradient: linear-gradient(90deg, #0b111d 0%, #121c30 52%, #080d1a 100%);
+  --hero-fade: linear-gradient(90deg,
+      #0b111d 0%,
+      rgba(11, 17, 29, 0.92) 38%,
+      rgba(11, 17, 29, 0.25) 68%,
+      rgba(11, 17, 29, 0) 100%);
   position: relative;
   width: 100%;
   height: auto;
@@ -525,7 +521,6 @@ main .portal-hero.arc .portal-hero-content h1 * {
   border-radius: 0 !important;
   margin-bottom: 0 !important;
 }
-*/
 
 .portal-hero.solution::before,
 .portal-hero.solution::after,
@@ -536,13 +531,13 @@ main .portal-hero.arc .portal-hero-content h1 * {
 }
 
 .portal-hero.solution .arc-hero-banner {
-    position: relative;
-    width: 100%;
-    min-height: 550px;
-    height: 550px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
+  position: relative;
+  width: 100%;
+  min-height: 550px;
+  height: 550px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
 }
 
 .portal-hero.solution .portal-hero-media {
@@ -578,7 +573,7 @@ main .portal-hero.arc .portal-hero-content h1 * {
 }
 
 .portal-hero.solution .portal-hero-content {
-  max-width: 680px;
+  max-width: 480px;
 }
 
 .portal-hero.solution .portal-hero-content p,
@@ -594,15 +589,15 @@ main .portal-hero.arc .portal-hero-content h1 * {
   color: #cbd5e1 !important;
 }
 
-main .portal-hero-container .portal-hero.solution h1,
-main .portal-hero-container .portal-hero.solution h1 *,
-.portal-hero.solution .portal-hero-content h1,
-.portal-hero.solution .portal-hero-content h1 * {
-  margin: 0;
-  font-size: clamp(2.15rem, 4vw, 3.15rem);
-  font-weight: 700;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
+html body main .portal-hero-container .portal-hero.solution :is(h1, h2),
+html body main .portal-hero-container .portal-hero.solution :is(h1, h2) *,
+html body main .portal-hero.solution .portal-hero-content :is(h1, h2),
+html body main .portal-hero.solution .portal-hero-content :is(h1, h2) * {
+  margin: 0 !important;
+  font-size: clamp(2.35rem, 4.2vw, 3.35rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.025em !important;
   background: none !important;
   background-image: none !important;
   -webkit-background-clip: initial !important;
@@ -611,7 +606,7 @@ main .portal-hero-container .portal-hero.solution h1 *,
   color: #ffffff !important;
 }
 
-main .portal-hero-container:has(.portal-hero.solution) + .section {
+main .portal-hero-container:has(.portal-hero.solution)+.section {
   top: 0 !important;
   margin-top: 0 !important;
 }
@@ -625,4 +620,33 @@ main .portal-hero-container:has(.portal-hero.solution) + .section {
   .portal-hero.solution .portal-hero-inner {
     padding: 5rem 1.5rem 2.5rem;
   }
+}
+
+.portal-hero.solution .portal-hero-content a {
+  display: none !important;
+}
+
+/* =========================================================
+   Section Metadata Heading Color Override (Default: #ffffff)
+   ========================================================= */
+html body main .portal-hero-container .portal-hero :is(h1, h2, h3),
+html body main .portal-hero-container .portal-hero :is(h1, h2, h3) strong,
+html body main .section .portal-hero .portal-hero-content :is(h1, h2, h3),
+html body main .section .portal-hero .portal-hero-content :is(h1, h2, h3) strong {
+  color: var(--hero-heading-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--hero-heading-color, #ffffff) !important;
+  background: none !important;
+  background-image: none !important;
+}
+
+/* Support gradient values in heading-color / header-color */
+html body main .section[data-heading-color*="gradient"] .portal-hero :is(h1, h2, h3),
+html body main .section[data-heading-color*="gradient"] .portal-hero :is(h1, h2, h3) strong,
+html body main .section[data-header-color*="gradient"] .portal-hero :is(h1, h2, h3),
+html body main .section[data-header-color*="gradient"] .portal-hero :is(h1, h2, h3) strong {
+  background-image: var(--hero-heading-color) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
 }
