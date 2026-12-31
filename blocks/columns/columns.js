@@ -77,6 +77,7 @@ const BASE_PROP_MAP = {
 
   // Heading Text (Margin, Padding, Size, Color, Weight, Line-Height, Align)
   headingColor: [['--col-heading-color', '--col-heading', '--wb-heading-color', '--ptr-heading-color', '--mc-heading-color'], fixHex],
+  headerColor: [['--col-heading-color', '--col-heading'], fixHex],
   titleColor: [['--col-heading-color', '--col-heading'], fixHex],
   headingHighlightColor: [['--col-heading-accent-color', '--col-heading-accent', '--wb-heading-accent'], fixHex],
   headingAccentColor: [['--col-heading-accent-color', '--col-heading-accent', '--wb-heading-accent'], fixHex],
@@ -110,6 +111,7 @@ const BASE_PROP_MAP = {
   bodyLineHeight: [['--col-text-line-height', '--chk-text-line-height', '--wb-text-line-height', '--mc-text-line-height'], trimVal],
   textLineHeight: [['--col-text-line-height', '--chk-text-line-height', '--wb-text-line-height', '--mc-text-line-height'], trimVal],
   bodyMargin: [['--col-text-margin'], fixSpacing],
+  textPadding: [['--col-text-padding'], fixSpacing],
   bodyPadding: [['--col-text-padding'], fixSpacing],
   bodyAlign: [['--col-text-justify'], trimVal],
   textJustify: [['--col-text-justify'], trimVal],

@@ -736,3 +736,13 @@ html body main .section .columns.feature-split[style*="--cta-margin:"] a.columns
     grid-template-columns: var(--col-grid-columns) !important;
   }
 }
+
+/* Text padding and heading color (all variants, only when set) */
+html body main .section .columns[style*="--col-text-padding:"]>div>div:not(.columns-img-col) {
+  padding: var(--col-text-padding) !important;
+}
+
+html body main .section .columns[style*="--col-heading-color:"] :is(h1, h2, h3, h4) {
+  color: var(--col-heading-color) !important;
+  -webkit-text-fill-color: var(--col-heading-color) !important;
+}
