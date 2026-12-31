@@ -1,14 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;800&display=swap');
 
 main > .section.media-text-container {
-  margin: 0;
-  padding: clamp(3rem, 10vw, 12rem) 0;
-  background:
-    radial-gradient(circle at 0 100%, rgb(33 110 150 / 80%), transparent 45%),
-    radial-gradient(circle at 45% 100%, rgb(35 20 75 / 80%), transparent 55%),
-    var(--mt-bg-color, #0e121b);
-  color: var(--mt-text-color, #fff);
-  font-family: Nunito, sans-serif;
+    margin: 0;
+    padding: clamp(3rem, 10vw, 3rem);
+    background: radial-gradient(circle at 0 100%, rgb(33 110 150 / 80%), transparent 28%), radial-gradient(circle at 32% 100%, rgb(35 20 75 / 61%), transparent 59%), var(--mt-bg-color, #09111d);
+    color: var(--mt-text-color, #fff);
+    font-family: Nunito, sans-serif;
 }
 
 main > .section.media-text-container > .media-text-wrapper {

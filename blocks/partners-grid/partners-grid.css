@@ -175,3 +175,14 @@ main .section.partners-section {
       padding: 0 24px 24px;
   }
 }
+html body main .section:has(.columns.partners) {
+  background:
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(124, 58, 237, 0.55) 0%,
+      rgba(99, 102, 241, 0.28) 25%,
+      rgba(10, 17, 29, 0) 60%
+    ),
+    var(--partners-bg, #0a111d) !important;
+}
+

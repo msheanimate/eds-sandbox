@@ -1,14 +1,6 @@
-const COLOR_KEYS = {
-  'accent-color': '--col-accent',
-  accent: '--col-accent',
-  'heading-color': '--col-heading',
-  heading: '--col-heading',
-  'text-color': '--col-text',
-  text: '--col-text',
-  'bg-color': '--col-bg',
-  background: '--col-bg',
-};
-
+/* =========================================================
+   1. Formatting & Mapping Helpers
+   ========================================================= */
 function fixHex(val) {
   if (!val) return '';
   const trimmed = val.trim();
@@ -26,6 +18,166 @@ function fixSpacing(val) {
     .join(' ');
 }
 
+function fixGridColumns(val) {
+  if (!val) return '';
+  const trimmed = val.trim();
+  return /^\d+$/.test(trimmed) ? `repeat(${trimmed}, 1fr)` : trimmed;
+}
+
+function fixBorder(val) {
+  if (!val) return '';
+  const trimmed = val.trim();
+  const hasStyle = /\b(solid|dashed|dotted|double|groove|ridge|inset|outset|none)\b/i.test(trimmed);
+  return hasStyle ? trimmed : `1px solid ${fixHex(trimmed)}`;
+}
+
+function fixVAlign(val) {
+  if (!val) return '';
+  const lower = val.trim().toLowerCase();
+  const map = { top: 'flex-start', center: 'center', middle: 'center', bottom: 'flex-end', stretch: 'stretch' };
+  return map[lower] || lower;
+}
+
+const trimVal = (v) => v.trim();
+
+function applyVarMap(section, block, map) {
+  Object.entries(map).forEach(([dataKey, [targets, formatter]]) => {
+    if (!section.dataset[dataKey]) return;
+    const formatted = formatter(section.dataset[dataKey]);
+    const cssVars = Array.isArray(targets) ? targets : [targets];
+    cssVars.forEach((cssVar) => {
+      section.style.setProperty(cssVar, formatted);
+      block.style.setProperty(cssVar, formatted);
+    });
+  });
+}
+
+/* =========================================================
+   2. Unified Property Map (All Props + Legacy Aliases)
+   ========================================================= */
+const BASE_PROP_MAP = {
+  // Background & Outer Section
+  background: [['--col-section-bg', '--col-bg', '--chk-bg', '--wb-bg', '--ptr-bg', '--mc-bg'], fixHex],
+  bgColor: [['--col-section-bg', '--col-bg'], fixHex],
+  sectionPadding: [['--col-section-padding', '--chk-section-padding', '--wb-section-padding', '--ptr-padding', '--mc-section-padding'], fixSpacing],
+  sectionMargin: [['--col-section-margin', '--chk-section-margin', '--wb-section-margin'], fixSpacing],
+
+  // Containers (Height, Width, Margin, Padding, Alignment)
+  containerWidth: [['--col-container-width', '--col-width', '--chk-width', '--wb-width', '--ptr-width', '--mc-width'], fixSpacing],
+  maxWidth: [['--col-container-width', '--col-width', '--chk-width', '--wb-width', '--ptr-width', '--mc-width'], fixSpacing],
+  colWidth: [['--col-container-width', '--col-width', '--chk-width', '--wb-width', '--ptr-width', '--mc-width'], fixSpacing],
+  containerHeight: [['--col-container-height'], fixSpacing],
+  minHeight: [['--col-container-height'], fixSpacing],
+  containerMargin: [['--col-container-margin'], fixSpacing],
+  containerPadding: [['--col-container-padding'], fixSpacing],
+  columnGap: [['--col-gap', '--chk-col-gap', '--mc-gap'], fixSpacing],
+  colGap: [['--col-gap', '--chk-col-gap', '--mc-gap'], fixSpacing],
+  verticalAlign: [['--col-valign'], fixVAlign],
+  cellValign: [['--col-valign'], fixVAlign],
+
+  // Heading Text (Margin, Padding, Size, Color, Weight, Line-Height, Align)
+  headingColor: [['--col-heading-color', '--col-heading', '--wb-heading-color', '--ptr-heading-color', '--mc-heading-color'], fixHex],
+  titleColor: [['--col-heading-color', '--col-heading'], fixHex],
+  headingHighlightColor: [['--col-heading-accent-color', '--col-heading-accent', '--wb-heading-accent'], fixHex],
+  headingAccentColor: [['--col-heading-accent-color', '--col-heading-accent', '--wb-heading-accent'], fixHex],
+  accentColor: [['--col-accent', '--wb-accent-color'], fixHex],
+  headingSize: [['--col-heading-size', '--chk-title-size', '--wb-title-size', '--ptr-heading-size', '--mc-title-size'], fixSpacing],
+  titleSize: [['--col-heading-size', '--chk-title-size', '--wb-title-size', '--mc-title-size'], fixSpacing],
+  headingWeight: [['--col-heading-weight', '--ptr-heading-weight'], trimVal],
+  headingLineHeight: [['--col-heading-line-height', '--col-title-line-height', '--chk-title-line-height', '--wb-title-line-height', '--mc-title-line-height'], trimVal],
+  titleLineHeight: [['--col-title-line-height'], trimVal],
+  headingMargin: [['--col-heading-margin'], fixSpacing],
+  headingPadding: [['--col-heading-padding'], fixSpacing],
+  headingAlign: [['--col-heading-justify'], trimVal],
+  headingJustify: [['--col-heading-justify'], trimVal],
+
+  // Subhead Text (Margin, Padding, Size, Color, Weight, Line-Height, Align)
+  subheadColor: [['--col-subhead-color', '--ptr-subhead-color'], fixHex],
+  subheadSize: [['--col-subhead-size', '--ptr-subhead-size'], fixSpacing],
+  subheadWeight: [['--col-subhead-weight', '--ptr-subhead-weight'], trimVal],
+  subheadLineHeight: [['--col-subhead-line-height'], trimVal],
+  subheadMargin: [['--col-subhead-margin'], fixSpacing],
+  subheadPadding: [['--col-subhead-padding'], fixSpacing],
+  subheadAlign: [['--col-subhead-justify'], trimVal],
+
+  // Body Text (Margin, Padding, Size, Color, Weight, Line-Height, Align)
+  bodyColor: [['--col-text-color', '--col-text', '--wb-text-color', '--ptr-text-color', '--mc-text-color'], fixHex],
+  textColor: [['--col-text-color', '--col-text', '--wb-text-color', '--ptr-text-color', '--mc-text-color'], fixHex],
+  bodySize: [['--col-text-size', '--chk-text-size', '--wb-text-size', '--ptr-text-size', '--mc-text-size'], fixSpacing],
+  textSize: [['--col-text-size', '--chk-text-size', '--wb-text-size', '--ptr-text-size', '--mc-text-size'], fixSpacing],
+  bodyWeight: [['--col-text-weight'], trimVal],
+  textWeight: [['--col-text-weight'], trimVal],
+  bodyLineHeight: [['--col-text-line-height', '--chk-text-line-height', '--wb-text-line-height', '--mc-text-line-height'], trimVal],
+  textLineHeight: [['--col-text-line-height', '--chk-text-line-height', '--wb-text-line-height', '--mc-text-line-height'], trimVal],
+  bodyMargin: [['--col-text-margin'], fixSpacing],
+  bodyPadding: [['--col-text-padding'], fixSpacing],
+  bodyAlign: [['--col-text-justify'], trimVal],
+  textJustify: [['--col-text-justify'], trimVal],
+
+  // Grid Container (grid-template-columns, Margin, Padding, Width, Gaps)
+  gridColumns: [['--col-grid-columns', '--ptr-grid-cols'], fixGridColumns],
+  gridTemplateColumns: [['--col-grid-columns'], fixGridColumns],
+  gridWidth: [['--col-grid-width'], fixSpacing],
+  gridMargin: [['--col-grid-margin'], fixSpacing],
+  gridPadding: [['--col-grid-padding'], fixSpacing],
+  gridColumnGap: [['--col-grid-col-gap', '--chk-grid-col-gap'], fixSpacing],
+  gridColGap: [['--col-grid-col-gap', '--chk-grid-col-gap'], fixSpacing],
+  itemColumnGap: [['--col-grid-col-gap', '--chk-grid-col-gap'], fixSpacing],
+  gridRowGap: [['--col-grid-row-gap', '--chk-grid-row-gap'], fixSpacing],
+  gridRowWidth: [['--col-grid-row-gap', '--chk-grid-row-gap'], fixSpacing],
+  itemRowGap: [['--col-grid-row-gap', '--chk-grid-row-gap'], fixSpacing],
+  gridAlign: [['--col-grid-justify', '--chk-grid-justify'], trimVal],
+  gridJustify: [['--col-grid-justify', '--chk-grid-justify'], trimVal],
+
+  // Individual Cells (Dimensions, Spacing & Card Styling)
+  cellWidth: [['--col-cell-width'], fixSpacing],
+  cellHeight: [['--col-cell-height'], fixSpacing],
+  cellMargin: [['--col-cell-margin'], fixSpacing],
+  cellPadding: [['--col-cell-padding'], fixSpacing],
+  cellBg: [['--col-cell-bg'], fixHex],
+  cellBorder: [['--col-cell-border'], fixBorder],
+  cellRadius: [['--col-cell-radius'], fixSpacing],
+
+  // Checklist Items & Checkmarks
+  checkmarkColor: [['--chk-bullet-color'], fixHex],
+  checklistColor: [['--chk-bullet-color'], fixHex],
+  checkListColor: [['--chk-bullet-color'], fixHex],
+  itemColor: [['--chk-list-color'], fixHex],
+  listTextColor: [['--chk-list-color'], fixHex],
+  itemSize: [['--chk-list-size', '--wb-item-size'], fixSpacing],
+  listTextSize: [['--chk-list-size'], fixSpacing],
+  itemLineHeight: [['--chk-list-line-height', '--wb-item-line-height'], trimVal],
+  listLineHeight: [['--chk-list-line-height'], trimVal],
+
+  // Images, Buttons & Dividers
+  imageRadius: [['--col-image-radius'], fixSpacing],
+  imageWidth: [['--col-image-width'], fixSpacing],
+  buttonBg: [['--col-cta-bg', '--mc-btn-bg'], fixHex],
+  ctaBg: [['--col-cta-bg', '--mc-btn-bg'], fixHex],
+  buttonColor: [['--col-cta-color', '--mc-cta-color'], fixHex],
+  ctaColor: [['--col-cta-color', '--mc-cta-color'], fixHex],
+  buttonSize: [['--col-cta-size', '--mc-cta-size'], fixSpacing],
+  ctaSize: [['--col-cta-size', '--mc-cta-size'], fixSpacing],
+  buttonPadding: [['--col-cta-padding', '--mc-cta-padding'], fixSpacing],
+  ctaPadding: [['--col-cta-padding', '--mc-cta-padding'], fixSpacing],
+  buttonRadius: [['--col-cta-radius', '--mc-cta-radius'], fixSpacing],
+  ctaRadius: [['--col-cta-radius', '--mc-cta-radius'], fixSpacing],
+  buttonMargin: [['--cta-margin', '--mc-cta-margin'], fixSpacing],
+  ctaMargin: [['--cta-margin', '--mc-cta-margin'], fixSpacing],
+  dividerColor: [['--wb-divider-color', '--section-divider-color'], fixHex],
+};
+
+/* =========================================================
+   3. Metadata Extraction & Base Application
+   ========================================================= */
+const EXTRA_VARIANT_KEYS = new Set([
+  'checkmarkStyle', 'bulletType',
+  'eyebrowColor', 'eyebrowSize', 'eyebrowWeight',
+  'logoMaxWidth', 'logoMaxHeight', 'logoGap', 'logoCols',
+  'cardBg', 'cardBorderColor', 'cardRadius', 'cardPadding',
+  'btnBg', 'btnBorder', 'imageFit', 'imageGap',
+]);
+
 function extractMergedSectionMetadata(block) {
   const section = block.closest('.section, .columns-container');
   let insideMetadata = false;
@@ -40,23 +192,21 @@ function extractMergedSectionMetadata(block) {
       return;
     }
 
+    const rawVal = cells[1]?.textContent.trim().replace(/;+$/, '');
+    const camelKey = firstText.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+
     if (insideMetadata) {
-      const val = cells[1]?.textContent.trim();
-      if (section && firstText && val) {
-        const camelKey = firstText.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
-        section.dataset[camelKey] = val;
+      if (section && firstText && rawVal) {
+        section.dataset[camelKey] = rawVal;
       }
       row.remove();
       return;
     }
 
-    const cssVar = COLOR_KEYS[firstText];
-    if (cssVar) {
-      const val = cells[1]?.textContent.trim().replace(/;+$/, '');
-      if (val) {
-        block.style.setProperty(cssVar, val);
-        if (section) section.style.setProperty(cssVar, val);
-      }
+    // <-- Replace your old `if (firstText && rawVal && section)` block with these 5 lines:
+    const isKnownProp = Object.hasOwn(BASE_PROP_MAP, camelKey) || EXTRA_VARIANT_KEYS.has(camelKey);
+    if (cells.length >= 2 && isKnownProp && rawVal && section) {
+      section.dataset[camelKey] = rawVal;
       row.remove();
     }
   });
@@ -65,83 +215,25 @@ function extractMergedSectionMetadata(block) {
 function applySectionMetadataVars(block) {
   const section = block.closest('.section, .columns-container');
   if (!section) return;
-
-  const map = {
-    background: [['--col-section-bg', '--col-bg'], fixHex],
-    accentColor: [['--col-accent'], fixHex],
-    headingColor: [['--col-heading-color', '--col-heading'], fixHex],
-    headingAccentColor: [['--col-heading-accent-color', '--col-heading-accent'], fixHex],
-    titleColor: [['--col-heading-color', '--col-heading'], fixHex],
-    titleSize: [['--col-title-size'], fixSpacing],
-    titleLineHeight: [['--col-title-line-height'], (v) => v.trim()],
-    textColor: [['--col-text-color', '--col-text'], fixHex],
-    textSize: [['--col-text-size'], fixSpacing],
-    textLineHeight: [['--col-text-line-height'], (v) => v.trim()],
-    imageRadius: [['--col-image-radius'], fixSpacing],
-    imageWidth: [['--col-image-width'], fixSpacing],
-    colWidth: [['--col-width'], fixSpacing],
-    colGap: [['--col-gap'], fixSpacing],
-    sectionPadding: [['--col-section-padding'], fixSpacing],
-    sectionMargin: [['--col-section-margin'], fixSpacing],
-    ctaBg: [['--col-cta-bg'], fixHex],
-    ctaColor: [['--col-cta-color'], fixHex],
-    ctaSize: [['--col-cta-size'], fixSpacing],
-    ctaPadding: [['--col-cta-padding'], fixSpacing],
-    ctaRadius: [['--col-cta-radius'], fixSpacing],
-    ctaMargin: [['--cta-margin'], fixSpacing],
-    dividerColor: [['--wb-divider-color', '--section-divider-color'], fixHex],
-  };
-
-  Object.entries(map).forEach(([dataKey, [cssVars, formatter]]) => {
-    if (section.dataset[dataKey]) {
-      const formatted = formatter(section.dataset[dataKey]);
-      cssVars.forEach((cssVar) => {
-        section.style.setProperty(cssVar, formatted);
-        block.style.setProperty(cssVar, formatted);
-      });
-    }
-  });
+  applyVarMap(section, block, BASE_PROP_MAP);
 }
-
+/* =========================================================
+4. Variant Initializers
+========================================================= */
 function applyChecklistMetadata(block) {
-  if (!block.classList.contains('checklist')) return;
+  if (!block.classList.contains('checklist') && !block.classList.contains('checkboxes')) return;
   const section = block.closest('.section, .columns-container');
   if (!section) return;
-
-  const checklistMap = {
-    background: ['--col-bg', fixHex],
-    accentColor: ['--col-accent', fixHex],
-    headingColor: ['--col-heading', fixHex],
-    headingAccentColor: ['--col-heading-accent', fixHex],
-    titleSize: ['--chk-title-size', fixSpacing],
-    titleLineHeight: ['--chk-title-line-height', (v) => v.trim()],
-    textColor: ['--col-text', fixHex],
-    textSize: ['--chk-text-size', fixSpacing],
-    textLineHeight: ['--chk-text-line-height', (v) => v.trim()],
-    listTextColor: ['--chk-list-color', fixHex],
-    listTextSize: ['--chk-list-size', fixSpacing],
-    listLineHeight: ['--chk-list-line-height', (v) => v.trim()],
-    colWidth: ['--chk-width', fixSpacing],
-    colGap: ['--chk-col-gap', fixSpacing],
-    gridColGap: ['--chk-grid-col-gap', fixSpacing],
-    gridRowGap: ['--chk-grid-row-gap', fixSpacing],
-    sectionPadding: ['--chk-section-padding', fixSpacing],
-    sectionMargin: ['--chk-section-margin', fixSpacing],
-  };
-
-  Object.entries(checklistMap).forEach(([key, [cssVar, formatter]]) => {
-    if (section.dataset[key]) {
-      const formatted = formatter(section.dataset[key]);
-      section.style.setProperty(cssVar, formatted);
-      block.style.setProperty(cssVar, formatted);
-    }
-  });
-
-  if (section.dataset.bulletType) {
-    const rawType = section.dataset.bulletType.trim();
+  const markerRaw = section.dataset.checkmarkStyle || section.dataset.bulletType;
+  if (markerRaw) {
+    const rawType = markerRaw.trim();
     const lower = rawType.toLowerCase();
-    const presets = { check: 'check', arrow: '→', bullet: '•', x: '✕' };
-
+    const presets = {
+      check: 'check',
+      arrow: '→',
+      bullet: '•',
+      x: '✕',
+    };
     if (lower === 'check') {
       block.dataset.markerMode = 'check';
     } else {
@@ -151,37 +243,8 @@ function applyChecklistMetadata(block) {
     }
   }
 }
-
 function initWhyBounteousVars(block) {
   if (!block.classList.contains('why-bounteous')) return;
-  const section = block.closest('.section, .columns-container');
-  if (!section) return;
-
-  const wbMap = {
-    background: ['--wb-bg', fixHex],
-    headingColor: ['--wb-heading-color', fixHex],
-    headingAccentColor: ['--wb-heading-accent', fixHex],
-    titleSize: ['--wb-title-size', fixSpacing],
-    titleLineHeight: ['--wb-title-line-height', (v) => v.trim()],
-    textColor: ['--wb-text-color', fixHex],
-    textSize: ['--wb-text-size', fixSpacing],
-    textLineHeight: ['--wb-text-line-height', (v) => v.trim()],
-    itemTextSize: ['--wb-item-size', fixSpacing],
-    itemLineHeight: ['--wb-item-line-height', (v) => v.trim()],
-    accentColor: ['--wb-accent-color', fixHex],
-    colWidth: ['--wb-width', fixSpacing],
-    sectionPadding: ['--wb-section-padding', fixSpacing],
-    sectionMargin: ['--wb-section-margin', fixSpacing],
-  };
-
-  Object.entries(wbMap).forEach(([key, [cssVar, formatter]]) => {
-    if (section.dataset[key]) {
-      const formatted = formatter(section.dataset[key]);
-      section.style.setProperty(cssVar, formatted);
-      block.style.setProperty(cssVar, formatted);
-    }
-  });
-
   const heading = block.querySelector('h1, h2, h3');
   if (heading && !heading.querySelector('strong, .wb-accent')) {
     const words = heading.textContent.trim().split(/\s+/);
@@ -195,34 +258,15 @@ function initPartnersColumns(block) {
   if (!block.classList.contains('partners')) return;
   const section = block.closest('.section, .columns-container');
   if (!section) return;
-
   const pMap = {
-    background: ['--ptr-bg', fixHex],
     eyebrowColor: ['--ptr-eyebrow-color', fixHex],
-    headingColor: ['--ptr-heading-color', fixHex],
-    subheadColor: ['--ptr-subhead-color', fixHex],
-    eyebrowSize: ['--ptr-eyebrow-size', fixSpacing], eyebrowWeight: ['--ptr-eyebrow-weight', (v) => v.trim()], eyebrowWeight: ['--ptr-eyebrow-weight', (v) => v.trim()], eyebrowWeight: ['--ptr-eyebrow-weight', (v) => v.trim()],
-    headingSize: ['--ptr-heading-size', fixSpacing],
-    headingWeight: ['--ptr-heading-weight', (v) => v.trim()],
-    subheadSize: ['--ptr-subhead-size', fixSpacing],
-    subheadWeight: ['--ptr-subhead-weight', (v) => v.trim()],
-    textSize: ['--ptr-text-size', fixSpacing],
-    textColor: ['--ptr-text-color', fixHex],
+    eyebrowSize: ['--ptr-eyebrow-size', fixSpacing],
+    eyebrowWeight: ['--ptr-eyebrow-weight', trimVal],
     logoMaxWidth: ['--ptr-logo-w', fixSpacing],
     logoMaxHeight: ['--ptr-logo-h', fixSpacing],
     logoGap: ['--ptr-logo-gap', fixSpacing],
-    colWidth: ['--ptr-width', fixSpacing],
-    sectionPadding: ['--ptr-padding', fixSpacing],
   };
-
-  Object.entries(pMap).forEach(([key, [cssVar, formatter]]) => {
-    if (section.dataset[key]) {
-      const formatted = formatter(section.dataset[key]);
-      section.style.setProperty(cssVar, formatted);
-      block.style.setProperty(cssVar, formatted);
-    }
-  });
-
+  applyVarMap(section, block, pMap);
   if (block.dataset.partnersNormalized !== 'true') {
     block.dataset.partnersNormalized = 'true';
     const rows = [...block.children];
@@ -230,13 +274,11 @@ function initPartnersColumns(block) {
     textCol.className = 'partners-text-col';
     const logoCol = document.createElement('div');
     logoCol.className = 'partners-logo-col';
-
     rows.forEach((row) => {
       [...row.children].forEach((cell) => {
         const pics = [...cell.querySelectorAll('picture, img')].filter(
           (el) => !(el.tagName === 'IMG' && el.closest('picture')),
         );
-
         if (pics.length > 0 && !cell.textContent.trim()) {
           pics.forEach((pic) => logoCol.append(pic));
         } else {
@@ -245,7 +287,6 @@ function initPartnersColumns(block) {
             logoCol.append(pic);
             if (parentP && !parentP.textContent.trim()) parentP.remove();
           });
-
           [...cell.childNodes].forEach((node) => {
             if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) return;
             if (node.nodeType === Node.ELEMENT_NODE && !node.textContent.trim()) return;
@@ -254,73 +295,47 @@ function initPartnersColumns(block) {
         }
       });
     });
-
     const unifiedRow = document.createElement('div');
     unifiedRow.className = 'partners-unified-row';
     unifiedRow.append(textCol, logoCol);
     block.replaceChildren(unifiedRow);
   }
-
   const logoCol = block.querySelector('.partners-logo-col');
   if (logoCol) {
     const count = logoCol.querySelectorAll('picture, img').length;
-    let gridCols = count <= 1 ? 1 : count <= 4 ? 2 : 3;
+    let gridCols = 3;
+    if (count <= 1) {
+      gridCols = 1;
+    } else if (count <= 4) {
+      gridCols = 2;
+    }
     if (section.dataset.logoCols && /^\d+$/.test(section.dataset.logoCols.trim())) {
       gridCols = Number(section.dataset.logoCols.trim());
     }
     logoCol.style.setProperty('--ptr-grid-cols', String(gridCols));
   }
 }
-
 function initMediaCardColumns(block) {
   if (!block.classList.contains('media-card')) return;
   const section = block.closest('.section, .columns-container');
   if (!section) return;
-
   const map = {
-    background: ['--mc-bg', fixHex],
     cardBg: ['--mc-card-bg', fixHex],
     cardBorderColor: ['--mc-card-border', fixHex],
     cardRadius: ['--mc-radius', fixSpacing],
     cardPadding: ['--mc-card-padding', fixSpacing],
-    colWidth: ['--mc-width', fixSpacing],
-    colGap: ['--mc-gap', fixSpacing],
-    sectionPadding: ['--mc-section-padding', fixSpacing],
     eyebrowColor: ['--mc-eyebrow-color', fixHex],
     eyebrowSize: ['--mc-eyebrow-size', fixSpacing],
-    headingColor: ['--mc-heading-color', fixHex],
-    titleSize: ['--mc-title-size', fixSpacing],
-    titleLineHeight: ['--mc-title-line-height', (v) => v.trim()],
-    textColor: ['--mc-text-color', fixHex],
-    textSize: ['--mc-text-size', fixSpacing],
-    textLineHeight: ['--mc-text-line-height', (v) => v.trim()],
     btnBg: ['--mc-btn-bg', fixHex],
-    ctaBg: ['--mc-btn-bg', fixHex],
-    ctaColor: ['--mc-cta-color', fixHex],
-    ctaSize: ['--mc-cta-size', fixSpacing],
-    ctaPadding: ['--mc-cta-padding', fixSpacing],
-    ctaRadius: ['--mc-cta-radius', fixSpacing],
-    ctaMargin: ['--mc-cta-margin', fixSpacing],
-    imageFit: ['--mc-img-fit', (v) => v.trim()],
+    imageFit: ['--mc-img-fit', trimVal],
     imageGap: ['--mc-img-gap', fixSpacing],
   };
-
-  Object.entries(map).forEach(([key, [cssVar, formatter]]) => {
-    if (section.dataset[key]) {
-      const formatted = formatter(section.dataset[key]);
-      section.style.setProperty(cssVar, formatted);
-      block.style.setProperty(cssVar, formatted);
-    }
-  });
-
+  applyVarMap(section, block, map);
   if (section.dataset.btnBorder) {
-    const rawB = section.dataset.btnBorder.trim();
-    const hasStyle = /\b(solid|dashed|dotted|double|groove|ridge|inset|outset|none)\b/i.test(rawB);
-    const borderVal = hasStyle ? rawB : `1px solid ${fixHex(rawB)}`;
+    const borderVal = fixBorder(section.dataset.btnBorder);
     section.style.setProperty('--mc-btn-border', borderVal);
     block.style.setProperty('--mc-btn-border', borderVal);
   }
-
   const row = block.firstElementChild;
   if (!row) return;
   [...row.children].forEach((col) => {
@@ -331,20 +346,24 @@ function initMediaCardColumns(block) {
     }
   });
 }
-
+/* =========================================================
+5. Main Block Decorator & Card Edge Glow
+========================================================= */
 export default function decorate(block) {
+  const slug = window.location.pathname.replace(/^\/|\/$/g, '').split('/').pop() || 'home';
+  block.classList.add(`page-${slug}`);
+  block.classList.add
   extractMergedSectionMetadata(block);
   applySectionMetadataVars(block);
   applyChecklistMetadata(block);
   initWhyBounteousVars(block);
   initPartnersColumns(block);
   initMediaCardColumns(block);
-
   const cols = block.firstElementChild ? [...block.firstElementChild.children] : [];
   if (cols.length) {
     block.classList.add(`columns-${cols.length}-cols`);
-  }
 
+  }
   [...block.children].forEach((row) => {
     [...row.children].forEach((col) => {
       const pic = col.querySelector('picture');
@@ -359,17 +378,14 @@ export default function decorate(block) {
       });
     });
   });
-
-  if (block.classList.contains('checklist')) {
+  if (block.classList.contains('checklist') || block.classList.contains('checkboxes')) {
     const innerDiv = block.querySelector(':scope > div');
     if (innerDiv) innerDiv.classList.add('light-gray');
   }
 }
-
 function initOperationsCardGlow() {
   const cards = [...document.querySelectorAll('.columns.operations-card, .columns.platform-card')];
   if (!cards.length) return;
-
   const updateGlow = () => {
     const vh = window.innerHeight || 1;
     cards.forEach((card) => {
@@ -378,17 +394,14 @@ function initOperationsCardGlow() {
       const offset = Math.max(-1, Math.min(1, (center - vh / 2) / (vh / 2)));
       const intensity = Math.abs(offset) ** 1.4;
       const glowY = offset < 0 ? '0%' : '100%';
-
       card.style.setProperty('--edge-glow', intensity.toFixed(3));
       card.style.setProperty('--edge-glow-y', glowY);
     });
   };
-
   updateGlow();
   window.addEventListener('scroll', updateGlow, { passive: true });
   window.addEventListener('resize', updateGlow, { passive: true });
 }
-
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initOperationsCardGlow);
 } else {

@@ -9,7 +9,7 @@ const FIELDS = [
 const SETTINGS = [
   'eyebrowColor', 'eyebrowSize', 'eyebrowWeight', 'headerColor', 'headerSize',
   'headerWeight', 'headerAccentColor', 'headerAccentWeight', 'buttonBg',
-  'buttonFontSize', 'buttonFontColor',
+  'buttonFontSize', 'buttonFontColor',"background"
 ];
 
 function applySettings(block) {
@@ -80,3 +80,4 @@ export default function decorate(block) {
   inner.append(form, text);
   block.replaceChildren(...(picture ? [picture] : []), inner);
 }
+

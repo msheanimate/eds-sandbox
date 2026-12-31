@@ -3,9 +3,13 @@
 main > .section.spotlight-container {
   margin: 0;
   padding: 0rem 0;
-  background: var(--sp-bg-color, #0e121b);
+  background: var(--sp-bg-color, #0a111d);
   color: var(--sp-text-color, #fff);
   font-family: Nunito, sans-serif;
+}
+.spotlight-text {
+    padding: 0px 6em 0px 0px;
+    margin-left: 2em;
 }
 
 .spotlight > div {
@@ -19,6 +23,7 @@ main > .section.spotlight-container {
         grid-template-columns: 3fr 2fr;
         gap: 6rem;
         background: #0a111d;
+        padding: 0em 0 2em 4px;
     }
 }
 

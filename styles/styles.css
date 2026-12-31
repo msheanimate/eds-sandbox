@@ -2,7 +2,7 @@
  * Copyright 2020 Adobe. All rights reserved.
  * This file is licensed to you under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License. You may obtain a copy
- * of the License at http://www.apache.org/licenses/LICENSE-2.0
+ * of the License at http://apache.org
  *
  * Unless required by applicable law or agreed to in writing, software distributed under
  * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
@@ -10,6 +10,9 @@
  * governing permissions and limitations under the License.
  */
 
+/* =========================================================
+   1. Root Tokens & Base
+   ========================================================= */
 :root {
   /* Colors */
   --background-color: #0b0e18;
@@ -24,16 +27,13 @@
   --brand-gradient: linear-gradient(90deg, #3ab4ff 0%, #6366f1 55%, #8b5cf6 100%);
 
   /* Typography */
-  --body-font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --heading-font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --body-font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --heading-font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --body-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --heading-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Sizes */
   --body-font-size-m: 16px;
   --body-font-size-s: 14px;
   --body-font-size-xs: 12px;
-
   --heading-font-size-xxl: clamp(2.25rem, 4.5vw, 3.75rem);
   --heading-font-size-xl: clamp(1.85rem, 3.2vw, 2.75rem);
   --heading-font-size-l: 1.5rem;
@@ -45,339 +45,32 @@
   --nav-height: 72px;
 }
 
+html {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body {
+  display: none;
   margin: 0;
-  background-color: var(--background-color);
+  background-color: #0a111d;
   color: var(--text-color);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-    max-width: 100%;
+  max-width: 100%;
   overflow-x: clip;
-}
-
-/* Headings */
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--heading-font-family);
-  color: var(--heading-color);
-  font-weight: 500;
-  line-height: 1.22;
-  letter-spacing: -0.015em;
-  margin-top: 0;
-  margin-bottom: 0.5em;
-}
-
-h1 { font-size: var(--heading-font-size-xxl); font-weight: 600; }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); font-weight: 600; }
-h4 { font-size: var(--heading-font-size-m); font-weight: 600; }
-
-/* Gradient accent on bolded words inside headings (e.g. **Enterprise AI solutions**) */
-h1 strong,
-h2 strong,
-h3 strong {
-  font-weight: 600;
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-p {
-  margin-top: 0;
-  margin-bottom: 1.25em;
-  color: var(--text-muted);
-}
-
-/* Links & Global Pill Buttons */
-a:any-link {
-  color: var(--accent-blue);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-a:hover {
-  color: #ffffff;
-}
-
-a.button:any-link,
-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 14px 36px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #3ab4ff 0%, #7d5df6 100%);
-  color: #ffffff;
-  font-family: var(--body-font-family);
-  font-size: 0.9375rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  line-height: 1.2;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 20px rgba(96, 108, 245, 0.22);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
-}
-
-nav#nav {
-    min-width: 100%;
-}
-
-a.button:hover,
-button:hover {
-  transform: translateY(-2px);
-  filter: brightness(1.07);
-  box-shadow: 0 8px 28px rgba(125, 93, 246, 0.42);
-  color: #ffffff;
-}
-
-/* Section Layout & Metadata Helpers */
-main .section {
-  padding: 0px 24px;
-}
-
-main .section > div {
-  max-width: 1240px;
-  margin: 0 auto;
-}
-
-/* Section Metadata: style | dark */
-main .section.dark {
-  background-color: #0b0e18;
-  color: #ffffff;
-}
-
-/* Section Metadata: style | center */
-main .section.center .default-content-wrapper {
-  text-align: center;
-}
-
-main .section.center .default-content-wrapper > * {
-  margin-left: auto;
-  margin-right: auto;
-}
-
-/* Eyebrow styling for short uppercase paragraphs above H2s */
-main .section.center .default-content-wrapper > p:first-child {
-  font-family: var(--heading-font-family);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
-
-body {
-  display: none;
-  margin: 0;
-  background-color: var(--background-color);
-  color: var(--text-color);
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-m);
-  line-height: 1.6;
 }
 
 body.appear {
   display: block;
 }
 
-header {
-  height: var(--nav-height);
-}
-
-header .header,
-footer .footer {
-  visibility: hidden;
-}
-
-header .header[data-block-status="loaded"],
-footer .footer[data-block-status="loaded"] {
-  visibility: visible;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
-  font-family: var(--heading-font-family);
-  font-weight: 600;
-  line-height: 1.25;
-  scroll-margin: 40px;
-}
-
-h1 { font-size: var(--heading-font-size-xxl); }
-h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
-
-p,
-dl,
-ol,
-ul,
-pre,
-blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
-}
-
-code,
-pre {
-  font-size: var(--body-font-size-s);
-}
-
-pre {
-  padding: 16px;
-  border-radius: 8px;
-  background-color: var(--light-color);
-  overflow-x: auto;
-  white-space: pre;
-}
-
-main > div {
-  margin: 40px 16px;
-}
-
-input,
-textarea,
-select,
-button {
-  font: inherit;
-}
-
-/* links */
-a:any-link {
-  color: var(--link-color);
-  text-decoration: none;
-  overflow-wrap: break-word;
-}
-
-a:hover {
-  color: var(--link-hover-color);
-  text-decoration: underline;
-}
-
-/* buttons */
-p.button-wrapper {
-  margin: 12px 0;
-}
-
-a.button:any-link,
-button.button {
-  box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 100%;
-  margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
-  font: inherit;
-  font-weight: 500;
-  line-height: 1.25;
-  text-decoration: none;
-  cursor: pointer;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-a.button[aria-disabled="true"],
-button.button:disabled {
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-a.button.primary,
-button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
-}
-
-a.button.primary:hover,
-a.button.primary:focus-visible,
-button.button.primary:hover,
-button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
-}
-
-a.button.primary[aria-disabled="true"],
-a.button.primary[aria-disabled="true"]:hover,
-a.button.primary[aria-disabled="true"]:focus-visible,
-button.button.primary:disabled,
-button.button.primary:disabled:hover,
-button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-a.button.secondary,
-button.button.secondary {
-  border-color: var(--text-color);
-  background-color: transparent;
-  color: var(--text-color);
-}
-
-a.button.secondary:hover,
-a.button.secondary:focus-visible,
-button.button.secondary:hover,
-button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-a.button.secondary[aria-disabled="true"],
-a.button.secondary[aria-disabled="true"]:hover,
-a.button.secondary[aria-disabled="true"]:focus-visible,
-button.button.secondary:disabled,
-button.button.secondary:disabled:hover,
-button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
-}
-
-/* high-impact call-to-action */
-a.button.accent,
-button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
-}
-
-a.button.accent:hover,
-a.button.accent:focus-visible,
-button.button.accent:hover,
-button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
-}
-
-a.button.accent[aria-disabled="true"],
-a.button.accent[aria-disabled="true"]:hover,
-a.button.accent[aria-disabled="true"]:focus-visible,
-button.button.accent:disabled,
-button.button.accent:disabled:hover,
-button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+html body,
+html body main,
+html body main :is(h1, h2, h3, h4, h5, h6, p, a, li, span, button) {
+  font-family: var(--body-font-family) !important;
 }
 
 main img {
@@ -397,28 +90,377 @@ main img {
   width: 100%;
 }
 
-/* sections */
-main > .section {
-  margin: 0px 0;
+/* =========================================================
+   2. Typography & Links
+   ========================================================= */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--heading-font-family);
+  color: var(--heading-color);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  margin-top: 0.8em;
+  margin-bottom: 0.25em;
+  scroll-margin: 40px;
 }
 
-main > .section > div {
-  max-width: 1920px;
-  margin: 3em 0 0 0;
+h1 {
+  font-size: var(--heading-font-size-xxl);
+}
+
+h2 {
+  font-size: var(--heading-font-size-xl);
+}
+
+h3 {
+  font-size: var(--heading-font-size-l);
+}
+
+h4 {
+  font-size: var(--heading-font-size-m);
+}
+
+h5 {
+  font-size: var(--heading-font-size-s);
+}
+
+h6 {
+  font-size: var(--heading-font-size-xs);
+}
+
+/* Gradient accent on bolded words inside headings */
+h1 strong,
+h2 strong,
+h3 strong {
+  font-weight: 600;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+p,
+dl,
+ol,
+ul,
+pre,
+blockquote {
+  margin-top: 0.8em;
+  margin-bottom: 0.25em;
+}
+
+p {
+  color: var(--text-muted);
+}
+
+code,
+pre {
+  font-size: var(--body-font-size-s);
+}
+
+pre {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--light-color);
+  overflow-x: auto;
+  white-space: pre;
+}
+
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+a:any-link {
+  color: var(--link-color, var(--accent-blue));
+  text-decoration: none;
+  overflow-wrap: break-word;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--link-hover-color, #ffffff);
+  text-decoration: underline;
+}
+
+/* =========================================================
+   3. Buttons
+   ========================================================= */
+p.button-wrapper {
+  margin: 12px 0;
+}
+
+a.button:any-link,
+button,
+button.button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  margin: 0;
+  padding: 14px 36px;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #3ab4ff 0%, #7d5df6 100%);
+  color: #ffffff;
+  font-family: var(--body-font-family);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+a.button:hover,
+button:hover,
+button.button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.07);
+  box-shadow: 0 8px 28px rgba(125, 93, 246, 0.42);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+a.button[aria-disabled="true"],
+button:disabled,
+button.button:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+a.button.primary,
+button.button.primary {
+  border-color: var(--text-color);
+  background: var(--text-color);
+  color: var(--background-color);
+}
+
+a.button.primary:hover,
+a.button.primary:focus-visible,
+button.button.primary:hover,
+button.button.primary:focus-visible {
+  border-color: var(--dark-color);
+  background: var(--dark-color);
+  color: var(--light-color);
+}
+
+a.button.secondary,
+button.button.secondary {
+  border-color: var(--text-color);
+  background: transparent;
+  color: var(--text-color);
+}
+
+a.button.secondary:hover,
+a.button.secondary:focus-visible,
+button.button.secondary:hover,
+button.button.secondary:focus-visible {
+  border-color: var(--dark-color);
+  background: var(--light-color);
+  color: var(--dark-color);
+}
+
+a.button.accent,
+button.button.accent {
+  border-color: var(--link-color);
+  background: var(--link-color);
+  color: var(--background-color);
+}
+
+a.button.accent:hover,
+a.button.accent:focus-visible,
+button.button.accent:hover,
+button.button.accent:focus-visible {
+  border-color: var(--link-hover-color);
+  background: var(--link-hover-color);
+}
+
+/* =========================================================
+   4. Header & Navigation (Smart Sticky)
+   ========================================================= */
+header,
+header .header {
+  visibility: visible !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: var(--nav-height);
+  z-index: 1000 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-bottom: 1px solid transparent;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    backdrop-filter 0.28s ease !important;
+}
+
+header .nav-wrapper {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 32px !important;
+  margin: 0 auto !important;
+  z-index: 1000 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-sizing: border-box;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    backdrop-filter 0.28s ease !important;
+}
+
+header nav#nav {
+  max-width: 1360px !important;
+  width: 100% !important;
+  min-width: 0;
+  margin: 0 auto !important;
+  padding: 12px 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-sizing: border-box;
+}
+
+header nav#nav .nav-sections {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+header nav#nav .nav-tools {
+  flex: 0 0 auto !important;
+}
+
+header.is-scrolled,
+header .nav-wrapper.is-scrolled {
+  background-color: rgba(11, 13, 23, 0.94) !important;
+  backdrop-filter: blur(14px) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+header.is-hidden,
+header .nav-wrapper.is-hidden {
+  transform: translateY(-100%) !important;
+}
+
+header .skip-to-main {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+header .skip-to-main:focus {
+  position: fixed !important;
+  top: 12px !important;
+  left: 12px !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 10px 18px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  z-index: 2000 !important;
+  background: #6366f1 !important;
+  color: #ffffff !important;
+  border-radius: 999px !important;
+}
+
+/* =========================================================
+   5. Footer & Sections
+   ========================================================= */
+footer .footer {
+  visibility: hidden;
+}
+
+footer .footer[data-block-status="loaded"] {
+  visibility: visible;
+}
+
+.footer-columns {
+  display: none;
+}
+
+main {
+  background-color: #0a111d !important;
+}
+
+main>div {
+  margin: 40px 16px;
+}
+
+main>.section {
+  margin: 0;
   padding: 0 24px;
 }
 
-main > .section:first-of-type {
+main>.section:first-of-type {
   margin-top: 0;
 }
 
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 0px;
+main>.section>div {
+  max-width: 1920px;
+  margin: 3em 0 0;
+  padding: 0 24px;
+}
+
+@media (width >=900px) {
+  main>.section>div {
+    padding: 0;
+    margin: auto;
   }
 }
 
-/* section metadata */
+/* Section Metadata Typography & Style Helpers */
+main .section h1,
+main .section h2 {
+  font-size: var(--heading-size, 2.5rem);
+  font-weight: var(--heading-weight, 300);
+}
+
+main .section .subhead,
+main .section p.subhead {
+  color: var(--subhead-color, #111827);
+  font-size: var(--subhead-size, 1.125rem);
+  font-weight: var(--subhead-weight, 400);
+}
+
+main .section.dark {
+  background-color: #0b0e18;
+  color: #ffffff;
+}
+
 main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
@@ -426,120 +468,212 @@ main .section.highlight {
   padding: 40px 0;
 }
 
-body.loader::before,
-body.loader::after {
-  content: '';
-  position: fixed;
-  z-index: 100;
-  pointer-events: none;
-}
-
-body.loader::before {
-  inset: 0;
-  background: var(--background-color);
-  animation: loader-timeout 0s 5s forwards;
-}
-
-body.loader::after {
-  top: calc(50% - 24px);
-  left: calc(50% - 24px);
-  box-sizing: border-box;
-  width: 48px;
-  height: 48px;
-  border: 5px solid var(--light-color);
-  border-top-color: var(--link-color);
-  border-radius: 50%;
-  animation: loader-spin 0.8s linear infinite, loader-timeout 0s 5s forwards;
-}
-/* =========================================================
-   Bounteous Arc Centered Radial-Glow CTA Section
-   ========================================================= */
-main .section.arc-cta-banner {
-  position: relative;
-  width: 100%;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 3.5rem 1.5rem 2rem;
-  background-color: #0d0e1a;
-  background-image: radial-gradient(
-    ellipse 58% 68% at 50% 50%,
-    rgba(68, 36, 134, 0.72) 0%,
-    rgba(35, 22, 74, 0.45) 48%,
-    rgba(13, 14, 26, 0.98) 82%,
-    #0d0e1a 100%
-  );
+main .section.center .default-content-wrapper {
   text-align: center;
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-main .section.arc-cta-banner .default-content-wrapper {
-  max-width: 780px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+main .section.center .default-content-wrapper>* {
+  margin-left: auto;
+  margin-right: auto;
 }
 
-/* "Explore what's possible with" */
-main .section.arc-cta-banner p:first-of-type {
-  margin: 0 0 0.35rem;
-  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: #f1f5f9;
+main .section.center .default-content-wrapper>p:first-child {
+  font-family: var(--heading-font-family);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 16px;
 }
 
-/* "Bounteous Arc™" */
-main .section.arc-cta-banner h2 {
-  margin: 0 0 2.25rem;
-  font-size: clamp(2rem, 3.6vw, 2.75rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  background: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
-}
-
-/* "Schedule a demo" frosted-violet pill button */
-main .section.arc-cta-banner p.button-wrapper {
-  margin: 0;
-}
-
-main .section.arc-cta-banner a.button:any-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.85rem;
-  border-radius: 9999px;
-  background: rgba(88, 76, 142, 0.55);
-  border: 1px solid rgba(186, 174, 245, 0.25);
-  box-shadow: 0 8px 24px rgba(10, 8, 24, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  color: #ffffff !important;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: none !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-main .section.arc-cta-banner a.button:hover {
-  background: rgba(108, 94, 172, 0.75);
-  border-color: rgba(142, 231, 255, 0.55);
-  transform: translateY(-1px);
-}
-
-main .section.arc-cta-banner a.button:focus-visible {
-  outline: 2px solid #8ee7ff;
-  outline-offset: 3px;
-}
 /* =========================================================
-   Bounteous Arc Centered Radial-Glow CTA Section (.arc-cta-banner)
-   ========================================================= */
+6. Hero & Hero Gallery
+========================================================= */
+main>.section:first-child,
+main .hero-container,
+main .hero {
+  background-color: #0a111d !important;
+}
+
+main>.section:first-child {
+  position: relative;
+}
+
+main>.section:first-child::after,
+main .hero::after,
+main .hero-gallery::after {
+  content: none !important;
+}
+
+main .hero>div,
+main>.section:first-child .default-content-wrapper {
+  position: relative;
+  z-index: 2;
+}
+
+main .hero-gallery .hg-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+main .hero-gallery .hg-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0b0d17 29%, #0b0d17 12%, rgba(11, 13, 23, 0.55) 38%, rgba(11, 13, 23, 0) 52%);
+  height: auto;
+}
+
+main .hero-gallery .hg-inner {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 1.5rem 4rem;
+}
+
+main .hero-gallery .hg-title {
+  font-size: clamp(2rem, 6vw, var(--hg-title-size, 52px));
+}
+
+main .hero-gallery-wrapper+.default-content-wrapper {
+  position: relative;
+  z-index: 3;
+  margin-top: 16px !important;
+  padding-top: 16px !important;
+  padding-bottom: 24px !important;
+  background: transparent !important;
+}
+
+main .hero-gallery .hg-bottom-tabs,
+main .hero-gallery [class*="tab"],
+main .hero-gallery [class*="dot"] {
+  transform: translateY(-28px);
+}
+
+@media (width >=600px) {
+  .hero-gallery .hg-inner {
+    padding: 2.5rem 3.5rem 5rem 2rem;
+  }
+}
+
+@media (width >=768px) {
+  .hero-gallery .hg-content {
+    max-width: 65%;
+  }
+}
+
+@media (width >=900px) {
+  .hero-gallery .hg-inner {
+    padding: 4rem 5rem 6.5rem 4rem;
+  }
+
+  .hero-gallery .hg-content {
+    max-width: 55%;
+  }
+}
+
+@media (width >=1200px) {
+  .hero-gallery .hg-inner {
+    max-width: 1240px;
+    margin: 0 auto;
+  }
+}
+
+/* Intelligent Product Engineering Page Hero Override */
+body.intelligent-product-engineering,
+body.intelligent-product-engineering header,
+body.intelligent-product-engineering header .nav-wrapper,
+body.intelligent-product-engineering main,
+body.intelligent-product-engineering main>.section:first-child,
+body.intelligent-product-engineering main .hero-container,
+body.intelligent-product-engineering main .hero {
+  background-color: #0b0d17 !important;
+  background-image: none !important;
+}
+
+body.intelligent-product-engineering main .hero {
+  position: relative !important;
+}
+
+body.intelligent-product-engineering main .hero picture {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  z-index: 0 !important;
+  pointer-events: none;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+body.intelligent-product-engineering main .hero::before {
+  content: '' !important;
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  background: linear-gradient(90deg,
+      #0b0d17 0%,
+      #0b0d17 48%,
+      rgba(11, 13, 23, 0.65) 62%,
+      rgba(11, 13, 23, 0) 76%) !important;
+}
+
+body.intelligent-product-engineering main .hero>div {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* =========================================================
+7. Page-Specific Headings & Arc Sections
+========================================================= */
+html body main #modern-business-platform-services {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  font-weight: 300 !important;
+}
+
+html body main #modern-business-platform-services strong {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #f43f5e !important;
+  color: #f43f5e !important;
+  font-weight: 500 !important;
+}
+
+h2#where-agentic-engineering-and-human-experience-converge-to-deliver-tranformative-business-outcomes {
+  padding: 0 1em;
+}
+
+/* Arc Pillars & Work Matters Sections */
+main .section.arc-pillars-section .default-content-wrapper,
+main .section.arc-work-matters-section .default-content-wrapper {
+  max-width: 1000px !important;
+  margin: 0 auto 3.25rem !important;
+  text-align: center !important;
+}
+
+main .section.arc-pillars-section .default-content-wrapper p:first-child,
+main .section.arc-work-matters-section .default-content-wrapper p:first-child {
+  margin: 0 0 2.75rem !important;
+  font-size: clamp(2rem, 3.6vw, 2.75rem) !important;
+  font-weight: 300 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.025em !important;
+  color: #ffffff !important;
+}
+
+main .section.arc-pillars-section .default-content-wrapper p:first-child strong,
+main .section.arc-work-matters-section .default-content-wrapper p:first-child strong {
+  font-weight: 700 !important;
+}
+
+/* Bounteous Arc Centered Radial-Glow CTA Section */
 main .section.arc-cta-banner {
   position: relative;
   width: 100%;
@@ -547,29 +681,13 @@ main .section.arc-cta-banner {
   margin: 0 !important;
   padding: 21rem 1.5rem 11.5rem;
   background-color: #0a111d;
-  background-image: radial-gradient(
-    ellipse 64% 58% at 50% 50%,
-    rgba(65, 32, 138, 0.78) 0%,
-    rgba(36, 21, 82, 0.48) 46%,
-    rgba(10, 17, 29, 0.98) 80%,
-    #0a111d 100%
-  );
+  background-image: radial-gradient(ellipse 64% 58% at 50% 50%,
+      rgba(65, 32, 138, 0.78) 0%,
+      rgba(36, 21, 82, 0.48) 46%,
+      rgba(10, 17, 29, 0.98) 80%,
+      #0a111d 100%);
   text-align: center;
   color: #ffffff;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-/* Force Bounteous Arc™ heading and all child tags (strong, span, sup) solid white in this section only */
-main .section.arc-cta-banner h2,
-main .section.arc-cta-banner h2 *,
-main .arc-cta-banner.section .default-content-wrapper h2,
-main .arc-cta-banner.section .default-content-wrapper h2 * {
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
 }
 
 main .section.arc-cta-banner .default-content-wrapper {
@@ -580,7 +698,6 @@ main .section.arc-cta-banner .default-content-wrapper {
   align-items: center;
 }
 
-/* Line 1: "Explore what's possible with" */
 main .section.arc-cta-banner p:first-of-type {
   margin: 0 0 0.25rem;
   font-size: clamp(1.85rem, 3.4vw, 3.65rem);
@@ -590,8 +707,8 @@ main .section.arc-cta-banner p:first-of-type {
   color: #f8fafc;
 }
 
-/* Line 2: "Bounteous Arc™" */
-main .section.arc-cta-banner h2 {
+main .section.arc-cta-banner h2,
+main .section.arc-cta-banner h2 * {
   margin: 0 0 2.5rem;
   font-size: clamp(2rem, 3.6vw, 3.8rem);
   font-weight: 700;
@@ -612,7 +729,6 @@ main .section.arc-cta-banner h2 sup {
   margin-left: 1px;
 }
 
-/* Pill CTA: "Schedule a demo" (works whether authored as bold button or regular link) */
 main .section.arc-cta-banner p.button-wrapper,
 main .section.arc-cta-banner p:last-of-type {
   margin: 0;
@@ -649,54 +765,20 @@ main .section.arc-cta-banner a.button:focus-visible {
   outline-offset: 3px;
 }
 
-
-.footer-columns{
-  display: none;
-}
-
-@keyframes loader-spin {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes loader-timeout {
-  to { visibility: hidden; }
-}
-/* Center and scale section intro even if heading is authored as bold <p> */
-main .section.arc-pillars-section .default-content-wrapper,
-main .section.arc-work-matters-section .default-content-wrapper {
-  max-width: 1000px !important;
-  margin: 0 auto 3.25rem !important;
-  text-align: center !important;
-}
-
-main .section.arc-pillars-section .default-content-wrapper p:first-child,
-main .section.arc-work-matters-section .default-content-wrapper p:first-child {
-  margin: 0 0 2.75rem !important;
-  font-size: clamp(2rem, 3.6vw, 2.75rem) !important;
-  font-weight: 300 !important;
-  line-height: 1.18 !important;
-  letter-spacing: -0.025em !important;
-  color: #ffffff !important;
-}
-
-main .section.arc-pillars-section .default-content-wrapper p:first-child strong,
-main .section.arc-work-matters-section .default-content-wrapper p:first-child strong {
-  font-weight: 700 !important;
-}
-/* === Light Gray Section === */
-main > .section.light-gray {
+/* =========================================================
+8. Light Gray Section
+========================================================= */
+main>.section.light-gray {
   background-color: #f4f5f6;
-  padding: 96px 0px;
+  padding: 96px 0;
 }
 
-/* Centered CTA section layout inside .light-gray */
 .section.light-gray .default-content-wrapper {
   text-align: center;
   padding-top: 48px;
   padding-bottom: 48px;
 }
 
-/* Light-weight dark heading matching "One roadmap to production. It really is that simple." */
 .section.light-gray .default-content-wrapper h1,
 .section.light-gray .default-content-wrapper h2,
 .section.light-gray .default-content-wrapper h3 {
@@ -705,10 +787,9 @@ main > .section.light-gray {
   line-height: 1.25;
   color: #111827 !important;
   -webkit-text-fill-color: #111827 !important;
-  margin: 0 auto 32px auto;
+  margin: 0 auto 32px;
 }
 
-/* Pill-shaped blue-to-purple gradient button */
 .section.light-gray a.button:any-link,
 .section.light-gray button {
   display: inline-flex;
@@ -733,14 +814,187 @@ main > .section.light-gray {
   transform: translateY(-1px);
   box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
 }
-/* === Force Center Last Section & Footer on Mobile === */
+
+/* =========================================================
+9. CTA Banners & Stationary Glow
+========================================================= */
+main .section.solution-cta-banner {
+  --cta-glow: rgba(118, 32, 54, 0.72);
+  --cta-glow-mid: rgba(64, 20, 34, 0.46);
+  --cta-btn-bg: rgba(114, 58, 72, 0.55);
+  --cta-btn-border: rgba(224, 154, 170, 0.25);
+  position: relative;
+  width: 100%;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 5rem 1.5rem 3rem;
+  background-image: radial-gradient(ellipse 99% 86% at 50% 51%,
+      var(--cta-glow) 0%,
+      var(--cta-glow-mid) 28%,
+      rgb(10 17 29) 43%,
+      #0b0d17 100%);
+  text-align: center;
+  color: #ffffff;
+}
+
+html body main>.section.cta-banner {
+  position: relative;
+  isolation: isolate;
+  background: var(--banner-bg, var(--cb-background, #0a111d)) !important;
+  padding: var(--banner-padding, var(--cb-section-padding, 8em 0 2em)) !important;
+  margin: var(--banner-margin, 0 auto) !important;
+  text-align: center !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+html body main>.section.cta-banner::before {
+  content: none !important;
+}
+
+html body main>.section.cta-banner::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner)[data-background] {
+  background: var(--banner-bg-image, var(--banner-bg, var(--cb-background, #0a111d))) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+main .section.solution-cta-banner .default-content-wrapper,
+html body main .section.cta-banner .default-content-wrapper {
+  max-width: var(--banner-width, 1140px) !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center !important;
+  padding: 0 0 7em;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner) :is(h1, h2, h3) {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--banner-heading-color, var(--cb-heading-color, #ffffff)) !important;
+  -webkit-text-fill-color: var(--banner-heading-color, var(--cb-heading-color, #ffffff)) !important;
+  font-size: var(--banner-title-size, var(--cb-title-size, 36px)) !important;
+  font-weight: 300 !important;
+  line-height: var(--banner-title-line-height, var(--cb-title-line-height, 1.25)) !important;
+  margin: 0 auto 2rem !important;
+}
+
+@media (min-width: 900px) {
+  main .section.solution-cta-banner h2 {
+    white-space: nowrap;
+  }
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner) :is(h1, h2, h3) strong {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--banner-accent-color, var(--cb-heading-accent-color, var(--banner-heading-color, #34b4ff))) !important;
+  -webkit-text-fill-color: var(--banner-accent-color, var(--cb-heading-accent-color, var(--banner-heading-color, #34b4ff))) !important;
+  font-weight: 700 !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner)[data-heading-accent-color*="gradient"] :is(h1, h2, h3) strong {
+  background-image: var(--banner-accent-color) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+html body main .section.solution-cta-banner :is(#are-you-platforms-delivering-their-full-value, #are-your-platforms-delivering-their-full-value, h2[id], h2) strong {
+  background: transparent none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner) p:not(.button-container) {
+  color: var(--banner-text-color, var(--cb-text-color, #cbd5e1)) !important;
+  -webkit-text-fill-color: var(--banner-text-color, var(--cb-text-color, #cbd5e1)) !important;
+  font-size: var(--banner-text-size, var(--cb-text-size, 16px)) !important;
+  line-height: var(--banner-text-line-height, var(--cb-text-line-height, 1.6)) !important;
+}
+
+html body main .section.cta-banner p.button-container,
+html body main .section.cta-banner p:has(> a) {
+  margin: var(--banner-cta-margin, 1.75rem auto 0) !important;
+  text-align: center !important;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner) a.button,
+html body main .section:is(.cta-banner, .solution-cta-banner) p a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  margin: 0 !important;
+  background: var(--banner-cta-bg, var(--cb-btn-bg, var(--cta-btn-bg, #0a111d))) !important;
+  border: var(--banner-btn-border, var(--cb-btn-border, var(--cta-btn-border, 1px solid rgba(147, 197, 253, 0.35)))) !important;
+  color: var(--banner-cta-color, var(--cb-cta-color, #ffffff)) !important;
+  -webkit-text-fill-color: var(--banner-cta-color, var(--cb-cta-color, #ffffff)) !important;
+  font-size: var(--banner-cta-size, var(--cb-cta-size, 15px)) !important;
+  font-weight: 500 !important;
+  padding: var(--banner-cta-padding, var(--cb-cta-padding, 14px 32px)) !important;
+  border-radius: var(--banner-cta-radius, var(--cb-cta-radius, 999px)) !important;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+}
+
+html body main .section:is(.cta-banner, .solution-cta-banner) a.button:hover,
+html body main .section:is(.cta-banner, .solution-cta-banner) p a:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+/* Single Stationary Glow (Scoped Strictly to the Heading Container) /
+html body main .section:is([data-has-banner-glow="true"], [data-glow], [data-glow-color], [style="--glow"], [style*="--banner-glow"]) > div:has(#where-agentic-engineering-and-human-experience-converge-to-deliver-tranformative-business-outcomes) {
+position: relative !important;
+overflow: hidden !important;
+isolation: isolate !important;
+}
+html body main .section:is([data-has-banner-glow="true"], [data-glow], [data-glow-color], [style*="--glow"], [style*="--banner-glow"]) > div:has(#where-agentic-engineering-and-human-experience-converge-to-deliver-tranformative-business-outcomes)::before {
+content: '' !important;
+position: absolute !important;
+inset: 0 !important;
+width: 100% !important;
+height: 100% !important;
+pointer-events: none !important;
+z-index: 0 !important;
+opacity: var(--banner-glow-max-opacity, 0.85) !important;
+background: radial-gradient(
+ellipse var(--banner-glow-w, 65%) var(--banner-glow-h, 85%) at 50% 50%,
+var(--banner-glow-color, var(--glow-color, rgba(52, 180, 255, 0.25))) 0%,
+transparent 70%
+) !important;
+transition: none !important;
+}
+html body main .section:is([data-has-banner-glow="true"], [data-glow], [data-glow-color], [style*="--glow"], [style*="--banner-glow"]) > div:has(#where-agentic-engineering-and-human-experience-converge-to-deliver-tranformative-business-outcomes) > * {
+position: relative !important;
+z-index: 1 !important;
+}
+/* =========================================================
+10. Mobile Contact & Footer Layout (<= 900px)
+========================================================= */
 @media (max-width: 900px) {
+
   footer,
-  footer > div,
+  footer>div,
   footer .section,
-  footer .section > div,
-  main > .section:last-of-type,
-  main > .section:last-of-type > div {
+  footer .section>div {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -754,12 +1008,9 @@ main > .section.light-gray {
     box-sizing: border-box !important;
   }
 
-  /* Center the dark form card and text column inside it */
   footer form,
   footer [class*="form"],
-  footer [class*="contact"],
-  main > .section:last-of-type form,
-  main > .section:last-of-type > div > div {
+  footer [class*="contact"] {
     width: 100% !important;
     max-width: 480px !important;
     margin-left: auto !important;
@@ -767,34 +1018,33 @@ main > .section.light-gray {
     text-align: center !important;
   }
 
-  /* Center the GET IN TOUCH and heading text */
   footer h1,
   footer h2,
-  footer p,
-  main > .section:last-of-type h1,
-  main > .section:last-of-type h2,
-  main > .section:last-of-type p {
+  footer p {
     text-align: center !important;
     margin-left: auto !important;
     margin-right: auto !important;
   }
-}
 
-/* === Contact Form Section: Match Target Mobile Layout === */
-@media (max-width: 900px) {
-  html body main > .section:last-of-type {
-    padding: 56px 20px 72px !important;
+  html body main>.section:last-of-type {
+    position: relative !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 56px 16px 72px !important;
     margin: 0 !important;
     width: 100% !important;
-    max-width: 100% !important;
+    max-width: 100vw !important;
+    overflow-x: clip !important;
     box-sizing: border-box !important;
     background-size: cover !important;
     background-position: center top !important;
   }
 
-  /* Stack heading on top, form card below, centered as a 480px column */
-  html body main > .section:last-of-type > div,
-  html body main > .section:last-of-type > div > div {
+  html body main>.section:last-of-type>div,
+  html body main>.section:last-of-type>div>div {
+    position: relative !important;
+    left: 0 !important;
+    right: 0 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -805,14 +1055,11 @@ main > .section.light-gray {
     padding-left: 0 !important;
     padding-right: 0 !important;
     transform: none !important;
-    left: auto !important;
-    right: auto !important;
     box-sizing: border-box !important;
   }
 
-  /* Left-align the heading and intro copy at the top like your reference */
-  html body main > .section:last-of-type > div > div:first-child,
-  html body main > .section:last-of-type .default-content-wrapper {
+  html body main>.section:last-of-type>div>div:first-child,
+  html body main>.section:last-of-type .default-content-wrapper {
     width: 100% !important;
     max-width: 480px !important;
     margin: 0 auto 32px !important;
@@ -820,965 +1067,11 @@ main > .section.light-gray {
     align-items: flex-start !important;
   }
 
-  html body main > .section:last-of-type h1,
-  html body main > .section:last-of-type h2,
-  html body main > .section:last-of-type p {
+  html body main>.section:last-of-type h1,
+  html body main>.section:last-of-type h2,
+  html body main>.section:last-of-type p {
     text-align: left !important;
     margin-left: 0 !important;
     margin-right: 0 !important;
   }
-
-  /* Center the dark form card and remove the extra top gap inside it */
-  html body main > .section:last-of-type form,
-  html body main > .section:last-of-type > div > div:last-child {
-    width: 100% !important;
-    max-width: 480px !important;
-    margin: 0 auto !important;
-    padding: 32px 24px !important;
-    box-sizing: border-box !important;
-    border-radius: 16px !important;
-  }
-
-  /* Full-width inputs and pill CTA button inside the card */
-  html body main > .section:last-of-type form input,
-  html body main > .section:last-of-type form select,
-  html body main > .section:last-of-type form textarea,
-  html body main > .section:last-of-type form button {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    box-sizing: border-box !important;
-  }
 }
-
-/* === Fix Right-Edge Clipping on Contact Section === */
-@media (max-width: 900px) {
-  html body main > .section:last-of-type {
-    position: relative !important;
-    left: 0 !important;
-    right: 0 !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-    width: 100% !important;
-    max-width: 100vw !important;
-    overflow-x: clip !important;
-    box-sizing: border-box !important;
-  }
-
-  html body main > .section:last-of-type > div,
-  html body main > .section:last-of-type > div > div,
-  html body main > .section:last-of-type form {
-    position: relative !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: auto !important;
-    margin-right: auto !important;
-    box-sizing: border-box !important;
-  }
-}
-
-/* === Global Mobile X-Scroll Lock === */
-html {
-  max-width: 100%;
-  overflow-x: clip;
-}
-
-header,
-header nav {
-  max-width: 100vw;
-  box-sizing: border-box;
-}
-/* =========================================================
-   Solution Page Centered Crimson-Glow CTA Section (.solution-cta-banner)
-   ========================================================= */
-main .section.solution-cta-banner {
-    position: relative;
-    width: 100%;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 5rem 1.5rem 3rem;
-    /* background-color: #0b0d17; */
-    background-image: radial-gradient( ellipse 99% 86% at 50% 51%, rgba(118, 32, 54, 0.72) 0%, rgba(64, 20, 34, 0.46) 28%, rgb(10 17 29) 43%, #0b0d17 100% );
-    text-align: center;
-    color: #ffffff;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-main .section.solution-cta-banner .default-content-wrapper {
-  max-width: 900px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* Single-line two-weight heading: "Are your platforms" (light) + "delivering their full value?" (bold) */
-main .section.solution-cta-banner h2,
-main .section.solution-cta-banner h2 * {
-  margin: 0 0 2.5rem;
-  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
-}
-
-main .section.solution-cta-banner h2 strong {
-  font-weight: 700 !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-}
-
-/* Frosted burgundy-tinted pill CTA: "Talk to an expert" */
-main .section.solution-cta-banner p.button-wrapper,
-main .section.solution-cta-banner p:last-of-type {
-  margin: 0;
-}
-
-main .section.solution-cta-banner a:any-link,
-main .section.solution-cta-banner a.button:any-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.78rem 1.95rem;
-  border-radius: 9999px;
-  background: rgba(114, 58, 72, 0.55) !important;
-  border: 1px solid rgba(224, 154, 170, 0.25) !important;
-  box-shadow: 0 10px 26px rgba(8, 5, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  color: #ffffff !important;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: none !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-main .section.solution-cta-banner a:hover,
-main .section.solution-cta-banner a.button:hover {
-  background: rgba(145, 72, 90, 0.75) !important;
-  border-color: rgba(244, 114, 138, 0.55) !important;
-  transform: translateY(-1px);
-}
-
-main .section.solution-cta-banner a:focus-visible,
-main .section.solution-cta-banner a.button:focus-visible {
-  outline: 2px solid #f43f5e;
-  outline-offset: 3px;
-}
-/* Force solid white text and single-line fit on desktop inside .solution-cta-banner */
-main .section.solution-cta-banner .default-content-wrapper,
-main .solution-cta-banner.section .default-content-wrapper {
-  max-width: 1140px !important;
-  width: 100% !important;
-}
-
-main .section.solution-cta-banner h2,
-main .section.solution-cta-banner h2 strong,
-main .section.solution-cta-banner h2 *,
-main .solution-cta-banner.section .default-content-wrapper h2,
-main .solution-cta-banner.section .default-content-wrapper h2 strong {
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
-}
-
-@media (min-width: 900px) {
-  main .section.solution-cta-banner h2 {
-    white-space: nowrap;
-  }
-}
-
-/* Maximum-specificity override so <strong> inside .solution-cta-banner h2 is always solid white */
-html body main .section.solution-cta-banner :is(#are-you-platforms-delivering-their-full-value, #are-your-platforms-delivering-their-full-value, h2[id], h2) strong {
-  background: transparent none !important;
-  background-image: none !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
-
-}
-
-
-/* Direct ID target for Modern Business Platform Services heading */
-html body main #modern-business-platform-services {
-  text-align: center !important;
-  margin-left: auto !important;
-  margin-right: auto !important;
-  font-weight: 300 !important;
-}
-
-html body main #modern-business-platform-services strong {
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
-  -webkit-text-fill-color: #f43f5e !important;
-  color: #f43f5e !important;
-  font-weight: 500 !important;
-}
-
-h2#where-agentic-engineering-and-human-experience-converge-to-deliver-tranformative-business-outcomes {
-    padding: 0 1em;
-}
-/* Remove reddish/plum tint across the top hero section and mask the image's left edge */
-body,
-main,
-main > .section:first-child,
-main .hero-container,
-main .hero {
-  background-color: #0a111d!important;
-}
-
-main > .section:first-child {
-  position: relative;
-}
-
-main > .section:first-child::after,
-main .hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:linear-gradient(
-    90deg,
-    #0b0d17 29%,
-    #0b0d17 12%,
-    rgba(11, 13, 23, 0.55) 38%,
-    rgba(11, 13, 23, 0) 52%
-  );
-  height: 37em;
-}
-
-/* Keep hero text and header above the mask */
-header,
-main .hero > div,
-main > .section:first-child .default-content-wrapper {
-  position: relative;
-  z-index: 2;
-}
-
-/* Remove reddish/plum tint ONLY on the Intelligent Product Engineering page */
-body.intelligent-product-engineering,
-body.intelligent-product-engineering header,
-body.intelligent-product-engineering header .nav-wrapper,
-body.intelligent-product-engineering main,
-body.intelligent-product-engineering main > .section:first-child,
-body.intelligent-product-engineering main .hero-container,
-body.intelligent-product-engineering main .hero {
-  background-color: #0b0f18 !important;
-  background-image: none !important;
-}
-
-body.intelligent-product-engineering main .hero picture {
-  position: absolute !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: auto !important;
-  width: clamp(320px, 48vw, 720px) !important;
-  z-index: 1 !important;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 30%, #000000 55%) !important;
-  mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.9) 30%, #000000 55%) !important;
-}
-
-body.intelligent-product-engineering main .hero {
-  background-color: #0b0d17 !important;
-  background-image: none !important;
-}
-
-body.intelligent-product-engineering main .hero picture {
-  z-index: 0 !important;
-}
-
-/* Paint solid #0b0d17 over the reddish left side of the image, fading out over the blue 3D graphic */
-body.intelligent-product-engineering main .hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    #0b0d17 0%,
-    #0b0d17 48%,
-    rgba(11, 13, 23, 0.7) 62%,
-    rgba(11, 13, 23, 0) 76%
-  );
-}
-
-body.intelligent-product-engineering main .hero > div {
-  position: relative;
-  z-index: 2 !important;
-}
-
-body.intelligent-product-engineering main .hero {
-  position: relative !important;
-  background-color: #0b0d17 !important;
-  background-image: none !important;
-}
-
-body.intelligent-product-engineering main .hero picture {
-  position: absolute !important;
-  inset: 0 !important;
-  width: 100% !important;
-  z-index: 0 !important;
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
-}
-
-body.intelligent-product-engineering main .hero::before {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 !important;
-  z-index: 1 !important;
-  pointer-events: none !important;
-  background: linear-gradient(
-    90deg,
-    #0b0d17 0%,
-    #0b0d17 48%,
-    rgba(11, 13, 23, 0.65) 62%,
-    rgba(11, 13, 23, 0) 76%
-  ) !important;
-}
-
-body.intelligent-product-engineering main .hero > div {
-  position: relative !important;
-  z-index: 2 !important;
-}
-
-main .section.solution-cta-banner {
-  --cta-glow: rgba(118, 32, 54, 0.72);
-  --cta-glow-mid: rgba(64, 20, 34, 0.46);
-  --cta-btn-bg: rgba(114, 58, 72, 0.55);
-  --cta-btn-border: rgba(224, 154, 170, 0.25);
-  --cta-btn-hover-bg: rgba(145, 72, 90, 0.75);
-  --cta-btn-hover-border: rgba(244, 114, 138, 0.55);
-
-  position: relative;
-  width: 100%;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 5rem 1.5rem 3rem;
-  background-image: radial-gradient(
-    ellipse 99% 86% at 50% 51%,
-    var(--cta-glow) 0%,
-    var(--cta-glow-mid) 28%,
-    rgb(10 17 29) 43%,
-    #0b0d17 100%
-  );
-  text-align: center;
-  color: #ffffff;
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-}
-
-main .section.solution-cta-banner .default-content-wrapper,
-main .solution-cta-banner.section .default-content-wrapper {
-  max-width: 1140px !important;
-  width: 100% !important;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-main .section.solution-cta-banner h2,
-main .section.solution-cta-banner h2 *,
-main .solution-cta-banner.section .default-content-wrapper h2,
-main .solution-cta-banner.section .default-content-wrapper h2 * {
-  margin: 0 0 2.5rem;
-  font-size: clamp(1.85rem, 3.4vw, 2.6rem);
-  font-weight: 300;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
-}
-
-@media (min-width: 900px) {
-  main .section.solution-cta-banner h2 {
-    white-space: nowrap;
-  }
-}
-
-html body main .section.solution-cta-banner :is(#are-you-platforms-delivering-their-full-value, #are-your-platforms-delivering-their-full-value, h2[id], h2) strong {
-  background: transparent none !important;
-  background-image: none !important;
-  -webkit-background-clip: border-box !important;
-  background-clip: border-box !important;
-  -webkit-text-fill-color: #ffffff !important;
-  color: #ffffff !important;
-  font-weight: 700 !important;
-}
-
-main .section.solution-cta-banner p.button-wrapper,
-main .section.solution-cta-banner p:last-of-type {
-  margin: 0;
-}
-
-main .section.solution-cta-banner a:any-link,
-main .section.solution-cta-banner a.button:any-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.78rem 1.95rem;
-  border-radius: 9999px;
-  background: var(--cta-btn-bg) !important;
-  border: 1px solid var(--cta-btn-border) !important;
-  box-shadow: 0 10px 26px rgba(8, 5, 14, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  color: #ffffff !important;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-decoration: none !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-}
-
-main .section.solution-cta-banner a:hover,
-main .section.solution-cta-banner a.button:hover {
-  background: var(--cta-btn-hover-bg) !important;
-  border-color: var(--cta-btn-hover-border) !important;
-  transform: translateY(-1px);
-}
-
-/* Centered CTA Banner section driven by section-metadata (style: cta-banner) */
-html body main .section.cta-banner {
-  background: var(--banner-bg, #f3f4f6) !important;
- padding: 8em 0 2em 0em !important;
-
-
-  margin: var(--banner-margin, 0 auto) !important;
-  text-align: center !important;
-}
-
-html body main .section.cta-banner .default-content-wrapper {
-  max-width: var(--banner-width, 1200px) !important;
-  margin: 0 auto !important;
-  text-align: center !important;
-}
-
-html body main .section.cta-banner :is(h1, h2, h3) {
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  color: var(--banner-heading-color, #111827) !important;
-  -webkit-text-fill-color: var(--banner-heading-color, #111827) !important;
-  font-size: var(--banner-title-size, clamp(1.5rem, 2.6vw, 2rem)) !important;
-  font-weight: 300 !important;
-  line-height: var(--banner-title-line-height, 1.3) !important;
-  margin: 0 auto !important;
-}
-
-html body main .section.cta-banner :is(h1, h2, h3) strong {
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  color: var(--banner-accent-color, var(--banner-heading-color, #000000)) !important;
-  -webkit-text-fill-color: var(--banner-accent-color, var(--banner-heading-color, #000000)) !important;
-  font-weight: 700 !important;
-}
-
-html body main .section.cta-banner p.button-container,
-html body main .section.cta-banner p:has(> a) {
-  margin: var(--banner-cta-margin, 1.75rem auto 0 auto) !important;
-  text-align: center !important;
-}
-
-html body main .section.cta-banner a.button,
-html body main .section.cta-banner p a {
-  display: inline-flex !important;
-  align-items: center;
-  justify-content: center;
-  margin: 0 !important;
-  background: var(--banner-cta-bg, linear-gradient(90deg, #38bdf8 0%, #7c3aed 100%)) !important;
-  color: var(--banner-cta-color, #ffffff) !important;
-  -webkit-text-fill-color: var(--banner-cta-color, #ffffff) !important;
-  font-size: var(--banner-cta-size, 14px) !important;
-  font-weight: 500 !important;
-  padding: var(--banner-cta-padding, 14px 32px) !important;
-  border-radius: var(--banner-cta-radius, 999px) !important;
-  border: none !important;
-  text-decoration: none !important;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-html body main .section.cta-banner a.button:hover,
-html body main .section.cta-banner p a:hover {
-  opacity: 0.92;
-  transform: translateY(-1px);
-}
-/* Scroll-reactive ambient radial glow layer for cta-banner (when glow-color is set) */
-html body main .section.cta-banner[data-glow-color] {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-html body main .section.cta-banner[data-glow-color]::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  opacity: var(--banner-glow-opacity, 0.75);
-  background: radial-gradient(
-    ellipse 70% 65% at 50% var(--banner-glow-y, 50%),
-    var(--banner-glow-color, rgba(116, 30, 48, 0.55)) 0%,
-    transparent 75%
-  );
-  transition: opacity 0.15s linear;
-}
-
-/* Ensure cta-banner glow sits above section background and behind heading/button */
-html body main .section.cta-banner[data-glow-color] {
-  position: relative !important;
-  overflow: hidden !important;
-  isolation: isolate !important;
-}
-
-html body main .section.cta-banner[data-glow-color]::before {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-  opacity: var(--banner-glow-opacity, 0.85) !important;
-  background: radial-gradient(
-    ellipse 70% 65% at 50% var(--banner-glow-y, 50%),
-    var(--banner-glow-color, rgba(116, 30, 48, 0.65)) 0%,
-    transparent 75%
-  ) !important;
-}
-
-html body main .section.cta-banner[data-glow-color] > * {
-  position: relative !important;
-  z-index: 1 !important;
-}
-/* Control radial glow width and height via section-metadata glow-width & glow-height */
-html body main .section.cta-banner[data-glow-color]::before {
-  background: radial-gradient(
-    ellipse var(--banner-glow-w, 70%) var(--banner-glow-h, 65%) at 50% var(--banner-glow-y, 50%),
-    var(--banner-glow-color, rgba(116, 30, 48, 0.65)) 0%,
-    transparent 75%
-  ) !important;
-}
-/* Support btn-bg and btn-border on cta-banner buttons */
-html body main .section.cta-banner a.button,
-html body main .section.cta-banner p a {
-  background: var(--banner-cta-bg, linear-gradient(90deg, #38bdf8 0%, #7c3aed 100%)) !important;
-  border: var(--banner-btn-border, none) !important;
-}
-
-
-
-
-
-
-
-
-
-
-
-/* Complete unified CSS for .cta-banner & .solution-cta-banner (supports [data-glow] + all font/btn vars) */
-html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color]) {
-  position: relative !important;
-  overflow: hidden !important;
-  isolation: isolate !important;
-}
-
-html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color])::before {
-  content: '' !important;
-  position: absolute !important;
-  inset: 0 !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-  opacity: calc(var(--banner-glow-opacity, 1) * var(--banner-glow-max-opacity, 1)) !important;
-  background: radial-gradient(
-    ellipse var(--banner-glow-w, 55%) var(--banner-glow-h, 75%) at 50% var(--banner-glow-y, 50%),
-    var(--banner-glow-color, rgba(52, 180, 255, 0.25)) 0%,
-    transparent 75%
-  ) !important;
-}
-
-html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color]) > * {
-  position: relative !important;
-  z-index: 1 !important;
-  background: transparent !important;
-}
-
-html body main .section:is(.cta-banner, .solution-cta-banner) :is(h1, h2, h3) {
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  color: var(--banner-heading-color, #ffffff) !important;
-  -webkit-text-fill-color: var(--banner-heading-color, #ffffff) !important;
-  font-size: var(--banner-title-size, 36px) !important;
-  line-height: var(--banner-title-line-height, 1.25) !important;
-}
-
-html body main .section:is(.cta-banner, .solution-cta-banner) :is(h1, h2, h3) strong {
-  background: none !important;
-  background-image: none !important;
-  -webkit-background-clip: initial !important;
-  background-clip: initial !important;
-  color: var(--banner-accent-color, var(--banner-heading-color, #34b4ff)) !important;
-  -webkit-text-fill-color: var(--banner-accent-color, var(--banner-heading-color, #34b4ff)) !important;
-}
-
-html body main .section:is(.cta-banner, .solution-cta-banner) p:not(.button-container) {
-  color: var(--banner-text-color, #cbd5e1) !important;
-  -webkit-text-fill-color: var(--banner-text-color, #cbd5e1) !important;
-  font-size: var(--banner-text-size, 16px) !important;
-  line-height: var(--banner-text-line-height, 1.6) !important;
-}
-
-html body main .section:is(.cta-banner, .solution-cta-banner) a.button,
-html body main .section:is(.cta-banner, .solution-cta-banner) p a {
-  background: var(--banner-cta-bg, rgba(52, 180, 255, 0.05)) !important;
-  border: var(--banner-btn-border, 1px solid rgba(147, 197, 253, 0.35)) !important;
-  color: var(--banner-cta-color, #ffffff) !important;
-  -webkit-text-fill-color: var(--banner-cta-color, #ffffff) !important;
-  font-size: var(--banner-cta-size, 15px) !important;
-  padding: var(--banner-cta-padding, 14px 32px) !important;
-  border-radius: var(--banner-cta-radius, 999px) !important;
-}
-/* Ensure radial glow fades completely to transparent before reaching section edges */
-html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color])::before {
-  background: radial-gradient(
-    ellipse var(--banner-glow-w, 55%) var(--banner-glow-h, 75%) at 50% var(--banner-glow-y, 50%),
-    var(--banner-glow-color, rgba(52, 180, 255, 0.25)) 0%,
-    transparent 68%
-  ) !important;
-}
-/* Ensure radial glow fades completely to transparent before reaching section edges */
-html body main .section:is(.cta-banner, .solution-cta-banner):is([data-has-banner-glow="true"], [data-glow], [data-glow-color])::before {
-  background: radial-gradient(
-    ellipse var(--banner-glow-w, 55%) var(--banner-glow-h, 75%) at 50% var(--banner-glow-y, 50%),
-    var(--banner-glow-color, rgba(52, 180, 255, 0.25)) 0%,
-    transparent 68%
-  ) !important;
-}
-/* Ensure --banner-bg-image always overrides shorthand background: var(--banner-bg) */
-html body main .section:is(.cta-banner, .solution-cta-banner)[data-background] {
-  background-color: var(--banner-bg, #0f182a) !important;
-  background-image: var(--banner-bg-image, none) !important;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-}
-/* Global typography matching the Bounteous geometric sans-serif hierarchy */
-:root {
-  --body-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --heading-font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-}
-
-html body,
-html body main,
-html body main :is(h1, h2, h3, h4, h5, h6, p, a, li, span, button) {
-  font-family: var(--body-font-family) !important;
-}
-
-/*Mask gradeint on Hero Image
-/* 1. Override the high-specificity section/hero ::after rule so it stops covering the block */
-main > .section:first-child::after,
-main .hero::after,
-main .hero-gallery::after {
-    content: none !important;
-}
-
-/* 2. Keep the image wrapper at the bottom */
-main .hero-gallery .hg-media {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
-}
-
-/* 3. Put the gradient INSIDE .hg-media so it sits right on top of the <img> */
-main .hero-gallery .hg-media::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: linear-gradient(90deg, #0b0d17 29%, #0b0d17 12%, rgba(11, 13, 23, 0.55) 38%, rgba(11, 13, 23, 0) 52%);
-    height: auto;
-}
-
-/* 4. Lift the text container cleanly above .hg-media */
-main .hero-gallery .hg-inner {
-    position: relative;
-    z-index: 2;
-}
-/* Allow background metadata in cta-banner to accept solid colors, gradients, or images */
-html body main .section:is(.cta-banner, .solution-cta-banner)[data-background] {
-  background: var(--banner-bg-image, var(--banner-bg, #0f182a)) !important;
-  background-size: cover !important;
-  background-position: center center !important;
-  background-repeat: no-repeat !important;
-}
-
-/* Allow heading-accent-color to accept either a solid color OR a linear/radial-gradient */
-html body main .section:is(.cta-banner, .solution-cta-banner) :is(h1, h2, h3) strong {
-  /* 1. Default solid color behavior (when --banner-accent-color is a hex/rgb color) */
-  background: none !important;
-  color: var(--banner-accent-color, var(--banner-heading-color, #34b4ff)) !important;
-  -webkit-text-fill-color: var(--banner-accent-color, var(--banner-heading-color, #34b4ff)) !important;
-}
-
-/* 2. Gradient text behavior when heading-accent-color contains a gradient */
-html body main .section:is(.cta-banner, .solution-cta-banner)[data-heading-accent-color*="gradient"] :is(h1, h2, h3) strong {
-  background-image: var(--banner-accent-color) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-}
-
-
-
-
-
-
-
-
-
-
-
-/* If logos are in the same section right after .hero-gallery-wrapper */
-main .hero-gallery-wrapper + .default-content-wrapper {
-  position: relative;
-  z-index: 3;
-  margin-top: 16px !important;
-  padding-top: 16px !important;
-  padding-bottom: 24px !important;
-  background: transparent !important;
-}
-
-/* Lift slide lines up if .hg-bottom-tabs is positioned inside .hero-gallery */
-main .hero-gallery .hg-bottom-tabs,
-main .hero-gallery [class*="tab"],
-main .hero-gallery [class*="dot"] {
-  transform: translateY(-28px);
-}
-
-/* Mobile Base (< 600px) */
-.hero-gallery .hg-inner {
-  padding: 2rem 1.5rem 4rem;
-}
-
-.hero-gallery .hg-title {
-  font-size: clamp(2rem, 6vw, var(--hg-title-size, 52px));
-}
-
-/* Matches your <picture media="(min-width: 600px)"> hero swap */
-@media (width >= 600px) {
-  .hero-gallery .hg-inner {
-    padding: 2.5rem 3.5rem 5rem 2rem;
-  }
-}
-
-/* Tablet */
-@media (width >= 768px) {
-  .hero-gallery .hg-content {
-    max-width: 65%;
-  }
-}
-
-/* Desktop (Standard EDS & Bounteous Header/Grid Breakpoint) */
-@media (width >= 900px) {
-  .hero-gallery .hg-inner {
-    padding: 4rem 5rem 6.5rem 4rem;
-  }
-
-  .hero-gallery .hg-content {
-    max-width: 55%;
-  }
-}
-
-/* Wide Desktop */
-@media (width >= 1200px) {
-  .hero-gallery .hg-inner {
-    max-width: 1240px;
-    margin: 0 auto;
-  }
-}
-
-/* Keep the entire <header> fixed at the top above all hero/section layers */
-header {
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  z-index: 1000 !important;
-  background-color: transparent !important;
-  border-bottom: 1px solid transparent;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.28s ease,
-    border-color 0.28s ease,
-    backdrop-filter 0.28s ease;
-}
-
-header .nav-wrapper {
-  position: relative !important;
-  background-color: transparent !important;
-}
-
-/* Filled dark background when scrolled past top */
-header.is-scrolled {
-  background-color: rgba(11, 13, 23, 0.92) !important;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-}
-
-/* Slide out of view when scrolling down */
-header.is-hidden {
-  transform: translateY(-100%);
-}
-header,
-header .header {
-  visibility: visible !important;
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  z-index: 1000 !important;
-}
-/* Smart sticky header: transparent at top, slides up on scroll down, fills in on scroll up */
-header,
-header .nav-wrapper {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  z-index: 1000 !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  transition:
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.28s ease,
-    border-color 0.28s ease,
-    backdrop-filter 0.28s ease !important;
-}
-
-/* Keep inner <nav> transparent so the wrapper's fill shows cleanly */
-header nav#nav {
-  background-color: transparent !important;
-  background-image: none !important;
-}
-
-/* Filled dark frosted background when scrolled past the top */
-header.is-scrolled,
-header .nav-wrapper.is-scrolled {
-  background-color: rgba(11, 13, 23, 0.94) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
-}
-
-/* Slide out of view when scrolling down */
-header.is-hidden,
-header .nav-wrapper.is-hidden {
-  transform: translateY(-100%) !important;
-}
-/* 1. Visually hide .skip-to-main until focused with Tab (removes the purple bar at the top!) */
-header .skip-to-main {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
-}
-
-header .skip-to-main:focus {
-  position: fixed !important;
-  top: 12px !important;
-  left: 12px !important;
-  width: auto !important;
-  height: auto !important;
-  padding: 10px 18px !important;
-  margin: 0 !important;
-  overflow: visible !important;
-  clip: auto !important;
-  z-index: 2000 !important;
-  background: #6366f1 !important;
-  color: #ffffff !important;
-  border-radius: 999px !important;
-}
-
-/* 2. Center the nav cleanly and fix right-edge clipping on Contact Us */
-header .nav-wrapper {
-  max-width: 100% !important;
-  width: 100% !important;
-  padding: 0 32px !important;
-  margin: 0 auto !important;
-}
-
-header nav#nav {
-  max-width: 1360px !important;
-  width: 100% !important;
-  margin: 0 auto !important;
-  padding: 12px 0 !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 16px !important;
-}
-
-/* Prevent nav items from pushing Contact Us off-screen */
-header nav#nav .nav-sections {
-  flex: 1 1 auto !important;
-  min-width: 0 !important;
-}
-
-header nav#nav .nav-tools {
-  flex: 0 0 auto !important;
-}
-/* Heading typography controlled by section-metadata */
-main .section h1,
-main .section h2 {
-  font-size: var(--heading-size, 2.5rem);
-  font-weight: var(--heading-weight, 700);
-}
-
-/* Subhead typography controlled by section-metadata */
-main .section .subhead,
-main .section p.subhead {
-  color: var(--subhead-color, #111827);
-  font-size: var(--subhead-size, 1.125rem);
-  font-weight: var(--subhead-weight, 400);
-}
-
-

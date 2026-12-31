@@ -221,3 +221,65 @@ a.solutions-card:focus-visible .solutions-card-arrow {
 }
 }
 
+.contact .contact-glow {
+  position: fixed;
+  top: 150px;
+  left: 200px;
+  width: 500px;
+  height: 500px;
+  transform: none;
+  animation: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Ensure the parent section acts as the stationary anchor */
+.contact {
+  position: relative;
+  overflow: hidden; /* Prevents the glow from causing horizontal scrollbars */
+}
+
+/* Replace .contact-glow with your actual glow class or ::before/::after selector */
+.contact .contact-glow {
+  position: absolute;
+  top: 4rem;      /* Fixed distance from the top of .contact */
+  left: 6rem;     /* Fixed distance from the left instead of % or vw */
+  width: 30rem;   /* Fixed size so it doesn't stretch on resize */
+  height: 30rem;
+  transform: none; /* Overrides any translate/animation shifting */
+  animation: none; /* Stops any keyframe movement */
+  pointer-events: none;
+}
+
+.section.solutions-section {
+  background-attachment: fixed;
+}
+/* 1. Freeze any glow pseudo-elements on .contact or .section */
+.contact::before,
+.contact::after,
+.section::before,
+.section::after {
+  animation: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* 2. If the glow is a background gradient on .contact or body */
+.contact {
+  background-attachment: fixed !important;
+}
+.contact,
+.contact * {
+  animation: none !important;
+  animation-timeline: none !important;
+  transition: none !important;
+}
+
+/* Override any inline JS style="transform: translate(...)" on decorative elements */
+.contact > div:not(.contact-inner):not(.default-content-wrapper),
+.contact::before,
+.contact::after {
+  transform: none !important;
+  background-attachment: fixed !important;
+}
+

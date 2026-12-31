@@ -10,12 +10,75 @@ const SOCIAL_ICONS = {
   rss: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/></svg>',
 };
 
+// on narrow screens each footer heading opens and closes its links
+function makeAccordion(columns) {
+  const narrow = window.matchMedia('(width < 1024px)');
+  const toggles = [];
+
+  const addGroup = (col, title, items) => {
+    const group = document.createElement('div');
+    group.className = 'footer-group';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'footer-toggle';
+    button.textContent = title.textContent.trim();
+    const panel = document.createElement('div');
+    panel.className = 'footer-panel';
+    panel.id = `footer-panel-${toggles.length}`;
+    panel.append(...items);
+    button.setAttribute('aria-controls', panel.id);
+    button.addEventListener('click', () => {
+      const open = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!open));
+    });
+    title.replaceChildren(button);
+    group.append(title, panel);
+    col.append(group);
+    toggles.push(button);
+  };
+
+  columns.querySelectorAll('.footer-col').forEach((col) => {
+    const groups = [];
+    const loose = [];
+
+    [...col.children].forEach((el) => {
+      // a list whose items hold their own lists: each item is a group
+      const nested = el.matches('ul') ? [...el.children].filter((li) => li.querySelector('ul')) : [];
+      if (nested.length) {
+        nested.forEach((li) => {
+          const list = li.querySelector('ul');
+          list.remove();
+          const title = document.createElement('p');
+          title.textContent = li.textContent.trim();
+          groups.push({ title, items: [list] });
+        });
+      } else if (el.matches('h1, h2, h3, h4, h5, h6') || (el.matches('p') && !el.querySelector('a'))) {
+        groups.push({ title: el, items: [] });
+      } else if (groups.length) {
+        groups[groups.length - 1].items.push(el);
+      } else {
+        loose.push(el);
+      }
+    });
+
+    col.replaceChildren(...loose);
+    groups.forEach(({ title, items }) => addGroup(col, title, items));
+  });
+
+  // desktop: everything open, headings are not clickable
+  const reset = () => toggles.forEach((button) => {
+    button.setAttribute('aria-expanded', String(!narrow.matches));
+    button.disabled = !narrow.matches;
+  });
+  narrow.addEventListener('change', reset);
+  reset();
+}
+
 export default async function decorate(block) {
   const footerMeta = getMetadata('footer');
   const footerPath = '/new-footer';
 
   const fragment = await loadFragment(footerPath);
-  console.log('FOOTER PATH:', footerPath, 'FRAGMENT:', fragment?.innerHTML);
 
 
   block.textContent = '';
@@ -112,7 +175,6 @@ const sections = fragment
   card.append(navColumns, utilityRow, bottomRow);
   shell.append(card);
   block.append(shell);
-}
 
   const customHeading = getMetadata('footer-heading');
   const customDesc = getMetadata('footer-description');
@@ -127,3 +189,5 @@ const sections = fragment
     shell.append(pageBanner);
   }
 
+  makeAccordion(navColumns);
+}

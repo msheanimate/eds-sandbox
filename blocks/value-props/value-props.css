@@ -1,0 +1,98 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;800&display=swap');
+
+main > .section.value-props-container {
+  margin: 0;
+  padding: clamp(3rem, 10vw, 10rem) 0;
+  background: var(--vp-bg-color, #f1f2f6);
+  color: var(--vp-text-color, #2b2d33);
+  font-family: Nunito, sans-serif;
+}
+
+main > .section.value-props-container > .value-props-wrapper {
+  box-sizing: border-box;
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.value-props .value-props-top {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.value-props h2 {
+  margin: 0;
+  color: var(--vp-text-color, #0d0e10);
+  font-family: inherit;
+  font-size: var(--vp-heading-size, clamp(2.5rem, 4vw, 3.125rem));
+  font-weight: 300;
+  line-height: 1.2;
+}
+
+.value-props h2 strong {
+  display: block;
+  font-weight: 800;
+}
+
+.value-props .value-props-top p {
+  margin: 0;
+  font-size: var(--vp-text-size, 1.125rem);
+  line-height: 1.7;
+}
+
+.value-props ul {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 3rem;
+  margin: 4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.value-props li {
+  padding-top: 2rem;
+  border-top: 1px solid var(--vp-line-color, #3ab4ff);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.value-props li p { margin: 0; }
+
+@media (width >= 600px) {
+  .value-props ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (width >= 900px) {
+  .value-props .value-props-top { grid-template-columns: 5fr 7fr; }
+  .value-props .value-props-top > div:last-child { max-width: 36rem; }
+  .value-props ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* settings from section-metadata */
+.value-props h2 {
+  margin: var(--vp-heading-margin, 0);
+  padding: var(--vp-heading-padding, 0);
+  color: var(--vp-heading-color, #0d0e10);
+  font-weight: var(--vp-heading-weight, 300);
+}
+
+.value-props.has-accent h2 strong {
+  width: fit-content;
+  background: var(--vp-heading-accent-color);
+  background-clip: text;
+  color: transparent;
+}
+
+.value-props .value-props-top p,
+.value-props li {
+  font-weight: var(--vp-text-weight, 400);
+}
+
+.value-props .value-props-top p {
+  margin: var(--vp-text-margin, 0);
+  padding: var(--vp-text-padding, 0);
+}
+
+.value-props li {
+  font-size: var(--vp-text-size, 1rem);
+}

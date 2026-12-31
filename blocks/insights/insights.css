@@ -10,8 +10,9 @@ main > .section.insights-container {
 }
 
 main > .section.insights-container > .insights-wrapper {
-  max-width: 1760px;
+  max-width: 100%;
   padding: 0 clamp(1.5rem, 4.5vw, 3.75rem);
+  margin: auto 14em;
 }
 
 /* eyebrow and header */
