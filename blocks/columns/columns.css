@@ -28,6 +28,7 @@
     align-items: center;
     flex-direction: unset;
     gap: var(--col-gap, 24px);
+    /* <-- 2. Replace `gap: 24px;` with this */
   }
 
   .columns>div>div {
@@ -35,12 +36,12 @@
     order: unset;
   }
 
-  html body main .section[data-image-width] .columns>div>div:has(picture, img) {
+  html body main .section .columns[data-image-width]>div>div:has(picture, img) {
     flex: 0 0 var(--col-image-width, 50%) !important;
     max-width: var(--col-image-width, 50%) !important;
   }
 
-  html body main .section[data-image-position="right"] .columns>div {
+  html body main .section .columns[data-image-position="right"]>div {
     flex-direction: row-reverse !important;
   }
 }
@@ -87,7 +88,7 @@ html body main .section .columns:not(.partners, .media-card) picture img {
 }
 
 /* Container Width & Height Overrides */
-html body main .section[data-container-width] .columns,
+html body main .section .columns[data-container-width],
 html body main .section .columns[style*="--col-container-width"] {
   max-width: var(--col-container-width) !important;
   width: 100% !important;
@@ -95,7 +96,7 @@ html body main .section .columns[style*="--col-container-width"] {
   margin-right: auto !important;
 }
 
-html body main .section[data-container-height] .columns,
+html body main .section .columns[data-container-height],
 html body main .section .columns[style*="--col-container-height"] {
   min-height: var(--col-container-height) !important;
   display: flex;
@@ -103,6 +104,10 @@ html body main .section .columns[style*="--col-container-height"] {
   justify-content: center;
 }
 
+
+/* =========================================================
+2. Checklist (.columns.checklist)
+========================================================= */
 /* =========================================================
 2. Checklist (.columns.checklist)
 ========================================================= */
@@ -112,6 +117,7 @@ html body main .section:has(.columns.checklist) {
   padding: var(--chk-section-padding, 5rem 1.5rem) !important;
   margin: var(--chk-section-margin, 0 auto) !important;
 }
+
 
 html body main .section .columns.checklist {
   max-width: var(--chk-width, 1200px) !important;
@@ -209,6 +215,7 @@ html body main .section .columns.checklist>div>div:last-child ul li::before,
   border-bottom: 2.5px solid var(--chk-bullet-color, var(--col-accent, #7c3aed)) !important;
   transform: rotate(45deg) !important;
 }
+
 
 html body main .section .columns.checklist[data-marker-mode="glyph"]>div>div:last-child ul li::before {
   content: var(--chk-marker-glyph, "→") !important;
@@ -319,47 +326,25 @@ main .columns.feature-split p {
   -webkit-text-fill-color: var(--col-text-color, var(--col-text, #cbd5e1)) !important;
 }
 
-html body main .section:is([data-heading-color], [data-title-color], [data-title-size], [data-title-line-height]) .columns.feature-split :is(h1, h2, h3, h4) {
+html body main .section .columns.feature-split:is([data-heading-color], [data-title-color], [data-title-size], [data-title-line-height]) :is(h1, h2, h3, h4) {
   color: var(--col-heading-color, #ffffff) !important;
   -webkit-text-fill-color: var(--col-heading-color, #ffffff) !important;
   font-size: var(--col-title-size, 36px) !important;
   line-height: var(--col-title-line-height, 1.2) !important;
 }
 
-html body main .section[data-heading-accent-color] .columns.feature-split :is(h1, h2, h3, h4) :is(strong, em, span) {
+html body main .section .columns.feature-split[data-heading-accent-color] :is(h1, h2, h3, h4) :is(strong, em, span) {
   color: var(--col-heading-accent-color, #3ab4ff) !important;
   -webkit-text-fill-color: var(--col-heading-accent-color, #3ab4ff) !important;
 }
 
-html body main .section[data-text-color] .columns.feature-split p,
-html body main .section[data-text-color] .columns.feature-split p * {
+html body main .section .columns.feature-split[data-text-color] p,
+html body main .section .columns.feature-split[data-text-color] p * {
   color: var(--col-text-color, #cbd5e1) !important;
   -webkit-text-fill-color: var(--col-text-color, #cbd5e1) !important;
   font-size: var(--col-text-size, 16px) !important;
   line-height: var(--col-text-line-height, 1.6) !important;
 }
-
-html body main .section:is([data-heading-color], [data-heading-size], [data-title-color], [data-title-size], [data-heading-line-height], [data-title-line-height]) .columns.feature-split :is(h1, h2, h3, h4) {
-  color: var(--col-heading-color, #ffffff) !important;
-  -webkit-text-fill-color: var(--col-heading-color, #ffffff) !important;
-  font-size: var(--col-heading-size, var(--col-title-size, 36px)) !important;
-  line-height: var(--col-heading-line-height, var(--col-title-line-height, 1.2)) !important;
-}
-
-html body main .section:is([data-text-color], [data-text-weight], [data-text-line-height], [data-text-size]) .columns.feature-split p,
-html body main .section:is([data-text-color], [data-text-weight], [data-text-line-height], [data-text-size]) .columns.feature-split p * {
-  color: var(--col-text-color, #cbd5e1) !important;
-  -webkit-text-fill-color: var(--col-text-color, #cbd5e1) !important;
-  font-size: var(--col-text-size, 16px) !important;
-  font-weight: var(--col-text-weight, 400) !important;
-  line-height: var(--col-text-line-height, 1.65) !important;
-}
-
-html body main .section[data-text-padding] .columns.feature-split>div>div:not(:has(picture, img)) {
-  padding: var(--col-text-padding, 0) !important;
-}
-
-
 
 /* =========================================================
 4. Why Bounteous (.columns.why-bounteous)
@@ -545,12 +530,15 @@ html body main .section .columns.media-card {
 }
 
 /* =========================================================
-8. Vertical Align, Cell Cards & Mobile Responsive Safeguards
-========================================================= */
+   8. Vertical Align, Cell Cards & Mobile Responsive Safeguards
+   ========================================================= */
+
+/* Vertical Alignment (top | center | bottom | stretch) */
 html body main .section .columns[style*="--col-valign"]>div {
   align-items: var(--col-valign) !important;
 }
 
+/* Cell Card Styling (cell-bg, cell-border, cell-radius) */
 html body main .section .columns[style*="--col-cell-bg"]>div>div,
 html body main .section .columns.checklist[style*="--col-cell-bg"]>div>div:last-child ul li {
   background-color: var(--col-cell-bg) !important;
@@ -566,6 +554,7 @@ html body main .section .columns.checklist[style*="--col-cell-radius"]>div>div:l
   border-radius: var(--col-cell-radius) !important;
 }
 
+/* Mobile Responsive Safeguards */
 @media (max-width: 900px) {
 
   html body main .section .columns[style*="--col-grid-columns"]>div,
@@ -583,120 +572,6 @@ html body main .section .columns.checklist[style*="--col-cell-radius"]>div>div:l
   }
 }
 
-/* =========================================================
-9. Solution Overview (.columns.solution-overview)
-========================================================= */
-html body main .section:has(.columns.solution-overview) {
-  padding: 4.5rem 2rem 7.5rem !important;
-}
-
-html body main .section .columns.solution-overview {
-  max-width: 1200px !important;
-}
-
-html body main .section .columns.solution-overview>div {
-  display: grid !important;
-  grid-template-columns: 1.2fr 0.45fr 1fr 1fr !important;
-  column-gap: 2.5rem !important;
-  align-items: start !important;
-}
-
-html body main .section .columns.solution-overview>div>div:first-child {
-  grid-column: 1 !important;
-}
-
-html body main .section .columns.solution-overview>div>div:nth-child(2) {
-  grid-column: 3 !important;
-  padding-left: 0 !important;
-}
-
-html body main .section .columns.solution-overview>div>div:nth-child(3) {
-  grid-column: 4 !important;
-}
-
-html body main .section .columns.solution-overview>div>div:first-child,
-html body main .section .columns.solution-overview>div>div:first-child :is(h1, h2, h3, h4, p) {
-  width: 100% !important;
-  margin-top: 0 !important;
-  font-weight: 300 !important;
-  line-height: 1.2 !important;
-  text-align: var(--col-heading-justify, left) !important;
-}
-
-html body main .section .columns.solution-overview>div>div:first-child :is(h1, h2, h3, h4, p) strong {
-  font-weight: 600 !important;
-  color: var(--col-accent, #3ab4ff) !important;
-  -webkit-text-fill-color: var(--col-accent, #3ab4ff) !important;
-}
-
-html body main .section .columns.solution-overview>div>div:nth-child(n + 2),
-html body main .section .columns.solution-overview>div>div:nth-child(n + 2) p {
-  width: 100% !important;
-  margin-top: 0 !important;
-  font-size: 1rem !important;
-  font-weight: 400 !important;
-  line-height: 1.8 !important;
-  color: #cbd5e1 !important;
-  -webkit-text-fill-color: #cbd5e1 !important;
-  text-align: var(--col-text-justify, left) !important;
-}
-
-html body main .section .columns.solution-overview>div:nth-child(n + 2) {
-  display: none !important;
-}
-
-@media (max-width: 900px) {
-  html body main .section .columns.solution-overview>div {
-    grid-template-columns: 1fr !important;
-    gap: 2rem !important;
-  }
-
-  html body main .section .columns.solution-overview>div>div:first-child,
-  html body main .section .columns.solution-overview>div>div:nth-child(2),
-  html body main .section .columns.solution-overview>div>div:nth-child(3) {
-    grid-column: 1 !important;
-  }
-}
-
-/* =========================================================
-10. Feature Split Bottom-Left Teal Ambient Glow & Image Offset
-========================================================= */
-html body main .section:has(.columns.feature-split) {
-  position: relative;
-  overflow-x: clip;
-  padding: var(--col-section-padding, 6.5rem 2rem) !important;
-  background:
-    radial-gradient(ellipse 65% 65% at 12% 100%,
-      rgba(22, 130, 148, 0.56) 0%,
-      rgba(14, 92, 110, 0.34) 42%,
-      transparent 76%),
-    var(--col-section-bg, #0a111d) !important;
-}
-
-html body main .section .columns.feature-split {
-  max-width: var(--col-width, 1240px) !important;
-}
-
-html body main .section .columns.feature-split img,
-html body main .section .columns.feature-split picture img {
-  border-radius: var(--col-image-radius, 4px) !important;
-}
-
-html body main .section .columns.feature-split picture,
-html body main .section .columns.feature-split img,
-html body main .section .columns.feature-split picture img {
-  border-radius: var(--col-image-radius, 4px) !important;
-  overflow: hidden !important;
-}
-
-
-@media (width >=900px) {
-
-  html body main .section .columns.feature-split img,
-  html body main .section .columns.feature-split picture img {
-    transform: translate(var(--col-image-offset-x, 0px), var(--col-image-offset-y, 0px)) !important;
-  }
-}
 
 /* Feature Split: property support (applies only when the property is set) */
 html body main .section .columns.feature-split[style*="--col-text-size:"] p {
