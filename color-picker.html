@@ -3,22 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Brand Color Palette</title>
+  <title>Brand Color Palette & WCAG Checker</title>
   <link rel="icon" href="data:," />
   <link rel="stylesheet" href="./color-picker.css" />
-  <script src="https://da.live/nx/utils/sdk.js" type="module"></script>
+  <script src="https://da.live" type="module"></script>
   <script src="./color-picker.js" type="module"></script>
 </head>
 <body>
   <div class="palette-wrap">
     <h3>Brand Palette</h3>
     <p class="hint">Click a swatch to insert its hex code into the selected cell.</p>
-    <div id="swatches" class="swatch-grid"></div>
-    <div class="custom-row">
-      <label for="custom-color">Custom Hex:</label>
-      <input type="color" id="custom-color" value="#3ab4ff" />
-      <button type="button" id="insert-custom">Insert</button>
+
+    <div class="custom-box">
+      <div class="custom-row">
+        <label for="custom-color">Custom:</label>
+        <input type="color" id="custom-color" value="#3ab4ff" />
+        <input type="text" id="custom-hex-text" value="#3ab4ff" maxlength="7" aria-label="Hex value" />
+        <button type="button" id="insert-custom">Insert</button>
+      </div>
+      <div id="wcag-readout" class="wcag-readout"></div>
+      <div id="recent-row" class="recent-row" hidden></div>
     </div>
+
+    <div id="swatches" class="swatch-grid"></div>
   </div>
 </body>
 </html>
