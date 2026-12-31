@@ -317,13 +317,13 @@ main .columns.feature-split h3 strong {
   background-image: none !important;
   -webkit-background-clip: initial !important;
   background-clip: initial !important;
-  -webkit-text-fill-color: var(--col-heading-accent-color, var(--col-accent, #f43f5e)) !important;
-  color: var(--col-heading-accent-color, var(--col-accent, #f43f5e)) !important;
+  -webkit-text-fill-color: var(--col-heading-accent-color, var(--col-accent, #ffffff)) !important;
+  color: var(--col-heading-accent-color, var(--col-accent, #ffffff)) !important;
 }
 
 main .columns.feature-split p {
-  color: var(--col-text-color, var(--col-text, #cbd5e1)) !important;
-  -webkit-text-fill-color: var(--col-text-color, var(--col-text, #cbd5e1)) !important;
+  color: var(--col-text-color, var(--col-text, #ffffff)) !important;
+  -webkit-text-fill-color: var(--col-text-color, var(--col-text, #ffffff)) !important;
 }
 
 html body main .section .columns.feature-split:is([data-heading-color], [data-title-color], [data-title-size], [data-title-line-height]) :is(h1, h2, h3, h4) {
@@ -334,14 +334,14 @@ html body main .section .columns.feature-split:is([data-heading-color], [data-ti
 }
 
 html body main .section .columns.feature-split[data-heading-accent-color] :is(h1, h2, h3, h4) :is(strong, em, span) {
-  color: var(--col-heading-accent-color, #3ab4ff) !important;
-  -webkit-text-fill-color: var(--col-heading-accent-color, #3ab4ff) !important;
+  color: var(--col-heading-accent-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--col-heading-accent-color, #ffffff) !important;
 }
 
 html body main .section .columns.feature-split[data-text-color] p,
 html body main .section .columns.feature-split[data-text-color] p * {
-  color: var(--col-text-color, #cbd5e1) !important;
-  -webkit-text-fill-color: var(--col-text-color, #cbd5e1) !important;
+  color: var(--col-text-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--col-text-color, #ffffff) !important;
   font-size: var(--col-text-size, 16px) !important;
   line-height: var(--col-text-line-height, 1.6) !important;
 }
@@ -371,14 +371,14 @@ html body main .section .columns.why-bounteous :is(h1, h2, h3) {
 }
 
 html body main .section .columns.why-bounteous :is(h1, h2, h3) :is(strong, .wb-accent) {
-  color: var(--wb-heading-accent, var(--wb-accent-color, #3ab4ff)) !important;
-  -webkit-text-fill-color: var(--wb-heading-accent, var(--wb-accent-color, #3ab4ff)) !important;
+  color: var(--wb-heading-accent, var(--wb-accent-color, #ffffff)) !important;
+  -webkit-text-fill-color: var(--wb-heading-accent, var(--wb-accent-color, #ffffff)) !important;
   font-weight: 700;
 }
 
 html body main .section .columns.why-bounteous p {
-  color: var(--wb-text-color, #cbd5e1) !important;
-  -webkit-text-fill-color: var(--wb-text-color, #cbd5e1) !important;
+  color: var(--wb-text-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--wb-text-color, #ffffff) !important;
   font-size: var(--wb-text-size, 1rem) !important;
   font-weight: var(--col-text-weight, normal) !important;
   text-align: var(--col-text-justify, left) !important;
@@ -386,7 +386,7 @@ html body main .section .columns.why-bounteous p {
 }
 
 html body main .section .columns.why-bounteous li {
-  color: var(--wb-text-color, #cbd5e1) !important;
+  color: var(--wb-text-color, #ffffff) !important;
   font-size: var(--wb-item-size, 0.95rem) !important;
   line-height: var(--wb-item-line-height, 1.55) !important;
 }
@@ -423,15 +423,15 @@ html body main .section .columns.partners {
 }
 
 .columns.partners .partners-text-col :is(h4, h5, h6) {
-  color: var(--ptr-subhead-color, #94a3b8) !important;
-  -webkit-text-fill-color: var(--ptr-subhead-color, #94a3b8) !important;
+  color: var(--ptr-subhead-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--ptr-subhead-color, #ffffff) !important;
   font-size: var(--ptr-subhead-size, 1.125rem) !important;
   font-weight: var(--ptr-subhead-weight, 400) !important;
 }
 
 .columns.partners .partners-text-col p {
-  color: var(--ptr-text-color, #cbd5e1) !important;
-  -webkit-text-fill-color: var(--ptr-text-color, #cbd5e1) !important;
+  color: var(--ptr-text-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--ptr-text-color, #ffffff) !important;
   font-size: var(--ptr-text-size, 1rem) !important;
   text-align: var(--col-text-justify, left) !important;
 }
@@ -490,8 +490,8 @@ html body main .section .columns.media-card {
 }
 
 .columns.media-card .media-card-text-col p {
-  color: var(--mc-text-color, #cbd5e1) !important;
-  -webkit-text-fill-color: var(--mc-text-color, #cbd5e1) !important;
+  color: var(--mc-text-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--mc-text-color, #ffffff) !important;
   font-size: var(--mc-text-size, 1rem) !important;
   font-weight: var(--col-text-weight, normal) !important;
   text-align: var(--col-text-justify, left) !important;
@@ -789,8 +789,8 @@ html body main .section .columns.solution-overview>div>div:first-child :is(h1, h
 
 html body main .section .columns.solution-overview>div>div:first-child :is(h1, h2, h3, h4, p) strong {
   font-weight: 600 !important;
-  color: var(--col-accent, #3ab4ff) !important;
-  -webkit-text-fill-color: var(--col-accent, #3ab4ff) !important;
+  color: var(--col-accent, #ffffff) !important;
+  -webkit-text-fill-color: var(--col-accent, #ffffff) !important;
 }
 
 html body main .section .columns.solution-overview>div>div:nth-child(n + 2),
@@ -800,8 +800,8 @@ html body main .section .columns.solution-overview>div>div:nth-child(n + 2) p {
   font-size: 1rem !important;
   font-weight: 400 !important;
   line-height: 1.8 !important;
-  color: #cbd5e1 !important;
-  -webkit-text-fill-color: #cbd5e1 !important;
+  color: var(--col-text-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--col-text-color, #ffffff) !important;
   text-align: var(--col-text-justify, left) !important;
 }
 
@@ -833,8 +833,8 @@ html body main .section .columns.solution-overview>div>div:first-child :is(h1, h
 }
 
 html body main .section .columns.solution-overview>div>div:first-child :is(h1, h2, h3, h4) strong {
-  color: var(--col-heading-accent-color, var(--col-accent, #66dde8)) !important;
-  -webkit-text-fill-color: var(--col-heading-accent-color, var(--col-accent, #66dde8)) !important;
+  color: var(--col-heading-accent-color, var(--col-accent, #ffffff)) !important;
+  -webkit-text-fill-color: var(--col-heading-accent-color, var(--col-accent, #ffffff)) !important;
 }
 
 @media (width > 900px) {
@@ -845,4 +845,16 @@ html body main .section .columns.solution-overview>div>div:first-child :is(h1, h
 
 html body main .section .columns.solution-overview>div {
   align-items: var(--col-valign, center) !important;
+}
+
+/* Bold words in headings: white unless an accent color is set */
+:where(.section:not(.light-gray)) .columns:where(:not(.checklist)) :is(h1, h2, h3, h4) strong {
+  background: none;
+  color: var(--col-heading-accent-color, var(--col-accent, #ffffff));
+  -webkit-text-fill-color: var(--col-heading-accent-color, var(--col-accent, #ffffff));
+}
+
+:where(.section:not(.light-gray)) .columns:where(:not(.checklist)) p {
+  color: var(--col-text-color, #ffffff);
+  -webkit-text-fill-color: var(--col-text-color, #ffffff);
 }
