@@ -258,7 +258,7 @@ function applyCardConfig(block) {
 
   const isTextOnlyVariant = block.classList.contains('services')
     || block.classList.contains('industries')
-    || block.classList.contains('offerings');
+    || block.classList.contains('offerings') || block.classList.contains('solutions');
 
   const rows = Array.from(block.children);
   const contentRows = [];
