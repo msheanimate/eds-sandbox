@@ -24,32 +24,93 @@ function fixSpacing(val) {
     .join(' ');
 }
 
+function fixGlowPosition(val) {
+  if (!val) return '';
+  const lower = val.trim().toLowerCase().replace(/;+$/, '');
+  const presets = {
+    left: '15% 50%',
+    right: '85% 50%',
+    upper: '50% 10%',
+    top: '50% 10%',
+    lower: '50% 90%',
+    bottom: '50% 90%',
+    'upper-left': '15% 10%',
+    'top-left': '15% 10%',
+    'upper-right': '85% 10%',
+    'top-right': '85% 10%',
+    'lower-left': '15% 90%',
+    'bottom-left': '15% 90%',
+    'lower-right': '85% 95%',
+    'bottom-right': '85% 95%',
+    center: '50% 50%',
+  };
+  return presets[lower] || lower;
+}
+
+function splitLines(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+  doc.querySelectorAll('p, div, h1, h2, h3, h4, h5, h6, li').forEach((el) => el.append('\n'));
+  return doc.body.textContent
+    .split('\n')
+    .map((s) => s.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+}
+
 const STYLE_KEYS = {
   background: ['--ss-bg', fixColor],
   'bg-color': ['--ss-bg', fixColor],
   'glow-color': ['--ss-glow-primary', fixColor],
   'glow-primary': ['--ss-glow-primary', fixColor],
   'glow-secondary': ['--ss-glow-secondary', fixColor],
+  'card-glow-color': ['--card-glow-color', fixColor],
+  'hover-glow-color': ['--card-glow-color', fixColor],
+  'glow-position': ['--card-glow-pos', fixGlowPosition],
+  'card-glow-position': ['--card-glow-pos', fixGlowPosition],
   'eyebrow-color': ['--ss-eyebrow-color', fixColor],
   'eyebrow-size': ['--ss-eyebrow-size', fixUnit],
   'heading-color': ['--ss-heading-color', fixColor],
   'heading-accent-color': ['--ss-heading-accent', fixColor],
   'heading-size': ['--ss-heading-size', fixUnit],
   'heading-line-height': ['--ss-heading-lh', (v) => v.trim().replace(/;+$/, '')],
+  'gallery-description-color': ['--card-gallery-desc-color', fixColor],
+  'gallery-description-size': ['--card-gallery-desc-size', fixUnit],
   'title-size': ['--card-title-size', fixUnit],
   'header-size': ['--card-title-size', fixUnit],
   'title-color': ['--card-title-color', fixColor],
   'header-color': ['--card-title-color', fixColor],
+  'title-weight': ['--card-title-weight', (v) => v.trim().replace(/;+$/, '')],
+  'header-weight': ['--card-title-weight', (v) => v.trim().replace(/;+$/, '')],
   'title-line-height': ['--card-title-lh', (v) => v.trim().replace(/;+$/, '')],
   'header-line-height': ['--card-title-lh', (v) => v.trim().replace(/;+$/, '')],
   'title-margin': ['--card-title-margin', fixSpacing],
   'header-margin': ['--card-title-margin', fixSpacing],
+  'title-padding': ['--card-title-padding', fixSpacing],
+  'header-padding': ['--card-title-padding', fixSpacing],
+  'title-align': ['--card-title-align', (v) => v.trim().toLowerCase().replace(/;+$/, '')],
+  'header-align': ['--card-title-align', (v) => v.trim().toLowerCase().replace(/;+$/, '')],
+  'title-letter-spacing': ['--card-title-ls', fixUnit],
+  'header-letter-spacing': ['--card-title-ls', fixUnit],
+  'title-transform': ['--card-title-transform', (v) => v.trim().toLowerCase().replace(/;+$/, '')],
+  'header-transform': ['--card-title-transform', (v) => v.trim().toLowerCase().replace(/;+$/, '')],
   'description-size': ['--card-text-size', fixUnit],
   'text-size': ['--card-text-size', fixUnit],
   'description-color': ['--card-text-color', fixColor],
   'text-color': ['--card-text-color', fixColor],
+  'description-weight': ['--card-text-weight', (v) => v.trim().replace(/;+$/, '')],
+  'text-weight': ['--card-text-weight', (v) => v.trim().replace(/;+$/, '')],
   'description-line-height': ['--card-text-lh', (v) => v.trim().replace(/;+$/, '')],
   'text-line-height': ['--card-text-lh', (v) => v.trim().replace(/;+$/, '')],
+  'description-margin': ['--card-text-margin', fixSpacing],
+  'text-margin': ['--card-text-margin', fixSpacing],
+  'description-padding': ['--card-text-padding', fixSpacing],
+  'text-padding': ['--card-text-padding', fixSpacing],
+  'description-align': ['--card-text-align', (v) => v.trim().toLowerCase().replace(/;+$/, '')],
+  'text-align': ['--card-text-align', (v) => v.trim().toLowerCase().replace(/;+$/, '')],
+  'description-letter-spacing': ['--card-text-ls', fixUnit],
+  'text-letter-spacing': ['--card-text-ls', fixUnit],
+  'description-transform': ['--card-text-transform', (v) => v.trim().toLowerCase().replace(/;+$/, '')],
+  'text-transform': ['--card-text-transform', (v) => v.trim().toLowerCase().replace(/;+$/, '')],
   'cta-color': ['--card-cta-color', fixColor],
   'cta-size': ['--card-cta-size', fixUnit],
   'container-min-height': ['--card-container-min-height', fixUnit],
@@ -58,6 +119,7 @@ const STYLE_KEYS = {
   'card-radius': ['--cards-radius', fixUnit],
   'card-gap': ['--cards-gap', fixSpacing],
 };
+
 function injectHeaderFromMeta(block, section, metaText) {
   if (!section) return;
 
@@ -69,32 +131,25 @@ function injectHeaderFromMeta(block, section, metaText) {
     section.insertBefore(wrapper, cardsWrapper);
   }
 
-  // Remove empty placeholder paragraphs left by da.live
   wrapper.querySelectorAll('p, h1, h2, h3').forEach((el) => {
     if (!el.textContent.trim()) el.remove();
   });
 
   if (metaText.headerRow) {
-    const cells = [...metaText.headerRow.children].filter((c) => c.textContent.trim());
-    const rawHTML = cells.map((c) => c.innerHTML).join('<br>');
-    const lines = rawHTML
-      .replace(/<\/(p|div|h[1-6]|li)>/gi, '\n')
-      .replace(/<br\s*\/?>/gi, '\n')
-      .split('\n')
-      .map((s) => s.trim())
-      .filter(Boolean);
+    const cells = Array.from(metaText.headerRow.children).filter((c) => c.textContent.trim());
+    const lines = splitLines(cells.map((c) => c.innerHTML).join('<br>'));
 
     if (lines.length >= 2) {
       const p = document.createElement('p');
-      p.textContent = lines[0].replace(/<\/?[^>]+>/g, '').trim();
+      p.textContent = lines.at(0);
       wrapper.prepend(p);
 
       const h2 = document.createElement('h2');
-      h2.innerHTML = lines.slice(1).join(' ');
+      h2.textContent = lines.slice(1).join(' ');
       wrapper.append(h2);
     } else if (lines.length === 1) {
       const h2 = document.createElement('h2');
-      h2.innerHTML = lines[0];
+      h2.textContent = lines.at(0);
       wrapper.append(h2);
     }
     metaText.headerRow.remove();
@@ -121,6 +176,17 @@ function injectHeaderFromMeta(block, section, metaText) {
     }
     wrapper.append(h2);
   }
+
+  if (metaText.descriptions?.length) {
+    metaText.descriptions.forEach((descText) => {
+      descText.split(/\n+/).map((s) => s.trim()).filter(Boolean).forEach((line) => {
+        const p = document.createElement('p');
+        p.className = 'cards-gallery-description';
+        p.textContent = line;
+        wrapper.append(p);
+      });
+    });
+  }
 }
 
 function applyCustomValue(block, section, rawKey, rawVal, metaText) {
@@ -139,6 +205,22 @@ function applyCustomValue(block, section, rawKey, rawVal, metaText) {
   if (key === 'heading-accent' || key === 'heading-accent-text') {
     metaText.headingAccent = val;
     return;
+  }
+  if (key === 'description' || key === 'subhead' || key === 'intro') {
+    metaText.descriptions = metaText.descriptions || Array.from('');
+    metaText.descriptions.push(rawVal.trim());
+    return;
+  }
+  if (key === 'show-learn-more' || key === 'show-cta') {
+    const show = ['true', 'yes', '1', 'always'].includes(val.toLowerCase());
+    block.dataset.showLearnMore = show ? 'true' : 'false';
+    return;
+  }
+
+  if (key === 'glow-color') {
+    const color = fixColor(val);
+    block.style.setProperty('--card-glow-color', color);
+    if (section) section.style.setProperty('--card-glow-color', color);
   }
 
   if (key === 'container-justify-text' || key === 'justify-text' || key === 'text-align') {
@@ -163,7 +245,6 @@ function applyCustomValue(block, section, rawKey, rawVal, metaText) {
     if (section) section.style.setProperty(cssVar, formatted);
   }
 }
-
 function applyCardConfig(block) {
   const section = block.closest('.section, .cards-container');
   const metaText = {};
@@ -175,13 +256,17 @@ function applyCardConfig(block) {
     });
   }
 
-  const rows = [...block.children];
-  const contentRows = [];
+  const isTextOnlyVariant = block.classList.contains('services')
+    || block.classList.contains('industries')
+    || block.classList.contains('offerings');
+
+  const rows = Array.from(block.children);
+  const contentRows = Array.from('');
   let inMergedMeta = false;
 
   rows.forEach((row) => {
-    const cells = [...row.children];
-    const firstCellText = cells[0]?.textContent.trim().toLowerCase().replace(/[:;]+$/, '') || '';
+    const cells = Array.from(row.children);
+    const firstCellText = cells.at(0)?.textContent.trim().toLowerCase().replace(/[:;]+$/, '') || '';
 
     if (firstCellText === 'section-metadata' || firstCellText === 'sections-metadata') {
       inMergedMeta = true;
@@ -190,7 +275,7 @@ function applyCardConfig(block) {
     }
 
     if (inMergedMeta) {
-      applyCustomValue(block, section, firstCellText, cells[1]?.textContent, metaText);
+      applyCustomValue(block, section, firstCellText, cells.at(1)?.textContent, metaText);
       row.remove();
       return;
     }
@@ -203,12 +288,17 @@ function applyCardConfig(block) {
       || firstCellText === 'section-heading'
       || firstCellText === 'heading-accent'
       || firstCellText === 'heading-accent-text'
+      || firstCellText === 'description'
+      || firstCellText === 'subhead'
+      || firstCellText === 'intro'
+      || firstCellText === 'show-learn-more'
+      || firstCellText === 'show-cta'
       || Boolean(STYLE_KEYS[firstCellText]);
 
     if (isConfig && cells.length >= 2) {
-      applyCustomValue(block, section, firstCellText, cells[1]?.textContent, metaText);
+      applyCustomValue(block, section, firstCellText, cells.at(1)?.textContent, metaText);
       row.remove();
-    } else if (contentRows.length === 0 && !row.querySelector('picture, img') && row.textContent.trim()) {
+    } else if (!isTextOnlyVariant && contentRows.length === 0 && cells.length === 1 && !row.querySelector('picture, img') && row.textContent.trim()) {
       metaText.headerRow = row;
     } else {
       contentRows.push(row);
@@ -228,7 +318,7 @@ export default function decorate(block) {
 
   contentRows.forEach((row) => {
     const li = document.createElement('li');
-    const cols = [...row.children];
+    const cols = Array.from(row.children);
 
     const imgCol = cols.find((col) => col.querySelector('picture, img'));
     if (imgCol) {
@@ -249,7 +339,7 @@ export default function decorate(block) {
     textGroup.className = 'cards-card-text-group';
 
     let ctaEl = null;
-    const lines = [];
+    const lines = Array.from('');
 
     textCols.forEach((col) => {
       const link = col.querySelector('a[href]');
@@ -260,16 +350,7 @@ export default function decorate(block) {
         ctaEl.textContent = link.textContent.replace(/→/g, '').trim() || 'Learn more';
       }
 
-      const rawLines = col.innerHTML
-        .replace(/<\/(p|div|h[1-6]|li)>/gi, '\n')
-        .replace(/<br\s*\/?>/gi, '\n')
-        .split('\n')
-        .map((chunk) => {
-          const tmp = document.createElement('div');
-          tmp.innerHTML = chunk;
-          return tmp.textContent.replace(/\s+/g, ' ').trim();
-        })
-        .filter(Boolean);
+      const rawLines = splitLines(col.innerHTML);
 
       rawLines.forEach((txt) => {
         if (/^learn\s*more/i.test(txt)) {
@@ -287,7 +368,7 @@ export default function decorate(block) {
     if (lines.length > 0) {
       const titleEl = document.createElement('h3');
       titleEl.className = 'cards-card-title';
-      titleEl.textContent = lines[0];
+      titleEl.textContent = lines.at(0);
       textGroup.append(titleEl);
     }
 
@@ -314,9 +395,14 @@ export default function decorate(block) {
     ul.append(li);
   });
 
-    const section = block.closest('.section') || block.parentElement;
+  const section = block.closest('.section') || block.parentElement;
   const anchor = block.closest('.cards-wrapper') || block;
-  if (section && !section.querySelector('.cards-section-header')) {
+  const hasExistingHeader = section?.querySelector('.default-content-wrapper :is(h1, h2, h3)');
+  const isDefaultCards = block.classList.length === 2
+    && block.classList.contains('cards')
+    && block.classList.contains('block');
+
+  if (section && !section.querySelector('.cards-section-header') && !hasExistingHeader && isDefaultCards) {
     const eyebrowText = section.dataset.eyebrow || block.dataset.eyebrow || 'SOLUTIONS';
     const headingText = section.dataset.heading || block.dataset.heading || 'Enterprise AI solutions for organizations at every stage of adoption';
     const accentText = section.dataset.headingAccent || block.dataset.headingAccent || 'Enterprise AI solutions';
@@ -344,7 +430,6 @@ export default function decorate(block) {
     header.append(h2);
     anchor.before(header);
   }
-
 
   ul.querySelectorAll('picture > img').forEach((img) => {
     img.closest('picture').replaceWith(

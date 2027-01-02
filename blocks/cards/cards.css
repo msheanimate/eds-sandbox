@@ -1,300 +1,389 @@
-html body main .section:has(.cards) {
-  position: relative !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: clamp(4.5rem, 7vw, 6.5rem) clamp(1.5rem, 4vw, 2.5rem) !important;
-  background-color: var(--ss-bg, #0b0e1a) !important;
-  background-image: radial-gradient(
-    ellipse 65% 46% at 50% 0%,
-    var(--ss-glow-primary, rgba(67, 56, 202, 0.38)) 0%,
-    var(--ss-glow-secondary, rgba(30, 27, 75, 0.18)) 50%,
-    transparent 85%
-  ) !important;
-  color: #ffffff !important;
-  box-sizing: border-box !important;
-}
-
+/* =========================================================
+   Card Gallery Title & Multi-Paragraph Description
+   ========================================================= */
 html body main .section:has(.cards) .default-content-wrapper {
-  max-width: 820px !important;
-  margin: 0 auto clamp(2.75rem, 4.5vw, 3.75rem) !important;
-  padding: 0 !important;
-  text-align: center !important;
+  max-width: 900px !important;
 }
 
-html body main .section:has(.cards) .default-content-wrapper > p:first-child {
-  margin: 0 0 1rem !important;
-  font-size: var(--ss-eyebrow-size, 0.75rem) !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.16em !important;
-  text-transform: uppercase !important;
-  color: var(--ss-eyebrow-color, #e2e8f0) !important;
-}
-
-html body main .section:has(.cards) .default-content-wrapper :is(h1, h2, h3) {
-  margin: 0 !important;
-  font-size: var(--ss-heading-size, clamp(2rem, 3.6vw, 2.85rem)) !important;
+html body main .section:has(.cards) .default-content-wrapper>p:not(:first-child),
+html body main .section:has(.cards) .default-content-wrapper>h2+p,
+html body main .section:has(.cards) .default-content-wrapper .cards-gallery-description {
+  margin: 1.5rem auto 0 !important;
+  max-width: 860px !important;
+  font-size: var(--card-gallery-desc-size, 0.975rem) !important;
   font-weight: 400 !important;
-  line-height: var(--ss-heading-lh, 1.18) !important;
-  letter-spacing: -0.02em !important;
-  color: var(--ss-heading-color, #ffffff) !important;
-  -webkit-text-fill-color: var(--ss-heading-color, #ffffff) !important;
-  background: none !important;
+  line-height: 1.7 !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  color: var(--card-gallery-desc-color, #e2e8f0) !important;
+  -webkit-text-fill-color: var(--card-gallery-desc-color, #e2e8f0) !important;
 }
 
-html body main .section:has(.cards) .default-content-wrapper :is(h1, h2, h3) strong {
-  font-weight: 700 !important;
-  background: var(--ss-heading-accent, linear-gradient(90deg, #38bdf8 0%, #7c3aed 100%)) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
-}
-html body main .section:has(.cards) .cards-wrapper,
-html body main .section .cards,
-html body main .section .cards.solutions-cards {
-  max-width: 1380px !important;
-  width: 100% !important;
-  margin: 0 auto !important;
-  padding: 0 !important;
-  box-sizing: border-box !important;
+/* =========================================================
+   1. Variant: cards (services) — Static Glass Cards, No Hover
+   ========================================================= */
+html body main .section:has(.cards.services) {
+  background-color: var(--ss-bg, #070b14) !important;
+  background-image: radial-gradient(ellipse 75% 42% at 50% 100%,
+      var(--ss-glow-primary, rgba(20, 125, 138, 0.34)) 0%,
+      var(--ss-glow-secondary, rgba(13, 74, 86, 0.14)) 55%,
+      transparent 85%) !important;
 }
 
-html body main .section .cards > ul,
-html body main .section .cards.solutions-cards > ul {
-  list-style: none !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  display: grid !important;
+html body main .section .cards.services>ul {
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 1.35rem !important;
+  gap: var(--cards-gap, 1.35rem) !important;
   align-items: stretch !important;
 }
 
-html body main .section .cards > ul > li,
-html body main .section .cards.solutions-cards > ul > li {
-  position: relative !important;
-  min-width: 0 !important;
-  width: 100% !important;
-  height: 335px !important;
-  min-height: 335px !important;
-  max-height: 335px !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border-radius: 14px !important;
-  border: 1px solid rgba(255, 255, 255, 0.08) !important;
-  background-color: #121524 !important;
-  overflow: hidden !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-end !important;
-  box-sizing: border-box !important;
-  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease !important;
+html body main .section .cards.services>ul>li {
+  height: auto !important;
+  min-height: var(--card-container-min-height, 360px) !important;
+  max-height: none !important;
+  padding: var(--card-container-padding, 2.25rem 1.85rem 2.5rem) !important;
+  border-radius: var(--cards-radius, 12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.045) 0%,
+      rgba(255, 255, 255, 0.015) 100%) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+  justify-content: flex-start !important;
+  cursor: default !important;
 }
 
-html body main .section .cards > ul > li.has-cta {
-  cursor: pointer;
+html body main .section .cards.services>ul>li:hover {
+  transform: none !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
 }
 
-html body main .section .cards > ul > li:hover {
-  transform: translateY(-4px) !important;
-  border-color: rgba(255, 255, 255, 0.28) !important;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55) !important;
+html body main .section .cards.services .cards-card-image,
+html body main .section .cards.services .cards-card-cta {
+  display: none !important;
 }
 
-html body main .section .cards .cards-card-image {
-  position: absolute !important;
-  inset: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  z-index: 0 !important;
-  pointer-events: none;
-}
-
-html body main .section .cards .cards-card-image::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(9, 12, 24, 0.02) 0%,
-    rgba(9, 12, 24, 0.28) 45%,
-    rgba(9, 12, 24, 0.82) 76%,
-    rgba(9, 12, 24, 0.94) 100%
-  );
-}
-
-html body main .section .cards .cards-card-image picture,
-html body main .section .cards .cards-card-image img {
-  width: 100% !important;
+html body main .section .cards.services .cards-card-body {
   height: 100% !important;
-  aspect-ratio: auto !important;
-  object-fit: cover !important;
-  object-position: center top !important;
-  display: block !important;
-  transition: transform 0.45s ease;
-}
-
-html body main .section .cards > ul > li:hover .cards-card-image img {
-  transform: scale(1.04);
-}
-html body main .section .cards .cards-card-body {
-  position: relative !important;
-  z-index: 2 !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
-  padding: 1.5rem 1.65rem 2.75rem !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: flex-end !important;
-  align-items: flex-start !important;
-  text-align: left !important;
-  overflow-wrap: break-word !important;
-}
-
-html body main .section .cards .cards-card-text-group {
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: flex-start !important;
-  text-align: left !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  margin: 0 !important;
   padding: 0 !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
 }
 
-html body main .section .cards .cards-card-title {
-  display: block !important;
-  width: 100% !important;
-  margin: 0 0 0.65rem !important;
-  padding: 0 !important;
-  font-size: 1.05rem !important;
+html body main .section .cards.services .cards-card-text-group {
+  height: 100% !important;
+  justify-content: flex-start !important;
+}
+
+html body main .section .cards.services .cards-card-title {
+  margin: var(--card-title-margin, 0 0 2.5rem) !important;
+  font-size: var(--card-title-size, 1.35rem) !important;
   font-weight: 600 !important;
-  line-height: 1.32 !important;
-  letter-spacing: -0.015em !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  background: none !important;
-  background-image: none !important;
-  text-decoration: none !important;
-  white-space: normal !important;
+  line-height: var(--card-title-lh, 1.28) !important;
+  color: var(--card-title-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--card-title-color, #ffffff) !important;
 }
 
-html body main .section .cards .cards-card-description {
-  display: block !important;
-  width: 100% !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  font-size: 0.78rem !important;
+html body main .section .cards.services .cards-card-description {
+  margin-top: auto !important;
+  font-size: var(--card-text-size, 0.9rem) !important;
   font-weight: 400 !important;
-  line-height: 1.5 !important;
-  color: rgba(226, 232, 240, 0.85) !important;
-  -webkit-text-fill-color: rgba(226, 232, 240, 0.85) !important;
-  background: none !important;
-  background-image: none !important;
-  white-space: normal !important;
-}
-
-html body main .section .cards .cards-card-cta {
-  display: inline-flex !important;
-  align-items: center !important;
-  align-self: flex-start !important;
-  gap: 0.4rem !important;
-  max-height: 0 !important;
-  opacity: 0 !important;
-  overflow: hidden !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  font-size: 0.78rem !important;
-  font-weight: 600 !important;
-  line-height: 1.3 !important;
-  text-decoration: none !important;
-  background: none !important;
-  color: #ffffff !important;
-  -webkit-text-fill-color: #ffffff !important;
-  transition: max-height 0.25s ease, opacity 0.25s ease, margin-top 0.25s ease !important;
-}
-
-html body main .section .cards > ul > li:hover .cards-card-cta,
-html body main .section .cards > ul > li:focus-within .cards-card-cta {
-  max-height: 2.5rem !important;
-  opacity: 1 !important;
-  margin-top: 0.85rem !important;
-}
-
-html body main .section .cards .cards-card-cta::after {
-  content: '\2192';
-  display: inline-block;
-  transition: transform 0.2s ease;
-}
-
-html body main .section .cards .cards-card-cta:hover::after {
-  transform: translateX(4px);
+  line-height: var(--card-text-lh, 1.65) !important;
+  color: var(--card-text-color, rgba(226, 232, 240, 0.85)) !important;
+  -webkit-text-fill-color: var(--card-text-color, rgba(226, 232, 240, 0.85)) !important;
 }
 
 @media (max-width: 1024px) {
-  html body main .section .cards > ul,
-  html body main .section .cards.solutions-cards > ul {
+  html body main .section .cards.services>ul {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-
-  html body main .section .cards .cards-card-cta {
-    max-height: 2.5rem !important;
-    opacity: 1 !important;
-    margin-top: 0.85rem !important;
   }
 }
 
 @media (max-width: 600px) {
-  html body main .section .cards > ul,
-  html body main .section .cards.solutions-cards > ul {
+  html body main .section .cards.services>ul {
     grid-template-columns: 1fr !important;
   }
 
-  html body main .section .cards > ul > li,
-  html body main .section .cards.solutions-cards > ul > li {
-    height: auto !important;
-    min-height: 335px !important;
-    max-height: none !important;
+  html body main .section .cards.services>ul>li {
+    min-height: auto !important;
+  }
+
+  html body main .section .cards.services .cards-card-description {
+    margin-top: 1.5rem !important;
   }
 }
-html body main .section:has(.cards) .cards-section-header {
-  max-width: 820px !important;
-  margin: 0 auto clamp(2.75rem, 4.5vw, 3.75rem) !important;
-  padding: 0 !important;
-  text-align: center !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
+
+/* =========================================================
+   2. Variant: cards (industries) — Hover Glow + Centered Bottom Row
+   ========================================================= */
+html body main .section:has(.cards.industries) {
+  background-color: var(--ss-bg, #090c16) !important;
+  background-image: none !important;
 }
 
-html body main .section:has(.cards) .cards-eyebrow {
-  margin: 0 0 1rem !important;
-  font-size: var(--ss-eyebrow-size, 0.75rem) !important;
-  font-weight: 600 !important;
-  letter-spacing: 0.16em !important;
-  text-transform: uppercase !important;
-  color: var(--ss-eyebrow-color, #e2e8f0) !important;
-}
-
-html body main .section:has(.cards) .cards-heading {
-  margin: 0 !important;
-  font-size: var(--ss-heading-size, clamp(2rem, 3.6vw, 2.85rem)) !important;
-  font-weight: 400 !important;
-  line-height: var(--ss-heading-lh, 1.18) !important;
-  letter-spacing: -0.02em !important;
-  color: var(--ss-heading-color, #ffffff) !important;
-  -webkit-text-fill-color: var(--ss-heading-color, #ffffff) !important;
+html body main .section:has(.cards.industries) .default-content-wrapper :is(h1, h2, h3) strong {
   background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: var(--ss-heading-accent, #ffffff) !important;
+  color: var(--ss-heading-accent, #ffffff) !important;
+  font-weight: 700 !important;
 }
 
-html body main .section:has(.cards) .cards-heading strong {
+html body main .section .cards.industries>ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: var(--cards-gap, 1.35rem) !important;
+}
+
+html body main .section .cards.industries>ul>li {
+  position: relative !important;
+  flex: 0 1 calc((100% - (3 * var(--cards-gap, 1.35rem))) / 4) !important;
+  width: calc((100% - (3 * var(--cards-gap, 1.35rem))) / 4) !important;
+  height: auto !important;
+  min-height: var(--card-container-min-height, 360px) !important;
+  max-height: none !important;
+  padding: var(--card-container-padding, 2.25rem 1.85rem 2rem) !important;
+  border-radius: var(--cards-radius, 12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background-color: #161822 !important;
+  background-image: none !important;
+  justify-content: flex-start !important;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+}
+
+html body main .section .cards.industries>ul>li::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 85% 95%,
+      rgba(99, 60, 210, 0.72) 0%,
+      rgba(59, 42, 145, 0.45) 42%,
+      transparent 78%);
+  transition: opacity 0.35s ease;
+}
+
+html body main .section .cards.industries>ul>li:hover,
+html body main .section .cards.industries>ul>li:focus-within {
+  transform: none !important;
+  border-color: rgba(139, 92, 246, 0.4) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45) !important;
+}
+
+html body main .section .cards.industries>ul>li:hover::before,
+html body main .section .cards.industries>ul>li:focus-within::before {
+  opacity: 1;
+}
+
+html body main .section .cards.industries .cards-card-image {
+  display: none !important;
+}
+
+html body main .section .cards.industries .cards-card-body {
+  height: 100% !important;
+  padding: 0 !important;
+  justify-content: space-between !important;
+  align-items: flex-start !important;
+}
+
+html body main .section .cards.industries .cards-card-text-group {
+  justify-content: flex-start !important;
+}
+
+html body main .section .cards.industries .cards-card-title {
+  margin: var(--card-title-margin, 0 0 2.25rem) !important;
+  font-size: var(--card-title-size, 1.25rem) !important;
+  font-weight: 600 !important;
+  line-height: var(--card-title-lh, 1.3) !important;
+  color: var(--card-title-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--card-title-color, #ffffff) !important;
+}
+
+html body main .section .cards.industries .cards-card-description {
+  font-size: var(--card-text-size, 0.875rem) !important;
+  font-weight: 400 !important;
+  line-height: var(--card-text-lh, 1.65) !important;
+  color: var(--card-text-color, rgba(226, 232, 240, 0.88)) !important;
+  -webkit-text-fill-color: var(--card-text-color, rgba(226, 232, 240, 0.88)) !important;
+}
+
+html body main .section .cards.industries .cards-card-cta {
+  max-height: 2rem !important;
+  opacity: 0 !important;
+  transform: translateY(10px) !important;
+  margin-top: 1.5rem !important;
+  font-size: var(--card-cta-size, 0.825rem) !important;
+  color: var(--card-cta-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--card-cta-color, #ffffff) !important;
+  transition: opacity 0.28s ease, transform 0.28s ease !important;
+}
+
+html body main .section .cards.industries>ul>li:hover .cards-card-cta,
+html body main .section .cards.industries>ul>li:focus-within .cards-card-cta {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+@media (max-width: 1024px) {
+  html body main .section .cards.industries>ul>li {
+    flex: 0 1 calc((100% - var(--cards-gap, 1.35rem)) / 2) !important;
+    width: calc((100% - var(--cards-gap, 1.35rem)) / 2) !important;
+  }
+
+  html body main .section .cards.industries .cards-card-cta {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  html body main .section .cards.industries>ul>li {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-height: auto !important;
+  }
+}
+
+/* =========================================================
+   3. Variant: cards (offerings) — Centered Static Cards (e.g., 2-Up)
+   ========================================================= */
+html body main .section:has(.cards.offerings) {
+  background-color: var(--ss-bg, #090c16) !important;
+  background-image: none !important;
+}
+
+html body main .section:has(.cards.offerings) .default-content-wrapper :is(h1, h2, h3) strong {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--ss-heading-accent, #ffffff) !important;
+  -webkit-text-fill-color: var(--ss-heading-accent, #ffffff) !important;
   font-weight: 700 !important;
-  background: var(--ss-heading-accent, linear-gradient(90deg, #38bdf8 0%, #7c3aed 100%)) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-  color: transparent !important;
+}
+
+html body main .section .cards.offerings>ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: var(--cards-gap, 1.5rem) !important;
+}
+
+html body main .section .cards.offerings>ul>li {
+  flex: 0 1 320px !important;
+  width: 320px !important;
+  max-width: 100% !important;
+  height: auto !important;
+  min-height: var(--card-container-min-height, 360px) !important;
+  max-height: none !important;
+  padding: var(--card-container-padding, 2.25rem 2rem 2.5rem) !important;
+  border-radius: var(--cards-radius, 12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background-color: #161822 !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: none !important;
+  justify-content: flex-start !important;
+  cursor: default !important;
+}
+
+html body main .section .cards.offerings>ul>li:hover {
+  transform: none !important;
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+html body main .section .cards.offerings .cards-card-image,
+html body main .section .cards.offerings .cards-card-cta {
+  display: none !important;
+}
+
+html body main .section .cards.offerings .cards-card-body {
+  height: 100% !important;
+  padding: 0 !important;
+  justify-content: flex-start !important;
+}
+
+html body main .section .cards.offerings .cards-card-title {
+  margin: var(--card-title-margin, 0 0 2.25rem) !important;
+  font-size: var(--card-title-size, 1.25rem) !important;
+  font-weight: 600 !important;
+  line-height: var(--card-title-lh, 1.3) !important;
+  color: var(--card-title-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--card-title-color, #ffffff) !important;
+}
+
+html body main .section .cards.offerings .cards-card-description {
+  font-size: var(--card-text-size, 0.875rem) !important;
+  font-weight: 400 !important;
+  line-height: var(--card-text-lh, 1.65) !important;
+  color: var(--card-text-color, rgba(226, 232, 240, 0.88)) !important;
+  -webkit-text-fill-color: var(--card-text-color, rgba(226, 232, 240, 0.88)) !important;
+}
+
+@media (max-width: 680px) {
+  html body main .section .cards.offerings>ul>li {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+    min-height: auto !important;
+  }
+}
+
+/* =========================================================
+   Configurable Glow Cards: Glow Color/Position, Show CTA & Full Text Controls
+   ========================================================= */
+
+/* Dynamic hover glow color & position (left, right, upper, lower, or X% Y%) */
+html body main .section .cards.industries>ul>li::before {
+  background: radial-gradient(circle at var(--card-glow-pos, 85% 95%),
+      var(--card-glow-color, var(--ss-glow-primary, rgba(99, 60, 210, 0.72))) 0%,
+      color-mix(in srgb, var(--card-glow-color, var(--ss-glow-primary, rgba(59, 42, 145, 0.45))) 55%, transparent) 42%,
+      transparent 78%) !important;
+}
+
+/* Always show or hide "Learn more ->" when show-learn-more is set */
+html body main .section .cards[data-show-learn-more="true"] .cards-card-cta {
+  max-height: 2.5rem !important;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  margin-top: 1.25rem !important;
+}
+
+html body main .section .cards[data-show-learn-more="false"] .cards-card-cta {
+  display: none !important;
+}
+
+/* Full header/title typography controls */
+html body main .section .cards .cards-card-title {
+  font-size: var(--card-title-size, 1.25rem) !important;
+  font-weight: var(--card-title-weight, 600) !important;
+  line-height: var(--card-title-lh, 1.3) !important;
+  letter-spacing: var(--card-title-ls, -0.015em) !important;
+  text-transform: var(--card-title-transform, none) !important;
+  text-align: var(--card-title-align, left) !important;
+  margin: var(--card-title-margin, 0 0 2.25rem) !important;
+  padding: var(--card-title-padding, 0) !important;
+  color: var(--card-title-color, #ffffff) !important;
+  -webkit-text-fill-color: var(--card-title-color, #ffffff) !important;
+}
+
+/* Full description typography controls */
+html body main .section .cards .cards-card-description {
+  font-size: var(--card-text-size, 0.875rem) !important;
+  font-weight: var(--card-text-weight, 400) !important;
+  line-height: var(--card-text-lh, 1.65) !important;
+  letter-spacing: var(--card-text-ls, normal) !important;
+  text-transform: var(--card-text-transform, none) !important;
+  text-align: var(--card-text-align, left) !important;
+  margin: var(--card-text-margin, 0) !important;
+  padding: var(--card-text-padding, 0) !important;
+  color: var(--card-text-color, rgba(226, 232, 240, 0.88)) !important;
+  -webkit-text-fill-color: var(--card-text-color, rgba(226, 232, 240, 0.88)) !important;
 }
