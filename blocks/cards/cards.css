@@ -387,3 +387,38 @@ html body main .section .cards .cards-card-description {
   color: var(--card-text-color, rgba(226, 232, 240, 0.88)) !important;
   -webkit-text-fill-color: var(--card-text-color, rgba(226, 232, 240, 0.88)) !important;
 }
+
+/* Ensure base ul/li reset and grid layout apply to all cards variants */
+html body main .section .cards>ul {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+html body main .section .cards.services>ul {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: var(--cards-gap, 1.35rem) !important;
+  align-items: stretch !important;
+}
+
+html body main .section .cards.services>ul>li {
+  display: flex !important;
+  flex-direction: column !important;
+  list-style: none !important;
+}
+
+html body main .section .cards.services .cards-card-body,
+html body main .section .cards.services .cards-card-text-group,
+html body main .section .cards.services .cards-card-title,
+html body main .section .cards.services .cards-card-description {
+  display: flex !important;
+  flex-direction: column !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html body main .section .cards.services .cards-card-title,
+html body main .section .cards.services .cards-card-description {
+  display: block !important;
+}

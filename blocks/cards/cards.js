@@ -141,7 +141,7 @@ function injectHeaderFromMeta(block, section, metaText) {
 
     if (lines.length >= 2) {
       const p = document.createElement('p');
-      p.textContent = lines.at(0);
+      p.textContent = lines[0];
       wrapper.prepend(p);
 
       const h2 = document.createElement('h2');
@@ -149,7 +149,7 @@ function injectHeaderFromMeta(block, section, metaText) {
       wrapper.append(h2);
     } else if (lines.length === 1) {
       const h2 = document.createElement('h2');
-      h2.textContent = lines.at(0);
+      h2.textContent = lines[0];
       wrapper.append(h2);
     }
     metaText.headerRow.remove();
@@ -207,7 +207,7 @@ function applyCustomValue(block, section, rawKey, rawVal, metaText) {
     return;
   }
   if (key === 'description' || key === 'subhead' || key === 'intro') {
-    metaText.descriptions = metaText.descriptions || Array.from('');
+    metaText.descriptions = metaText.descriptions || [];
     metaText.descriptions.push(rawVal.trim());
     return;
   }
@@ -261,7 +261,7 @@ function applyCardConfig(block) {
     || block.classList.contains('offerings');
 
   const rows = Array.from(block.children);
-  const contentRows = Array.from('');
+  const contentRows = [];
   let inMergedMeta = false;
 
   rows.forEach((row) => {
@@ -300,7 +300,7 @@ function applyCardConfig(block) {
       row.remove();
     } else if (!isTextOnlyVariant && contentRows.length === 0 && cells.length === 1 && !row.querySelector('picture, img') && row.textContent.trim()) {
       metaText.headerRow = row;
-    } else {
+    } else if (row.textContent.trim() || row.querySelector('picture, img')) {
       contentRows.push(row);
     }
   });
@@ -339,7 +339,7 @@ export default function decorate(block) {
     textGroup.className = 'cards-card-text-group';
 
     let ctaEl = null;
-    const lines = Array.from('');
+    const lines = [];
 
     textCols.forEach((col) => {
       const link = col.querySelector('a[href]');
