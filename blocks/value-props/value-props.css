@@ -1,6 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;800&display=swap');
+@import url('https://googleapis.com');
 
-main > .section.value-props-container {
+main>.section.value-props-container {
   margin: 0;
   padding: clamp(3rem, 10vw, 10rem) 0;
   background: var(--vp-bg-color, #f1f2f6);
@@ -8,9 +8,9 @@ main > .section.value-props-container {
   font-family: Nunito, sans-serif;
 }
 
-main > .section.value-props-container > .value-props-wrapper {
+main>.section.value-props-container>.value-props-wrapper {
   box-sizing: border-box;
-  max-width: 75rem;
+  max-width: 82rem;
   margin: 0 auto;
   padding: 0 1.25rem;
 }
@@ -56,16 +56,28 @@ main > .section.value-props-container > .value-props-wrapper {
   line-height: 1.6;
 }
 
-.value-props li p { margin: 0; }
-
-@media (width >= 600px) {
-  .value-props ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.value-props li p {
+  margin: 0;
 }
 
-@media (width >= 900px) {
-  .value-props .value-props-top { grid-template-columns: 5fr 7fr; }
-  .value-props .value-props-top > div:last-child { max-width: 36rem; }
-  .value-props ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (width >=600px) {
+  .value-props ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width >=900px) {
+  .value-props .value-props-top {
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .value-props .value-props-top>div:last-child {
+    max-width: 36rem;
+  }
+
+  .value-props ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* settings from section-metadata */
@@ -95,4 +107,12 @@ main > .section.value-props-container > .value-props-wrapper {
 
 .value-props li {
   font-size: var(--vp-text-size, 1rem);
+}
+
+/* Apply --vp-text-color to intro paragraph and 4-column list items */
+main>.section.value-props-container .value-props .value-props-top p,
+main>.section.value-props-container .value-props li,
+main>.section.value-props-container .value-props li p {
+  color: var(--vp-text-color, #2b2d33) !important;
+  -webkit-text-fill-color: var(--vp-text-color, #2b2d33) !important;
 }

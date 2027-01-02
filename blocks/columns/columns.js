@@ -1,6 +1,4 @@
-/* =========================================================
-   1. Formatting & Mapping Helpers
-   ========================================================= */
+/* 1. Formatting & Mapping Helpers */
 function fixHex(val) {
   if (!val) return '';
   const trimmed = val.trim();
@@ -34,35 +32,40 @@ function fixBorder(val) {
 function fixVAlign(val) {
   if (!val) return '';
   const lower = val.trim().toLowerCase();
-  const map = { top: 'flex-start', center: 'center', middle: 'center', bottom: 'flex-end', stretch: 'stretch' };
+  const map = {
+    top: 'flex-start',
+    center: 'center',
+    middle: 'center',
+    bottom: 'flex-end',
+    stretch: 'stretch',
+  };
   return map[lower] || lower;
 }
 
 const trimVal = (v) => v.trim();
 
+const SECTION_KEYS = new Set(['background', 'bgColor', 'sectionPadding', 'sectionMargin']);
+
 function applyVarMap(section, block, map) {
   Object.entries(map).forEach(([dataKey, [targets, formatter]]) => {
-    if (!block.dataset[dataKey]) return;
-    const formatted = formatter(block.dataset[dataKey]);
+    const rawVal = block.dataset[dataKey] || section?.dataset?.[dataKey];
+    if (!rawVal) return;
+    const formatted = formatter(rawVal);
     const cssVars = Array.isArray(targets) ? targets : [targets];
     cssVars.forEach((cssVar) => {
-      if (SECTION_KEYS.has(dataKey)) section.style.setProperty(cssVar, formatted);
+      if (SECTION_KEYS.has(dataKey) && section) section.style.setProperty(cssVar, formatted);
       block.style.setProperty(cssVar, formatted);
     });
   });
 }
 
-/* =========================================================
-   2. Unified Property Map (All Props + Legacy Aliases)
-   ========================================================= */
+/* 2. Unified Property Map */
 const BASE_PROP_MAP = {
-  // Background & Outer Section
   background: [['--col-section-bg', '--col-bg', '--chk-bg', '--wb-bg', '--ptr-bg', '--mc-bg'], fixHex],
   bgColor: [['--col-section-bg', '--col-bg'], fixHex],
   sectionPadding: [['--col-section-padding', '--chk-section-padding', '--wb-section-padding', '--ptr-padding', '--mc-section-padding'], fixSpacing],
   sectionMargin: [['--col-section-margin', '--chk-section-margin', '--wb-section-margin'], fixSpacing],
 
-  // Containers (Height, Width, Margin, Padding, Alignment)
   containerWidth: [['--col-container-width', '--col-width', '--chk-width', '--wb-width', '--ptr-width', '--mc-width'], fixSpacing],
   maxWidth: [['--col-container-width', '--col-width', '--chk-width', '--wb-width', '--ptr-width', '--mc-width'], fixSpacing],
   colWidth: [['--col-container-width', '--col-width', '--chk-width', '--wb-width', '--ptr-width', '--mc-width'], fixSpacing],
@@ -75,7 +78,6 @@ const BASE_PROP_MAP = {
   verticalAlign: [['--col-valign'], fixVAlign],
   cellValign: [['--col-valign'], fixVAlign],
 
-  // Heading Text (Margin, Padding, Size, Color, Weight, Line-Height, Align)
   headingColor: [['--col-heading-color', '--col-heading', '--wb-heading-color', '--ptr-heading-color', '--mc-heading-color'], fixHex],
   headerColor: [['--col-heading-color', '--col-heading'], fixHex],
   titleColor: [['--col-heading-color', '--col-heading'], fixHex],
@@ -92,7 +94,6 @@ const BASE_PROP_MAP = {
   headingAlign: [['--col-heading-justify'], trimVal],
   headingJustify: [['--col-heading-justify'], trimVal],
 
-  // Subhead Text (Margin, Padding, Size, Color, Weight, Line-Height, Align)
   subheadColor: [['--col-subhead-color', '--ptr-subhead-color'], fixHex],
   subheadSize: [['--col-subhead-size', '--ptr-subhead-size'], fixSpacing],
   subheadWeight: [['--col-subhead-weight', '--ptr-subhead-weight'], trimVal],
@@ -101,7 +102,6 @@ const BASE_PROP_MAP = {
   subheadPadding: [['--col-subhead-padding'], fixSpacing],
   subheadAlign: [['--col-subhead-justify'], trimVal],
 
-  // Body Text (Margin, Padding, Size, Color, Weight, Line-Height, Align)
   bodyColor: [['--col-text-color', '--col-text', '--wb-text-color', '--ptr-text-color', '--mc-text-color'], fixHex],
   textColor: [['--col-text-color', '--col-text', '--wb-text-color', '--ptr-text-color', '--mc-text-color'], fixHex],
   bodySize: [['--col-text-size', '--chk-text-size', '--wb-text-size', '--ptr-text-size', '--mc-text-size'], fixSpacing],
@@ -116,7 +116,6 @@ const BASE_PROP_MAP = {
   bodyAlign: [['--col-text-justify'], trimVal],
   textJustify: [['--col-text-justify'], trimVal],
 
-  // Grid Container (grid-template-columns, Margin, Padding, Width, Gaps)
   gridColumns: [['--col-grid-columns', '--ptr-grid-cols'], fixGridColumns],
   gridTemplateColumns: [['--col-grid-columns'], fixGridColumns],
   gridWidth: [['--col-grid-width'], fixSpacing],
@@ -131,7 +130,6 @@ const BASE_PROP_MAP = {
   gridAlign: [['--col-grid-justify', '--chk-grid-justify'], trimVal],
   gridJustify: [['--col-grid-justify', '--chk-grid-justify'], trimVal],
 
-  // Individual Cells (Dimensions, Spacing & Card Styling)
   cellWidth: [['--col-cell-width'], fixSpacing],
   cellHeight: [['--col-cell-height'], fixSpacing],
   cellMargin: [['--col-cell-margin'], fixSpacing],
@@ -140,7 +138,6 @@ const BASE_PROP_MAP = {
   cellBorder: [['--col-cell-border'], fixBorder],
   cellRadius: [['--col-cell-radius'], fixSpacing],
 
-  // Checklist Items & Checkmarks
   checkmarkColor: [['--chk-bullet-color'], fixHex],
   checklistColor: [['--chk-bullet-color'], fixHex],
   checkListColor: [['--chk-bullet-color'], fixHex],
@@ -172,24 +169,37 @@ const BASE_PROP_MAP = {
   dividerColor: [['--wb-divider-color', '--section-divider-color'], fixHex],
 };
 
-/* =========================================================
-   3. Metadata Extraction & Base Application
-   ========================================================= */
+/* 3. Metadata Extraction & Base Application */
 const EXTRA_VARIANT_KEYS = new Set([
-  'checkmarkStyle', 'bulletType',
-  'eyebrowColor', 'eyebrowSize', 'eyebrowWeight',
-  'logoMaxWidth', 'logoMaxHeight', 'logoGap', 'logoCols',
-  'cardBg', 'cardBorderColor', 'cardRadius', 'cardPadding',
-  'btnBg', 'btnBorder', 'imageFit', 'imageGap', 'imagePosition',
+  'checkmarkStyle',
+  'bulletType',
+  'eyebrowColor',
+  'eyebrowSize',
+  'eyebrowWeight',
+  'logoMaxWidth',
+  'logoMaxHeight',
+  'logoGap',
+  'logoCols',
+  'cardBg',
+  'cardBorderColor',
+  'cardRadius',
+  'cardPadding',
+  'btnBg',
+  'btnBorder',
+  'imageFit',
+  'imageGap',
+  'imagePosition',
 ]);
 
 function extractMergedSectionMetadata(block) {
   const section = block.closest('.section, .columns-container');
   let insideMetadata = false;
 
-  [...block.children].forEach((row) => {
-    const cells = [...row.children];
-    const firstText = cells[0]?.textContent.trim().toLowerCase() || '';
+  Array.from(block.children).forEach((row) => {
+    const cells = Array.from(row.children);
+    const firstCell = cells[0];
+    const secondCell = cells[1];
+    const firstText = firstCell?.textContent.trim().toLowerCase() || '';
 
     if (firstText === 'section-metadata') {
       insideMetadata = true;
@@ -197,7 +207,7 @@ function extractMergedSectionMetadata(block) {
       return;
     }
 
-    const rawVal = cells[1]?.textContent.trim().replace(/;+$/, '');
+    const rawVal = secondCell?.textContent.trim().replace(/;+$/, '');
     const camelKey = firstText.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 
     if (insideMetadata) {
@@ -208,7 +218,6 @@ function extractMergedSectionMetadata(block) {
       return;
     }
 
-    // <-- Replace your old `if (firstText && rawVal && section)` block with these 5 lines:
     const isKnownProp = Object.hasOwn(BASE_PROP_MAP, camelKey) || EXTRA_VARIANT_KEYS.has(camelKey);
     if (!isKnownProp) return;
     if (rawVal) block.dataset[camelKey] = rawVal;
@@ -222,18 +231,21 @@ function extractMergedSectionMetadata(block) {
   });
 }
 
-// Only these also style the section around the block
-const SECTION_KEYS = new Set(['background', 'bgColor', 'sectionPadding', 'sectionMargin']);
-
 function applySectionMetadataVars(block) {
   const section = block.closest('.section, .columns-container');
   if (!section) return;
   applyVarMap(section, block, BASE_PROP_MAP);
 
-  const offsetX = fixSpacing(block.getAttribute('data-image-offset-x') || block.getAttribute('data-image-offset') || '');
-  const offsetY = fixSpacing(block.getAttribute('data-image-offset-y') || '');
-  const textPad = fixSpacing(block.getAttribute('data-text-padding') || '');
-  const imgRadius = fixSpacing(block.getAttribute('data-image-radius') || '');
+  const offsetX = fixSpacing(
+    block.dataset.imageOffsetX
+    || block.dataset.imageOffset
+    || section.dataset?.imageOffsetX
+    || section.dataset?.imageOffset
+    || '',
+  );
+  const offsetY = fixSpacing(block.dataset.imageOffsetY || section.dataset?.imageOffsetY || '');
+  const textPad = fixSpacing(block.dataset.textPadding || section.dataset?.textPadding || '');
+  const imgRadius = fixSpacing(block.dataset.imageRadius || section.dataset?.imageRadius || '');
 
   if (offsetX) {
     block.style.setProperty('--col-image-offset-x', offsetX);
@@ -246,15 +258,14 @@ function applySectionMetadataVars(block) {
   }
   if (imgRadius) {
     block.style.setProperty('--col-image-radius', imgRadius);
-    block.querySelectorAll('.columns-img-col, picture, img').forEach((el) => {
+    block.querySelectorAll('.columns-img-col, .media-card-img-col, picture, img').forEach((el) => {
       el.style.setProperty('border-radius', imgRadius, 'important');
       el.style.setProperty('overflow', 'hidden', 'important');
     });
   }
 }
-/* =========================================================
-4. Variant Initializers
-========================================================= */
+
+/* 4. Variant Initializers */
 function applyChecklistMetadata(block) {
   if (!block.classList.contains('checklist') && !block.classList.contains('checkboxes')) return;
   const section = block.closest('.section, .columns-container');
@@ -278,6 +289,7 @@ function applyChecklistMetadata(block) {
     }
   }
 }
+
 function initWhyBounteousVars(block) {
   if (!block.classList.contains('why-bounteous')) return;
   const heading = block.querySelector('h1, h2, h3');
@@ -285,10 +297,14 @@ function initWhyBounteousVars(block) {
     const words = heading.textContent.trim().split(/\s+/);
     if (words.length > 1) {
       const lastWord = words.pop();
-      heading.innerHTML = `${words.join(' ')} <span class="wb-accent">${lastWord}</span>`;
+      const span = document.createElement('span');
+      span.className = 'wb-accent';
+      span.textContent = lastWord;
+      heading.replaceChildren(`${words.join(' ')} `, span);
     }
   }
 }
+
 function initPartnersColumns(block) {
   if (!block.classList.contains('partners')) return;
   const section = block.closest('.section, .columns-container');
@@ -300,18 +316,20 @@ function initPartnersColumns(block) {
     logoMaxWidth: ['--ptr-logo-w', fixSpacing],
     logoMaxHeight: ['--ptr-logo-h', fixSpacing],
     logoGap: ['--ptr-logo-gap', fixSpacing],
+    btnBg: ['--col-cta-bg', fixHex],
+    imageFit: ['--ptr-img-fit', trimVal],
   };
   applyVarMap(section, block, pMap);
   if (block.dataset.partnersNormalized !== 'true') {
     block.dataset.partnersNormalized = 'true';
-    const rows = [...block.children];
+    const rows = Array.from(block.children);
     const textCol = document.createElement('div');
     textCol.className = 'partners-text-col';
     const logoCol = document.createElement('div');
     logoCol.className = 'partners-logo-col';
     rows.forEach((row) => {
-      [...row.children].forEach((cell) => {
-        const pics = [...cell.querySelectorAll('picture, img')].filter(
+      Array.from(row.children).forEach((cell) => {
+        const pics = Array.from(cell.querySelectorAll('picture, img')).filter(
           (el) => !(el.tagName === 'IMG' && el.closest('picture')),
         );
         if (pics.length > 0 && !cell.textContent.trim()) {
@@ -322,7 +340,7 @@ function initPartnersColumns(block) {
             logoCol.append(pic);
             if (parentP && !parentP.textContent.trim()) parentP.remove();
           });
-          [...cell.childNodes].forEach((node) => {
+          Array.from(cell.childNodes).forEach((node) => {
             if (node.nodeType === Node.TEXT_NODE && !node.textContent.trim()) return;
             if (node.nodeType === Node.ELEMENT_NODE && !node.textContent.trim()) return;
             textCol.append(node);
@@ -350,6 +368,7 @@ function initPartnersColumns(block) {
     logoCol.style.setProperty('--ptr-grid-cols', String(gridCols));
   }
 }
+
 function initMediaCardColumns(block) {
   if (!block.classList.contains('media-card')) return;
   const section = block.closest('.section, .columns-container');
@@ -361,6 +380,7 @@ function initMediaCardColumns(block) {
     cardPadding: ['--mc-card-padding', fixSpacing],
     eyebrowColor: ['--mc-eyebrow-color', fixHex],
     eyebrowSize: ['--mc-eyebrow-size', fixSpacing],
+    eyebrowWeight: ['--mc-eyebrow-weight', trimVal],
     btnBg: ['--mc-btn-bg', fixHex],
     imageFit: ['--mc-img-fit', trimVal],
     imageGap: ['--mc-img-gap', fixSpacing],
@@ -372,7 +392,7 @@ function initMediaCardColumns(block) {
   }
   const row = block.firstElementChild;
   if (!row) return;
-  [...row.children].forEach((col) => {
+  Array.from(row.children).forEach((col) => {
     if (col.querySelector('picture, img') && !col.textContent.trim()) {
       col.classList.add('media-card-img-col');
     } else {
@@ -380,26 +400,23 @@ function initMediaCardColumns(block) {
     }
   });
 }
-/* =========================================================
-5. Main Block Decorator & Card Edge Glow
-========================================================= */
+
+/* 5. Main Block Decorator & Card Edge Glow */
 export default function decorate(block) {
-  const slug = window.location.pathname.replace(/^\/|\/$/g, '').split('/').pop() || 'home';
+  const slug = window.location.pathname.split('/').filter(Boolean).pop() || 'home';
   block.classList.add(`page-${slug}`);
-  block.classList.add
   extractMergedSectionMetadata(block);
-  applySectionMetadataVars(block);
   applyChecklistMetadata(block);
   initWhyBounteousVars(block);
   initPartnersColumns(block);
   initMediaCardColumns(block);
-  const cols = block.firstElementChild ? [...block.firstElementChild.children] : [];
+  applySectionMetadataVars(block);
+  const cols = block.firstElementChild ? Array.from(block.firstElementChild.children) : [];
   if (cols.length) {
     block.classList.add(`columns-${cols.length}-cols`);
-
   }
-  [...block.children].forEach((row) => {
-    [...row.children].forEach((col) => {
+  Array.from(block.children).forEach((row) => {
+    Array.from(row.children).forEach((col) => {
       const pic = col.querySelector('picture');
       if (pic) {
         const picWrapper = pic.closest('div');
@@ -417,8 +434,9 @@ export default function decorate(block) {
     if (innerDiv) innerDiv.classList.add('light-gray');
   }
 }
+
 function initOperationsCardGlow() {
-  const cards = [...document.querySelectorAll('.columns.operations-card, .columns.platform-card')];
+  const cards = Array.from(document.querySelectorAll('.columns.operations-card, .columns.platform-card'));
   if (!cards.length) return;
   const updateGlow = () => {
     const vh = window.innerHeight || 1;

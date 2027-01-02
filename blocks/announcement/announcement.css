@@ -1,4 +1,4 @@
-html body > .site-banner.announcement-bar {
+html body>.site-banner.announcement-bar {
   position: absolute;
   z-index: 11;
   inset: 0 0 auto;
@@ -17,12 +17,22 @@ html body > .site-banner.announcement-bar {
 }
 
 /* replaces the empty purple strip */
-html body:has(.announcement-bar)::before { display: none; }
+html body:has(.announcement-bar)::before {
+  display: none;
+}
 
-.announcement-bar p { margin: 0; overflow: hidden; text-overflow: ellipsis; }
-.announcement-bar p + p { flex-shrink: 0; }
+.announcement-bar p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: inherit;
+}
 
-html body > .announcement-bar a:any-link {
+.announcement-bar p+p {
+  flex-shrink: 0;
+}
+
+html body>.announcement-bar a:any-link {
   margin: 0;
   padding: 0;
   border: 0;
@@ -30,9 +40,11 @@ html body > .announcement-bar a:any-link {
   color: inherit;
 }
 
-.announcement-bar a::after { content: ' \2192'; }
+.announcement-bar a::after {
+  content: ' \2192';
+}
 
-html body > .announcement-bar a:any-link::after {
+html body>.announcement-bar a:any-link::after {
   content: '\2192';
   display: inline-block;
   margin-left: 0.5rem;
@@ -41,13 +53,37 @@ html body > .announcement-bar a:any-link::after {
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-html body > .announcement-bar a:any-link:hover::after,
-html body > .announcement-bar a:any-link:focus-visible::after {
+html body>.announcement-bar a:any-link:hover::after,
+html body>.announcement-bar a:any-link:focus-visible::after {
   opacity: 1;
   transform: translateX(4px);
 }
 
+/* Variants (e.g., announcement-bar (dark), announcement-bar (light), announcement-bar (urgent), announcement-bar (compact)) */
+html body>.site-banner.announcement-bar.dark {
+  background: var(--bar-background-color, #0b0e18);
+  color: var(--bar-text-color, #ffffff);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html body>.site-banner.announcement-bar.light {
+  background: var(--bar-background-color, #f4f5f6);
+  color: var(--bar-text-color, #111827);
+  border-bottom: 1px solid rgba(11, 14, 24, 0.12);
+}
+
+html body>.site-banner.announcement-bar.urgent {
+  background: var(--bar-background-color, #dc2626);
+  color: var(--bar-text-color, #ffffff);
+}
+
+html body>.site-banner.announcement-bar.compact {
+  height: 34px;
+  font-size: var(--bar-text-size, 0.875rem);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  html body > .announcement-bar a:any-link::after { transition: none; }
+  html body>.announcement-bar a:any-link::after {
+    transition: none;
+  }
 }

@@ -138,7 +138,7 @@ h1 strong,
 h2 strong,
 h3 strong {
   font-weight: 600;
-  background: var(--brand-gradient);
+  background: var(--banner-accent-color, var(--brand-gradient));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -243,9 +243,18 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background: var(--text-color);
-  color: var(--background-color);
+  background: hsla(237, 89%, 39%, 0.849);
+  border: none;
+  box-shadow: 0 4px 10px rgba(19, 134, 105, 0.25), 0 1px 2px rgba(179, 29, 29, 0.15), inset 0 1px 1px hsla(0, 68%, 43%, 0.967);
+  border-radius: 6.25rem;
+  color: #fff;
+  font-size: .875rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  min-width: auto;
+  min-height: 48px;
+  padding: 4px 40px;
+  text-transform: none;
 }
 
 a.button.primary:hover,
@@ -445,7 +454,7 @@ main>.section>div {
 /* Section Metadata Typography & Style Helpers */
 main .section h1,
 main .section h2 {
-  font-size: var(--heading-size, 2.5rem);
+  font-size: var(--col-heading-size, var(--heading-size, 2.5rem));
   font-weight: var(--heading-weight, 300);
 }
 
@@ -488,8 +497,8 @@ main .section.center .default-content-wrapper>p:first-child {
 }
 
 /* =========================================================
-6. Hero & Hero Gallery
-========================================================= */
+   6. Hero & Hero Gallery
+   ========================================================= */
 main>.section:first-child,
 main .hero-container,
 main .hero {
@@ -627,8 +636,8 @@ body.intelligent-product-engineering main .hero>div {
 }
 
 /* =========================================================
-7. Page-Specific Headings & Arc Sections
-========================================================= */
+   7. Page-Specific Headings & Arc Sections
+   ========================================================= */
 html body main #modern-business-platform-services {
   text-align: center !important;
   margin-left: auto !important;
@@ -766,8 +775,8 @@ main .section.arc-cta-banner a.button:focus-visible {
 }
 
 /* =========================================================
-8. Light Gray Section
-========================================================= */
+   8. Light Gray Section
+   ========================================================= */
 main>.section.light-gray {
   background-color: #f4f5f6;
   padding: 96px 0;
@@ -961,12 +970,12 @@ html body main .section:is(.cta-banner, .solution-cta-banner) p a:hover {
 }
 
 /* Single Stationary Glow (Scoped Strictly to the Heading Container) /
-html body main .section:is([data-has-banner-glow="true"], [data-glow], [data-glow-color], [style="--glow"], [style*="--banner-glow"]) > div:has(#where-agentic-engineering-and-human-experience-converge-to-deliver-tranformative-business-outcomes) {
+html body main .section:is([data-has-banner-glow="true"], [data-glow], [data-glow-color], [style="--glow"], [style*="--banner-glow"]) > .default-content-wrapper {
 position: relative !important;
 overflow: hidden !important;
 isolation: isolate !important;
 }
-html body main .section:is([data-has-banner-glow="true"], [data-glow], [data-glow-color], [style*="--glow"], [style*="--banner-glow"]) > div:has(#where-agentic-engineering-and-human-experience-converge-to-deliver-tranformative-business-outcomes)::before {
+html body main .section:is([data-has-banner-glow="true"], [data-glow], [data-glow-color], [style*="--glow"], [style*="--banner-glow"]) > .default-content-wrapper::before {
 content: '' !important;
 position: absolute !important;
 inset: 0 !important;
@@ -982,7 +991,7 @@ transparent 70%
 ) !important;
 transition: none !important;
 }
-html body main .section:is([data-has-banner-glow="true"], [data-glow], [data-glow-color], [style*="--glow"], [style*="--banner-glow"]) > div:has(#where-agentic-engineering-and-human-experience-converge-to-deliver-tranformative-business-outcomes) > * {
+html body main .section:is([data-has-banner-glow="true"], [data-glow], [data-glow-color], [style*="--glow"], [style*="--banner-glow"]) > .default-content-wrapper > * {
 position: relative !important;
 z-index: 1 !important;
 }

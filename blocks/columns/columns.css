@@ -1,3 +1,5 @@
+css
+
 /* =========================================================
     Root Tokens & Base (White Canvas & White Text Defaults)
    ========================================================= */
@@ -69,6 +71,12 @@ main .section.dark {
   display: block;
 }
 
+/* Image X/Y Offset Support */
+html body main .section .columns:is([style*="--col-image-offset-x"], [style*="--col-image-offset-y"]) :is(.columns-img-col, .media-card-img-col, div:has(> picture, > img)) :is(picture, img) {
+  transform: translate(var(--col-image-offset-x, 0px),
+      var(--col-image-offset-y, 0px)) !important;
+}
+
 @media (width >=900px) {
   .columns>div {
     align-items: center;
@@ -92,14 +100,14 @@ main .section.dark {
   }
 }
 
-html body main .section:has(.columns:not(.checklist, .partners, .media-card, .why-bounteous)) {
+html body main .section:has(.columns:not(.checklist, .checkboxes, .partners, .media-card, .why-bounteous)) {
   background-color: var(--col-section-bg, var(--col-bg, var(--background-color, #0a111d))) !important;
   padding: var(--col-section-padding, 5rem 4em) !important;
   margin: var(--col-section-margin, 0 auto) !important;
 }
 
 
-html body main .section .columns:not(.checklist, .partners, .operations-card, .platform-card, .media-card) {
+html body main .section .columns:not(.checklist, .checkboxes, .partners, .operations-card, .platform-card, .media-card) {
   max-width: var(--col-width, 1900px) !important;
   width: 100% !important;
   margin: 0 auto !important;
@@ -320,6 +328,7 @@ html body main .section .columns.checklist[data-marker-mode="glyph"]>div>div:las
 
 /* =========================================================
 3. Feature Split (.columns.feature-split)
+Use code with caution.
 ========================================================= */
 main .columns.feature-split {
   display: flex;
@@ -439,11 +448,10 @@ html body main .section .columns.why-bounteous li {
 5. Partners (.columns.partners)
 ========================================================= */
 html body main .section:has(.columns.partners) {
-  background:
-    radial-gradient(circle at 0% 100%, rgb(35 20 75 / 80%), transparent 50%),
-    var(--ptr-bg, #0e121b) !important;
+  background: var(--ptr-bg, #0e121b) !important;
   padding: var(--ptr-padding, 5rem 1.5rem) !important;
 }
+
 
 html body main .section .columns.partners {
   max-width: var(--ptr-width, 1200px) !important;
@@ -453,7 +461,7 @@ html body main .section .columns.partners {
 
 .columns.partners .partners-unified-row {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: .6fr 1.2fr;
   gap: var(--col-gap, 3rem);
   align-items: center;
 }
@@ -462,7 +470,7 @@ html body main .section .columns.partners {
   color: var(--ptr-heading-color, #ffffff) !important;
   -webkit-text-fill-color: var(--ptr-heading-color, #ffffff) !important;
   font-size: var(--ptr-heading-size, 2.5rem) !important;
-  font-weight: var(--ptr-heading-weight, 600) !important;
+  font-weight: var(--ptr-heading-weight, 300) !important;
   text-align: var(--col-heading-justify, left) !important;
 }
 
@@ -476,7 +484,7 @@ html body main .section .columns.partners {
 .columns.partners .partners-text-col p {
   color: var(--ptr-text-color, #ffffff) !important;
   -webkit-text-fill-color: var(--ptr-text-color, #ffffff) !important;
-  font-size: var(--ptr-text-size, 1rem) !important;
+  font-size: var(--ptr-text-size, 1.1rem) !important;
   text-align: var(--col-text-justify, left) !important;
 }
 
@@ -574,16 +582,15 @@ html body main .section .columns.media-card {
 }
 
 /* =========================================================
-   8. Vertical Align, Cell Cards & Mobile Responsive Safeguards
-   ========================================================= */
-
+8. Vertical Align, Cell Cards & Mobile Responsive Safeguards
+========================================================= */
 /* Vertical Alignment (top | center | bottom | stretch) */
-html body main .section .columns[style*="--col-valign"]>div {
+html body main .section .columns[style="--col-valign"]>div {
   align-items: var(--col-valign) !important;
 }
 
 /* Cell Card Styling (cell-bg, cell-border, cell-radius) */
-html body main .section .columns[style*="--col-cell-bg"]>div>div,
+html body main .section .columns[style="--col-cell-bg"]>div>div,
 html body main .section .columns.checklist[style*="--col-cell-bg"]>div>div:last-child ul li {
   background-color: var(--col-cell-bg) !important;
 }
@@ -616,9 +623,8 @@ html body main .section .columns.checklist[style*="--col-cell-radius"]>div>div:l
   }
 }
 
-
 /* Feature Split: property support (applies only when the property is set) */
-html body main .section .columns.feature-split[style*="--col-text-size:"] p {
+html body main .section .columns.feature-split[style="--col-text-size:"] p {
   font-size: var(--col-text-size) !important;
 }
 
@@ -781,16 +787,14 @@ html body main .section .columns.feature-split[style*="--cta-margin:"] a.columns
   }
 }
 
-/* Text padding and heading color (all variants, only when set) */
-html body main .section .columns[style*="--col-text-padding:"]>div>div:not(.columns-img-col) {
-  padding: var(--col-text-padding) !important;
+/* Text padding and heading color (all variants, only when set) /
+html body main .section .columns[style="--col-text-padding:"]>div>div:not(.columns-img-col) {
+padding: var(--col-text-padding) !important;
 }
-
 html body main .section .columns[style*="--col-heading-color:"] :is(h1, h2, h3, h4) {
-  color: var(--col-heading-color) !important;
-  -webkit-text-fill-color: var(--col-heading-color) !important;
+color: var(--col-heading-color) !important;
+-webkit-text-fill-color: var(--col-heading-color) !important;
 }
-
 /* =========================================================
 9. Solutions Overview (.columns.solutions-overview)
 ========================================================= */
@@ -808,7 +812,7 @@ html body main .section .columns:is(.solutions-overview, .solution-overview) {
 /* 3-Column Grid: First column (2fr) is twice as wide as the two equal body columns (1fr 1fr) */
 html body main .section .columns:is(.solutions-overview, .solution-overview)>div {
   display: grid !important;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, .8fr) minmax(0, .8fr) !important;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, .8fr) !important;
   column-gap: var(--col-gap, 3rem) !important;
   row-gap: 2rem !important;
   align-items: start !important;
@@ -826,7 +830,7 @@ html body main .section .columns:is(.solutions-overview, .solution-overview)>div
 html body main .section .columns:is(.solutions-overview, .solution-overview)>div>div:first-child,
 html body main .section .columns:is(.solutions-overview, .solution-overview)>div>div:first-child :is(h1, h2, h3, h4, p) {
   width: 100% !important;
-  max-width: 11.5ch !important;
+  max-width: 18.5em !important;
   margin-top: 0 !important;
   margin-bottom: 0 !important;
   font-size: var(--col-heading-size, clamp(2.15rem, 3.2vw, 2.75rem)) !important;
@@ -880,7 +884,318 @@ html body main .section .columns:is(.solutions-overview, .solution-overview)>div
     max-width: 100% !important;
   }
 }
+
 html body main .section .columns.checklist[style*="--col-text-color:"] p {
   color: var(--col-text-color) !important;
   -webkit-text-fill-color: var(--col-text-color) !important;
+}
+
+/* =========================================================
+10. Checkboxes Alias (.columns.checkboxes -> .checklist parity)
+========================================================= */
+html body main .section:has(.columns.checkboxes) {
+  background-color: var(--col-bg, #0a111d) !important;
+  background-image: none !important;
+  padding: var(--chk-section-padding, 5rem 1.5rem) !important;
+  margin: var(--chk-section-margin, 0 auto) !important;
+}
+
+html body main .section .columns.checkboxes {
+  max-width: var(--chk-width, 1200px) !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+html body main .section .columns.checkboxes>div {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: var(--chk-col-gap, 7.5rem) !important;
+  align-items: start;
+}
+
+.columns.checkboxes>div>div {
+  gap: 6px;
+}
+
+.columns.checkboxes h2,
+.columns.checkboxes h3,
+.columns.checkboxes h4 {
+  margin-bottom: 6px;
+}
+
+.columns.checkboxes p {
+  margin-top: 0;
+}
+
+.columns.checkboxes p:empty,
+.columns.checkboxes>div>div:last-child ul li br {
+  display: none;
+}
+
+html body main .section .columns.checkboxes>div>div:first-child :is(h1, h2, h3) {
+  margin: 0 0 50px 0;
+  font-size: var(--chk-title-size, 3.2rem) !important;
+  font-weight: 300;
+  line-height: var(--chk-title-line-height, 1.15) !important;
+  color: var(--col-heading, #111827) !important;
+  -webkit-text-fill-color: var(--col-heading, #111827) !important;
+}
+
+html body main .section .columns.checkboxes>div>div:first-child :is(h1, h2, h3) strong {
+  font-weight: 700;
+  color: var(--col-heading-accent, var(--col-accent, #111827)) !important;
+  -webkit-text-fill-color: var(--col-heading-accent, var(--col-accent, #111827)) !important;
+}
+
+html body main .section .columns.checkboxes>div>div:first-child p {
+  margin: 0;
+  max-width: 56ch;
+  font-size: var(--chk-text-size, 0.95rem) !important;
+  line-height: var(--chk-text-line-height, 1.65) !important;
+  color: var(--col-text, #374151) !important;
+  -webkit-text-fill-color: var(--col-text, #374151) !important;
+}
+
+html body main .section .columns.checkboxes>div>div:last-child ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: var(--chk-grid-col-gap, 48px) !important;
+  row-gap: var(--chk-grid-row-gap, 40px) !important;
+  justify-items: var(--chk-grid-justify, start) !important;
+  text-align: var(--chk-grid-justify, left) !important;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+html body main .section .columns.checkboxes>div>div:last-child ul li {
+  position: relative;
+  padding-left: 28px;
+  font-size: var(--chk-list-size, 0.9rem) !important;
+  line-height: var(--chk-list-line-height, 1.55) !important;
+  color: var(--chk-list-color, var(--col-text, #1f2937)) !important;
+  -webkit-text-fill-color: var(--chk-list-color, var(--col-text, #1f2937)) !important;
+}
+
+html body main .section .columns.checkboxes>div>div:last-child ul li::before,
+.columns.checkboxes>div>div:last-child:not(:has(ul))>p::before {
+  content: "" !important;
+  position: absolute !important;
+  left: 3px !important;
+  top: 2px !important;
+  width: 6px !important;
+  height: 12px !important;
+  background: none !important;
+  -webkit-mask: none !important;
+  mask: none !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 2.5px solid var(--chk-bullet-color, var(--col-accent, #7c3aed)) !important;
+  border-bottom: 2.5px solid var(--chk-bullet-color, var(--col-accent, #7c3aed)) !important;
+  transform: rotate(45deg) !important;
+}
+
+html body main .section .columns.checkboxes[data-marker-mode="glyph"]>div>div:last-child ul li::before {
+  content: var(--chk-marker-glyph, "→") !important;
+  border: none !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+.columns.checkboxes>div>div:last-child ul li strong {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--col-heading, #000000) !important;
+  margin-bottom: 4px;
+}
+
+.columns.checkboxes>div>div:last-child:not(:has(ul)) {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  column-gap: var(--chk-grid-col-gap, 48px);
+  row-gap: var(--chk-grid-row-gap, 40px);
+}
+
+.columns.checkboxes>div>div:last-child:not(:has(ul))>p {
+  position: relative;
+  padding-left: 28px;
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  html body main .section .columns.checkboxes>div {
+    grid-template-columns: 1fr;
+    gap: 48px !important;
+  }
+
+  html body main .section .columns.checkboxes>div>div:last-child ul,
+  .columns.checkboxes>div>div:last-child:not(:has(ul)) {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+}
+
+/* =========================================================
+11. Universal Text Color & Cross-Variant Consistency
+========================================================= */
+html body main .section:is([data-text-color], [data-body-color]) .columns :is(p, p, li, li :not(strong), div:not(:has())),
+html body main .section .columns:is([data-text-color], [data-body-color], [style="--col-text-color:"]) :is(p, p, li, li :not(strong), div:not(:has())),
+html body main .section .columns:is(.checklist, .checkboxes)[style="--col-text-color:"]>div>div:first-child :is(p, p),
+html body main .section .columns:is(.checklist, .checkboxes)[style="--col-text-color:"]>div>div:last-child :is(p, p, ul li, ul li :not(strong)),
+html body main .section .columns.why-bounteous[style="--col-text-color:"] :is(p, li),
+html body main .section .columns.partners[style="--col-text-color:"] .partners-text-col p,
+html body main .section .columns.media-card[style="--col-text-color:"] .media-card-text-col p,
+html body main .section .columns:is(.solutions-overview, .solution-overview)[style*="--col-text-color:"]>div>div:nth-child(n + 2) p,
+html body main .section .columns:is(.operations-card, .platform-card)[style*="--col-text-color:"] :is(p, li) {
+  color: var(--col-text-color, var(--wb-text-color, var(--chk-list-color, #ffffff))) !important;
+  -webkit-text-fill-color: var(--col-text-color, var(--wb-text-color, var(--chk-list-color, #ffffff))) !important;
+}
+
+/* Ensure section-padding and section-margin work on all variants */
+html body main .section:has(.columns:is(.partners, .media-card))[style="--col-section-padding:"] {
+  padding: var(--col-section-padding) !important;
+}
+
+html body main .section:has(.columns:is(.partners, .media-card))[style*="--col-section-margin:"] {
+  margin: var(--col-section-margin) !important;
+}
+
+/* Eyebrow styling for Partners & Media Card */
+.columns.partners .partners-text-col>p:first-child:has(+ :is(h1, h2, h3)),
+.columns.media-card .media-card-text-col>p:first-child:has(+ :is(h1, h2, h3)) {
+  color: var(--ptr-eyebrow-color, var(--mc-eyebrow-color, var(--accent-blue, #3ab4ff))) !important;
+  -webkit-text-fill-color: var(--ptr-eyebrow-color, var(--mc-eyebrow-color, var(--accent-blue, #3ab4ff))) !important;
+  font-size: var(--ptr-eyebrow-size, var(--mc-eyebrow-size, 0.875rem)) !important;
+  font-weight: var(--ptr-eyebrow-weight, var(--mc-eyebrow-weight, 600)) !important;
+}
+
+/* Media Card image-gap & image-position support */
+.columns.media-card[style="--mc-img-gap:"]>div {
+  gap: var(--mc-img-gap) !important;
+}
+
+@media (width >=900px) {
+  html body main .section .columns.media-card[data-image-position="right"]>div {
+    flex-direction: row-reverse !important;
+  }
+}
+
+/* Why Bounteous divider-color support */
+html body main .section .columns.why-bounteous[style="--wb-divider-color:"]>div>div+div {
+  border-left: 1px solid var(--wb-divider-color) !important;
+  padding-left: var(--col-gap, 2rem) !important;
+}
+
+/* Universal CTA / Button styling across all variants */
+html body main .section .columns[style="--col-cta-bg:"] a.columns-cta {
+  background-color: var(--col-cta-bg) !important;
+}
+
+html body main .section .columns[style*="--col-cta-color:"] a.columns-cta {
+  color: var(--col-cta-color) !important;
+  -webkit-text-fill-color: var(--col-cta-color) !important;
+}
+
+html body main .section .columns[style*="--col-cta-size:"] a.columns-cta {
+  font-size: var(--col-cta-size) !important;
+}
+
+html body main .section .columns[style*="--col-cta-padding:"] a.columns-cta {
+  padding: var(--col-cta-padding) !important;
+  display: inline-block;
+}
+
+html body main .section .columns[style*="--col-cta-radius:"] a.columns-cta {
+  border-radius: var(--col-cta-radius) !important;
+}
+
+html body main .section .columns[style*="--cta-margin:"] a.columns-cta {
+  margin: var(--cta-margin) !important;
+  display: inline-block;
+}
+
+/* Partners heading accent color (solid or gradient) */
+html body main .section .columns.partners[style*="--col-heading-accent-color:"] .partners-text-col :is(h1, h2, h3) strong {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--col-heading-accent-color) !important;
+  -webkit-text-fill-color: var(--col-heading-accent-color) !important;
+}
+
+html body main .section:is([data-heading-accent-color*="gradient"], [data-heading-highlight-color*="gradient"]) .columns.partners .partners-text-col :is(h1, h2, h3) strong,
+html body main .section .columns.partners:is([data-heading-accent-color*="gradient"], [data-heading-highlight-color*="gradient"]) .partners-text-col :is(h1, h2, h3) strong {
+  background-image: var(--col-heading-accent-color) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+
+  /* Heading accent color override (all columns variants, including partners) */
+  html body main .section .columns[style*="--col-heading-accent-color:"] :is(h1, h2, h3) strong {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: var(--col-heading-accent-color) !important;
+    -webkit-text-fill-color: var(--col-heading-accent-color) !important;
+  }
+
+  html body main .section:is([data-heading-accent-color*="gradient"], [data-heading-highlight-color*="gradient"], [data-header-accent-color*="gradient"], [data-header-access-color*="gradient"]) .columns :is(h1, h2, h3) strong,
+  html body main .section .columns:is([data-heading-accent-color*="gradient"], [data-heading-highlight-color*="gradient"], [data-header-accent-color*="gradient"], [data-header-access-color*="gradient"]) :is(h1, h2, h3) strong {
+    background-image: var(--col-heading-accent-color) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+  /* Fix: Override .partners gradient on bold heading words when accent color is set */
+  html body main .section:is([data-heading-accent-color], [data-heading-highlight-color], [data-header-accent-color], [data-header-access-color]) .columns.partners .partners-text-col :is(h1, h2, h3) strong,
+  html body main .section .columns.partners:is([data-heading-accent-color], [data-heading-highlight-color], [data-header-accent-color], [data-header-access-color], [style*="--col-heading-accent-color:"]) .partners-text-col :is(h1, h2, h3) strong {
+    background: none !important;
+    background-image: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+    color: var(--col-heading-accent-color, #000000) !important;
+    -webkit-text-fill-color: var(--col-heading-accent-color, #000000) !important;
+  }
+
+  /* Support gradient values in header-access-color / heading-accent-color on partners */
+  html body main .section:is([data-heading-accent-color*="gradient"], [data-heading-highlight-color*="gradient"], [data-header-accent-color*="gradient"], [data-header-access-color*="gradient"]) .columns.partners .partners-text-col :is(h1, h2, h3) strong,
+  html body main .section .columns.partners:is([data-heading-accent-color*="gradient"], [data-heading-highlight-color*="gradient"], [data-header-accent-color*="gradient"], [data-header-access-color*="gradient"]) .partners-text-col :is(h1, h2, h3) strong {
+    background-image: var(--col-heading-accent-color) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+  }
+
+
+}
+
+/* Fix: Override .partners gradient on bold heading words when accent color is set */
+html body main .section:is([data-heading-accent-color], [data-heading-highlight-color], [data-header-accent-color], [data-header-access-color]) .columns.partners .partners-text-col :is(h1, h2, h3) strong,
+html body main .section .columns.partners:is([data-heading-accent-color], [data-heading-highlight-color], [data-header-accent-color], [data-header-access-color], [style*="--col-heading-accent-color:"]) .partners-text-col :is(h1, h2, h3) strong {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: var(--col-heading-accent-color, #000000) !important;
+  -webkit-text-fill-color: var(--col-heading-accent-color, #000000) !important;
+}
+
+/* Support gradient values in header-access-color / heading-accent-color on partners */
+html body main .section:is([data-heading-accent-color*="gradient"], [data-heading-highlight-color*="gradient"], [data-header-accent-color*="gradient"], [data-header-access-color*="gradient"]) .columns.partners .partners-text-col :is(h1, h2, h3) strong,
+html body main .section .columns.partners:is([data-heading-accent-color*="gradient"], [data-heading-highlight-color*="gradient"], [data-header-accent-color*="gradient"], [data-header-access-color*="gradient"]) .partners-text-col :is(h1, h2, h3) strong {
+  background-image: var(--col-heading-accent-color) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
 }

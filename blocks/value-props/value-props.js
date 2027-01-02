@@ -1,5 +1,5 @@
 const SETTINGS = [
-  'bgColor', 'lineColor', 'textColor', 'textSize', 'textWeight', 'textPadding', 'textMargin',
+  'background', 'bgColor', 'lineColor', 'textColor', 'textSize', 'textWeight', 'textPadding', 'textMargin',
   'headingColor', 'headingAccentColor', 'headingSize', 'headingWeight', 'headingPadding',
   'headingMargin',
 ];
@@ -13,7 +13,12 @@ export default function decorate(block) {
     if (/(Size|Padding|Margin)$/.test(key)) {
       value = value.split(/\s+/).map((v) => (/^-?[\d.]+$/.test(v) ? `${v}px` : v)).join(' ');
     }
-    const name = key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+    if (key.endsWith('Color') || key === 'background') {
+      const hex = value.replace(/^#+/, '');
+      if (/^[0-9a-fA-F]{3,8}$/.test(hex)) value = `#${hex}`;
+    }
+    const mappedKey = key === 'background' ? 'bgColor' : key;
+    const name = mappedKey.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
     section.style.setProperty(`--vp-${name}`, value);
   });
 

@@ -12,9 +12,7 @@ import {
   buildBlock,
 } from './aem.js';
 
-/* =========================================================
-   1. Trusted Types Policy & Fonts
-   ========================================================= */
+// 1. Trusted Types Policy & Fonts
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
   const innerTT = window.trustedTypes.createPolicy('tt-inner', {
     createHTML: (s) => s,
@@ -49,11 +47,9 @@ async function loadFonts() {
   }
 }
 
-/* =========================================================
-   2. Auto-Blocking & Button Decoration
-   ========================================================= */
+// 2. Auto-Blocking & Button Decoration
 function buildWidgetAutoBlocks(main) {
-  const widgetLinks = [...main.querySelectorAll('a[href*="/widgets/"]')];
+  const widgetLinks = Array.from(main.querySelectorAll('a[href*="/widgets/"]'));
   widgetLinks.forEach((link) => {
     if (link.closest('.widget')) return;
     const newLink = link.cloneNode(true);
@@ -74,7 +70,7 @@ function buildWidgetAutoBlocks(main) {
 
 function buildAutoBlocks(main) {
   try {
-    const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')].filter((f) => !f.closest('.fragment'));
+    const fragments = Array.from(main.querySelectorAll('a[href*="/fragments/"]')).filter((f) => !f.closest('.fragment'));
     if (fragments.length > 0) {
       // eslint-disable-next-line import/no-cycle
       import('../blocks/fragment/fragment.js').then(({ loadFragment }) => {
@@ -107,7 +103,9 @@ function decorateButtons(main) {
 
     try {
       if (new URL(a.href).href === new URL(text, window.location).href) return;
-    } catch { /* continue */ }
+    } catch {
+      // continue
+    }
 
     const strong = a.closest('strong');
     const em = a.closest('em');
@@ -129,9 +127,7 @@ function decorateButtons(main) {
   });
 }
 
-/* =========================================================
-   3. Section Metadata & Unified CTA Banner Setup (Stationary Glow)
-   ========================================================= */
+// 3. Section Metadata & Unified CTA Banner Setup (Stationary Glow)
 function setupUnifiedCtaBanners(root = document) {
   const clean = (val) => val?.trim().replace(/;+$/, '');
 
@@ -167,8 +163,7 @@ function setupUnifiedCtaBanners(root = document) {
     ctaRadius: ['--banner-cta-radius', fmtSpace],
     ctaMargin: ['--banner-cta-margin', fmtSpace],
   };
-
-  root.querySelectorAll('.section:is(.cta-banner, .solution-cta-banner)').forEach((sec) => {
+  root.querySelectorAll('.section:is(.cta-banner, .solution-cta-banner, .glow)').forEach((sec) => {
     // 1. Bind all raw --cb-* properties for backwards compatibility
     Object.entries(sec.dataset).forEach(([key, raw]) => {
       const value = clean(raw);
@@ -245,9 +240,7 @@ function setupUnifiedCtaBanners(root = document) {
   });
 }
 
-/* =========================================================
-   4. Main Decoration & Page Lifecycle
-   ========================================================= */
+// 4. Main Decoration & Page Lifecycle
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
   decorateIcons(main);
@@ -287,21 +280,23 @@ async function loadLazy(doc) {
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
   loadFooter(doc.querySelector('body > footer'));
-  loadCSS(window.hlx.codeBasePath + '/styles/lazy-styles.css');
+  loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
 }
+
 function loadDelayed() {
   import('./consent-check.js');
 }
+
 async function loadPage() {
   await loadEager(document);
   await loadLazy(document);
   loadDelayed();
 }
+
 loadPage();
-/* =========================================================
-5. Shared CSV Fetch Helpers
-========================================================= */
+
+// 5. Shared CSV Fetch Helpers
 export async function fetchCachedCSV(url, timeoutMs = 3500) {
   const cacheKey = `eds_csv_${url}`;
   const cached = sessionStorage.getItem(cacheKey);
@@ -350,3 +345,4 @@ export async function fetchSheetCSV(url, timeoutMs = 3000) {
 
   return fetchFresh();
 }
+

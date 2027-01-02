@@ -1,33 +1,28 @@
-@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@300;600;800&display=swap');
+@import url('https://googleapis.com');
 
-main > .section.contact-container {
+main>.section.contact-container {
   margin: 0;
-  background: #0a111d;
+  background: var(--ct-background, #0a111d);
   color: #fff;
   font-family: Nunito, sans-serif;
 }
 
-main > .section.contact-container > .contact-wrapper {
+main>.section.contact-container>.contact-wrapper {
   max-width: none;
   padding: 0;
 }
 
-.contact { position: relative; }
+.contact {
+  position: relative;
+}
 
-.contact > picture,
-.contact > picture img {
+.contact>picture,
+.contact>picture img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.contact > picture::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(transparent, #0e121b 85%);
 }
 
 .contact .contact-inner {
@@ -39,12 +34,12 @@ main > .section.contact-container > .contact-wrapper {
 }
 
 .contact form {
-    padding: 6rem 5rem 19em 5em;
-    border: 1px solid rgb(255 255 255 / 10%);
-    border-radius: 0.55rem;
-    background: rgb(30 34 45 / 80%);
-    font-size: 0.875rem;
-    width: 33em;
+  padding: 6rem 5rem 19em 5em;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 0.55rem;
+  background: rgb(30 34 45 / 80%);
+  font-size: 0.875rem;
+  width: 33em;
 }
 
 .contact input {
@@ -65,7 +60,9 @@ main > .section.contact-container > .contact-wrapper {
   color: #fff;
 }
 
-.contact button:hover { filter: brightness(1.15); }
+.contact button:hover {
+  filter: brightness(1.15);
+}
 
 .contact form a:any-link {
   display: inline;
@@ -98,24 +95,7 @@ main > .section.contact-container > .contact-wrapper {
   font-weight: 800;
 }
 
-@media (width >= 900px) {
-    .contact .contact-inner {
-        display: grid;
-  /* Allows both columns to shrink below their intrinsic content width */
-
-  gap: clamp(2rem, 5vw, 6rem);
-  align-items: center;
-  max-width: 1127px;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-        grid-template-columns: minmax(0, 40rem) minmax(0, 21rem);
-        justify-content: space-between;
-        padding: 5rem 4%;
-    }
-
-  
-
-/* settings from section-metadata */
+/* settings from section-metadata (all viewports) */
 .contact .contact-text p {
   color: var(--ct-eyebrow-color, #fff);
   font-size: var(--ct-eyebrow-size, 1rem);
@@ -139,21 +119,36 @@ html body main .contact button {
   color: var(--ct-button-font-color, #fff);
   font-size: var(--ct-button-font-size, 1rem);
 }
+
+@media (width >=900px) {
+  .contact .contact-inner {
+    display: grid;
+    /* Allows both columns to shrink below their intrinsic content width */
+
+    gap: clamp(2rem, 5vw, 6rem);
+    align-items: center;
+    max-width: 1127px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    grid-template-columns: minmax(0, 40rem) minmax(0, 21rem);
+    justify-content: space-between;
+    padding: 5rem 4%;
+  }
 }
 
-  @media (width < 900px) {
-    .contact .contact-inner {
-        grid-template-columns: minmax(0, 26rem) minmax(0, 31rem);
-        justify-content: space-between;
-        padding: 5rem 4%;
-    }
+@media (width < 900px) {
+  .contact .contact-inner {
+    grid-template-columns: minmax(0, 26rem) minmax(0, 31rem);
+    justify-content: space-between;
+    padding: 5rem 4%;
   }
+}
 
-  /* Keep all your existing .contact .contact-inner rules intact */
+/* Keep all your existing .contact .contact-inner rules intact */
 
 /* 1. Force the form box on the left to stay inside its grid column */
 .contact .contact-inner form,
-.contact .contact-inner > div:first-child {
+.contact .contact-inner>div:first-child {
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -169,8 +164,11 @@ html body main .contact button {
   max-width: 100%;
   box-sizing: border-box;
 }
+
 /* responsive layout */
-html body main .contact * { box-sizing: border-box; }
+html body main .contact * {
+  box-sizing: border-box;
+}
 
 html body main .contact .contact-inner {
   grid-template-columns: minmax(0, 1fr);
@@ -180,32 +178,157 @@ html body main .contact .contact-inner {
   padding: 3rem 1.25rem;
 }
 
-html body main .contact .contact-text { order: -1; }
+html body main .contact .contact-text {
+  order: -1;
+}
 
 html body main .contact .contact-text h2 {
   font-size: min(var(--ct-header-size, 3.5rem), 8.5vw);
   overflow-wrap: break-word;
 }
 
-html body main .contact form { padding: 2rem 1.25rem; }
-html body main .contact button { width: 100%; }
+html body main .contact form {
+  padding: 2rem 1.25rem;
+}
+
+html body main .contact button {
+  width: 100%;
+}
 
 @media (min-width: 600px) {
-  html body main .contact form { padding: 3rem 2.5rem; }
-  html body main .contact button { width: auto; }
+  html body main .contact form {
+    padding: 3rem 2.5rem;
+  }
+
+  html body main .contact button {
+    width: auto;
+  }
 }
 
 @media (min-width: 900px) {
   html body main .contact .contact-inner {
     grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(2rem, 8vw, 10rem);
-    max-width: 90rem;
-    padding: 5rem 5%;
+    gap: clamp(14rem, 33vw, 8rem);
+    max-width: 92rem;
+    padding: 6rem 4em 7em 4em;
   }
 
-  html body main .contact .contact-text { order: 0; }
+
+  html body main .contact .contact-text {
+    order: 0;
+  }
 
   html body main .contact .contact-text h2 {
     font-size: min(var(--ct-header-size, 4rem), 4.5vw);
   }
+}
+
+/* paragraph under the heading */
+html body main .contact .contact-text .contact-intro p {
+  color: var(--ct-text-color, #fff);
+  font-size: 1.125rem;
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.contact .contact-captcha {
+  min-height: 78px;
+  margin-bottom: 2rem;
+}
+
+.contact-inner p {
+  margin-bottom: 4em;
+}
+
+/* =========================================================
+   Contact Block Variants
+   ========================================================= */
+
+/* 1. contact (form-right): Places text on the left, form on the right */
+@media (min-width: 900px) {
+  html body main .contact.form-right .contact-inner {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+
+  html body main .contact.form-right .contact-text {
+    order: -1;
+  }
+
+  html body main .contact.form-right form {
+    order: 1;
+  }
+}
+
+/* 2. contact (light): Clean light-surface theme with dark text & crisp inputs */
+main>.section.contact-container:has(.contact.light) {
+  background: var(--ct-background, #f4f5f6);
+  color: #111827;
+}
+
+.contact.light>picture::after {
+  background: linear-gradient(transparent, #f4f5f6 85%);
+}
+
+.contact.light .contact-text p {
+  color: var(--ct-eyebrow-color, #4f46e5);
+}
+
+.contact.light .contact-text h2 {
+  color: var(--ct-header-color, #111827);
+}
+
+html body main .contact.light .contact-text .contact-intro p {
+  color: var(--ct-text-color, #374151);
+}
+
+.contact.light form {
+  background: #ffffff;
+  border: 1px solid rgba(11, 14, 24, 0.12);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+  color: #374151;
+}
+
+.contact.light input {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.375rem;
+  color: #111827;
+}
+
+.contact.light form a:any-link {
+  color: #111827;
+}
+
+/* 3. contact (glow): Centered radial glow behind the form & heading */
+main>.section.contact-container:has(.contact.glow) {
+  background:
+    radial-gradient(ellipse 65% 55% at 50% 50%,
+      rgba(58, 180, 255, 0.22) 0%,
+      rgba(99, 102, 241, 0.16) 45%,
+      transparent 80%),
+    var(--ct-background, #0a111d);
+}
+
+/* 4. contact (centered): Single-column stacked layout for focused lead capture */
+html body main .contact.centered .contact-inner {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 42rem;
+  gap: 2.5rem;
+  text-align: center;
+}
+
+html body main .contact.centered .contact-text {
+  order: -1;
+}
+
+html body main .contact.centered .contact-text strong {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+html body main .contact.centered form {
+  margin: 0 auto;
+  text-align: left;
 }

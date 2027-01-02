@@ -1,0 +1,178 @@
+main {
+  background: #0a111d;
+}
+
+main .section.statement-container {
+  background-color: #0a111d !important;
+  color: #ffffff !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 6.5rem 0 1em !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+
+main .section.statement-container .statement-wrapper {
+  max-width: 1040px !important;
+  margin: 0 auto !important;
+  padding: 0 2.5rem !important;
+}
+
+/* Target .statement, its inner divs, and p tags with high specificity so styles.css cannot override it */
+main .section.statement-container .statement,
+main .section.statement-container .statement>div>div,
+main .section.statement-container .statement p {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: clamp(1.85rem, 3.3vw, 2.65rem) !important;
+  font-weight: 300 !important;
+  line-height: 1.38 !important;
+  letter-spacing: -0.02em !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center !important;
+  margin: 0 !important;
+}
+
+/* First bold phrase: sky-blue to electric-violet gradient */
+main .section.statement-container .statement strong:nth-of-type(1) {
+  display: inline-block !important;
+  font-weight: 700 !important;
+  /* background: linear-gradient(90deg, #38bdf8 0%, #6366f1 55%, #8b5cf6 100%) !important; */
+  background: #ffffff;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* Second bold phrase: electric-violet to sky-blue mirrored gradient */
+main .section.statement-container .statement strong:nth-of-type(2) {
+  display: inline-block !important;
+  font-weight: 700 !important;
+  background: linear-gradient(90deg, #8b5cf6 0%, #6366f1 45%, #38bdf8 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
+/* statement (glow) */
+main .section.statement-container:has(.statement.glow) {
+  padding: 6.5rem 0 !important;
+  background: radial-gradient(ellipse 55% 45% at 50% 50%, #176570 0%, rgb(23 101 112 / 45%) 50%, transparent 100%), #0e121b !important;
+}
+
+main .section.statement-container .statement.glow strong {
+  display: block !important;
+  background: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+main .section.statement-container .statement.glow a {
+  display: inline-block !important;
+  margin-top: 2.5rem !important;
+  padding: 0.9rem 2.5rem !important;
+  border: 1px solid rgb(255 255 255 / 20%) !important;
+  border-radius: 999px !important;
+  background: rgb(255 255 255 / 10%) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+}
+
+/* High-specificity override for EDS decorated buttons (.button / :any-link) */
+main .section.statement-container .statement.glow a.button:any-link,
+main .section.statement-container .statement.glow a.button:hover,
+main .section.statement-container .statement.glow a.button:focus-visible,
+main .section.statement-container .statement.glow .button-container a {
+  display: inline-block !important;
+  margin-top: 2.5rem !important;
+  padding: 0.9rem 2.5rem !important;
+  border: 1px solid rgb(255 255 255 / 20%) !important;
+  border-radius: 999px !important;
+  background-color: rgb(255 255 255 / 10%) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+/* Optional subtle hover state */
+main .section.statement-container .statement.glow a.button:hover {
+  background-color: rgb(255 255 255 / 18%) !important;
+  border-color: rgb(255 255 255 / 35%) !important;
+}
+
+/* Prevent the parent <p class="button-container"> from inheriting huge headline spacing */
+main .section.statement-container .statement.glow p.button-container {
+  font-size: 1rem !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+/* Section Metadata (style: glow) background & tunable glow variables */
+main .section.statement-container.glow {
+  --statement-glow-width: 55%;
+  --statement-glow-height: 45%;
+  --statement-glow-x: 50%;
+  --statement-glow-y: 50%;
+  --statement-glow-color: #176570;
+  --statement-glow-fade: rgb(23 101 112 / 45%);
+  --statement-bg: #0e121b;
+
+  padding: 6.5rem 0 !important;
+  background: radial-gradient(ellipse var(--statement-glow-width) var(--statement-glow-height) at var(--statement-glow-x) var(--statement-glow-y),
+      var(--statement-glow-color) 0%,
+      var(--statement-glow-fade) 50%,
+      transparent 100%), var(--statement-bg) !important;
+}
+
+/* Stacked white headline & pill button inside a .glow section */
+main .section.statement-container.glow .statement strong {
+  display: block !important;
+  background: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+main .section.statement-container.glow .statement a,
+main .section.statement-container.glow .statement a.button:any-link,
+main .section.statement-container.glow .statement a.button:hover,
+main .section.statement-container.glow .statement a.button:focus-visible {
+  display: inline-block !important;
+  margin-top: 2.5rem !important;
+  padding: 0.9rem 2.5rem !important;
+  border: 1px solid rgb(255 255 255 / 20%) !important;
+  border-radius: 999px !important;
+  background-color: rgb(255 255 255 / 10%) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+
+main .section.statement-container.glow .statement p.button-container {
+  font-size: 1rem !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+}
+
+.section.glow {
+  background: radial-gradient(ellipse var(--cb-glow-width, 100%) var(--cb-glow-height, 56%) at var(--cb-glow-x, 56%) var(--cb-glow-y, 61%),
+      var(--cb-glow, rgb(58 115 128 / 79%)),
+      transparent 116%);
+}

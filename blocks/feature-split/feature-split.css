@@ -1,0 +1,22 @@
+/* =========================================================
+   10. Feature Split Bottom-Left Teal Ambient Glow & Image Offset
+   ========================================================= */
+html body main .section:has(.columns.feature-split) {
+    position: relative;
+    overflow-x: clip;
+    background:
+        radial-gradient(ellipse 55% 45% at 15% 100%, rgba(16, 108, 126, 0.36) 0%, transparent 72%),
+        var(--col-section-bg, #0a111d) !important;
+}
+
+html body main .section .columns.feature-split img,
+html body main .section .columns.feature-split picture img {
+    border-radius: var(--col-image-radius, 4px) !important;
+}
+
+@media (width >=900px) {
+    html body main .section .columns.feature-split>div>div:has(picture, img) {
+        margin-left: -4rem !important;
+        width: calc(100% + 4rem) !important;
+    }
+}
