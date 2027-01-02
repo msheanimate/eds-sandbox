@@ -528,3 +528,9 @@ html body main .section .cards.solutions .cards-card-description {
   font-size: 1rem !important;
   line-height: 1.7;
 }
+html body main .section .cards:is(.industries, .offerings) > ul > li { display: flex; flex-direction: column; }
+html body main .section .cards:is(.industries, .offerings) > ul > li:is(:hover, :focus-within) { background-image: radial-gradient(circle at 100% 100%, rgb(109 40 217 / 55%), transparent 60%); }
+html body main .section .cards:is(.industries, .offerings) .cards-card-body { display: flex; flex: 1; flex-direction: column; }
+html body main .section .cards:is(.industries, .offerings) .cards-card-cta { display: inline-block !important; align-self: flex-start; margin-top: auto !important; color: #fff !important; -webkit-text-fill-color: #fff !important; opacity: 0 !important; transform: translateY(2rem) !important; transition: opacity .35s ease, transform .35s ease !important; }
+html body main .section .cards:is(.industries, .offerings) > ul > li:is(:hover, :focus-within) .cards-card-cta { opacity: 1 !important; transform: translateY(0) !important; }
+@media (hover: none) { html body main .section .cards:is(.industries, .offerings) .cards-card-cta { opacity: 1 !important; transform: none !important; } }
