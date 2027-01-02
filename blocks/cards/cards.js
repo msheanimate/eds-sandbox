@@ -353,7 +353,7 @@ export default function decorate(block) {
       const rawLines = splitLines(col.innerHTML);
 
       rawLines.forEach((txt) => {
-        if (/^learn\s*more/i.test(txt)) {
+        if (/^(learn\s*more|see\s*how)/i.test(txt)) {
           if (!ctaEl) {
             ctaEl = document.createElement('span');
             ctaEl.className = 'cards-card-cta';

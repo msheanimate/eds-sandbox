@@ -422,3 +422,109 @@ html body main .section .cards.services .cards-card-title,
 html body main .section .cards.services .cards-card-description {
   display: block !important;
 }
+/* cards (solutions) */
+main .cards.solutions > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.5rem;
+  max-width: 1127px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+main .cards.solutions > ul > li {
+  padding: 2rem;
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 1rem;
+  background: rgb(30 34 45 / 80%);
+}
+
+main .cards.solutions .cards-card-title { margin: 0 0 0.75rem; }
+main .cards.solutions .cards-card-description { margin: 0; line-height: 1.6; }
+
+/* center the solutions cards */
+main .cards.solutions > ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+main .cards.solutions > ul > li {
+  box-sizing: border-box;
+  flex: 0 1 360px;
+}
+
+/* center the whole solutions block on the page */
+html body main .section.cards-container .cards-wrapper:has(.cards.solutions),
+html body main .section .cards.solutions,
+html body main .section .cards.solutions > ul {
+  box-sizing: border-box !important;
+  float: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  justify-content: center !important;
+}
+
+html body main .section .cards.solutions > ul { display: flex !important; flex-wrap: wrap; }
+html body main .section .cards.solutions > ul > li { flex: 0 1 360px; box-sizing: border-box; }
+
+/* solutions: services design */
+html body main .section.cards-container:has(.cards.solutions) {
+  padding: 4.5rem 1.5rem 7rem !important;
+  background: radial-gradient(ellipse 75% 60% at 50% 105%, #18727c 0%, rgb(24 114 124 / 50%) 50%, transparent 100%), #0e121b !important;
+}
+
+html body main .section.cards-container:has(.cards.solutions) .default-content-wrapper {
+  max-width: 1280px !important;
+  margin: 0 auto 4rem !important;
+  text-align: center !important;
+}
+
+html body main .section:has(.cards.solutions) .default-content-wrapper h2 {
+  color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
+  background: none !important;
+  font-size: clamp(2rem, 4vw, 3.125rem) !important;
+  font-weight: 300 !important;
+  text-align: center !important;
+}
+
+html body main .section:has(.cards.solutions) .default-content-wrapper h2 strong {
+  color: #22d9e8 !important;
+  -webkit-text-fill-color: #22d9e8 !important;
+  background: none !important;
+  font-weight: 800;
+}
+
+html body main .section .cards.solutions > ul {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 0.75rem;
+  max-width: 1280px !important;
+}
+
+html body main .section .cards.solutions > ul > li {
+  min-height: 410px;
+  padding: 2.5rem 2rem;
+  border: 1px solid rgb(255 255 255 / 7%);
+  border-radius: 1rem;
+  background: rgb(255 255 255 / 5%);
+}
+
+html body main .section .cards.solutions .cards-card-title {
+  margin: 0 0 3rem;
+  font-size: 1.45rem !important;
+  line-height: 1.35;
+}
+
+html body main .section .cards.solutions .cards-card-description {
+  margin: 0;
+  color: #fff !important;
+  font-size: 1rem !important;
+  line-height: 1.7;
+}
